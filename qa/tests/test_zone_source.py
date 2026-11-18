@@ -30,9 +30,15 @@ def bundled() -> dict[str, dict]:
 
 class AnchorTests(unittest.TestCase):
     def test_every_anchor_names_one_zone_of_the_bundled_catalog(self):
-        for anchor in zone_source._anchors():
+        for anchor, spec in zone_source._anchors().items():
             with self.subTest(anchor=anchor):
-                self.assertIn(zone_source.resolve(anchor), zone_source.zones_by_id())
+                if spec.get("withdrawn"):
+                    # A section BG TOLL stopped publishing: it must be absent,
+                    # not ambiguous — and the flag must go once it is back.
+                    with self.assertRaisesRegex(zone_source.ZoneAnchorError, "matched: none"):
+                        zone_source.resolve(anchor)
+                else:
+                    self.assertIn(zone_source.resolve(anchor), zone_source.zones_by_id())
 
     def test_anchor_follows_its_road_through_a_renumbering(self):
         zones = bundled()
@@ -40,11 +46,11 @@ class AnchorTests(unittest.TestCase):
         # What BG TOLL inserting a section ahead of it does: same road, new id,
         # and the old id now belongs to a different section.
         moved = zones.pop(original)
-        moved["id"] = "trakiya-02-east"
+        moved["id"] = "trakiya-99-east"
         decoy = copy.deepcopy(zones["hemus-01-east"])
         decoy["id"] = original
-        renumbered = {**zones, "trakiya-02-east": moved, original: decoy}
-        self.assertEqual(zone_source.resolve(TRAKIYA, renumbered), "trakiya-02-east")
+        renumbered = {**zones, "trakiya-99-east": moved, original: decoy}
+        self.assertEqual(zone_source.resolve(TRAKIYA, renumbered), "trakiya-99-east")
 
     def test_opposite_carriageway_is_not_a_match(self):
         zones = bundled()

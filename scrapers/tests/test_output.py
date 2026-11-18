@@ -347,6 +347,19 @@ class TestPublishGuard:
         )
         assert errors
 
+    def test_unrepaired_retracing_centerline_blocks_publishing(self):
+        """A line that goes out, comes back and goes out again — the shape the
+        repair refuses when the cut would be too large. Every client parses it
+        happily, so only this rule stands between it and the fleet."""
+        db = self._db(72)
+        lng = [23.70, 23.72, 23.74, 23.72, 23.70, 23.72, 23.74, 23.76]
+        db.zones[5] = db.zones[5].model_copy(
+            update={"centerline": [[42.55, x] for x in lng]}
+        )
+        errors = output.publish_guard_errors(db.with_hash())
+        assert len(errors) == 1, errors
+        assert "test-05-east" in errors[0] and "retraces itself" in errors[0]
+
     def test_missing_motorway_fails(self):
         db = self._db(72, roads=["АМ Тракия", "АМ Хемус", "АМ Струма"])
         errors = output.publish_guard_errors(db)

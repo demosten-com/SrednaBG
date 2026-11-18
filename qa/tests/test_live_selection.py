@@ -101,9 +101,15 @@ class LiveCatalogTests(unittest.TestCase):
 
     def test_missing_parallel_road_is_skipped_but_bundled_reproducer_builds(self):
         from qa.scenarios.edge import parallel_motorway
-        self.activate(self.payload['zones'])
+        # BG TOLL withdrew Кочериново – Слатино in 2026-11, so the bundled
+        # catalog no longer has it; the geometry it had lives on as a fixture.
+        kocherinovo = json.loads(
+            (Path(__file__).parent / 'fixtures' / 'kocherinovo_zones.json').read_text())['zones']
+        for z in kocherinovo:
+            z['id'] = z['id'].replace('i1-02', 'i1-90')  # never a live id
+        self.activate(self.payload['zones'] + kocherinovo)
         self.assertFalse(_build_or_fail('parallel', parallel_motorway.build).skip_reason)
-        self.activate([z for z in self.payload['zones'] if not z['id'].startswith('i1-02')])
+        self.activate(self.payload['zones'])
         result = _build_or_fail('parallel', parallel_motorway.build)
         self.assertIn('absent', result.skip_reason)
 

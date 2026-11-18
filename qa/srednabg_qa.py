@@ -49,7 +49,7 @@ from qa import zone_source, zone_selection  # noqa: E402
 from qa.assertions import AssertionFailure  # noqa: E402
 from qa.report import write_reports  # noqa: E402
 from qa.runner import Scenario, SuiteRunner, step_lambda  # noqa: E402
-from qa.scenarios import live_zones  # noqa: E402
+from qa.scenarios import catalog_geometry, live_zones  # noqa: E402
 from qa.scenarios.bulk_loader import (  # noqa: E402
     BulkScenarioSpec,
     build_scenario,
@@ -333,6 +333,11 @@ def _nightly(live: bool = False, snapshot_path: Path | None = None) -> Iterator[
     yield from _sync_suite()
     if live:
         yield from _pin_live_zones(snapshot_path)
+    # Judge the catalog's geometry once, by name, before any drive is built
+    # from it — otherwise a malformed line surfaces as some unrelated drive
+    # scenario's failure (2026-11: a self-retracing I-4 centerline read as a
+    # witness-threshold regression).
+    yield catalog_geometry.build()
     # Construct all drives before spending hours running them. An explicit
     # plan makes selection changes and unavailable coverage visible immediately.
     planned = (load_representative() + _full_zones_suite() + _edge_suite()
@@ -363,6 +368,7 @@ def _live_plan(suite: str, snapshot_path: Path | None = None) -> Iterator[Scenar
             yield from _nightly(live=True, snapshot_path=snapshot_path)
         else:
             yield from _pin_live_zones(snapshot_path)
+            yield catalog_geometry.build()
             yield from SUITE_BUILDERS[suite]()
     except _LiveZonesUnavailable:
         print("      live zones could not be pinned — the rest of the suite is "

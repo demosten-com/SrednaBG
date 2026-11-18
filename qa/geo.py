@@ -89,3 +89,53 @@ def resample_polyline(points: list[tuple[float, float]], step_m: float) -> Itera
             yield destination_point(lat1, lng1, b, dist_into_seg)
             dist_into_seg += step_m
         carry = seg - (dist_into_seg - step_m)
+
+
+def polyline_retrace_spans(
+    points: list, near_m: float = 25.0, min_arc_gap_m: float = 300.0
+) -> list[tuple[int, int]]:
+    """Places where a (lat, lng) polyline comes back over road it already covered.
+
+    Returns `(i, j)` pairs: vertex `i` lies within `near_m` of the earlier
+    segment `j → j+1`, with more than `min_arc_gap_m` of arc between that
+    segment's end and vertex `i`. An honest road line returns `[]`.
+
+    Same definition and defaults as the scraper's `geo.polyline_retrace_spans`
+    (kept as a separate copy on purpose: the harness judges what the scraper
+    published, so it must not borrow the scraper's own verdict). The arc gap is
+    what keeps a ~100 m backwards opening jog — a different, engine-tolerated
+    defect — from counting.
+    """
+    n = len(points)
+    if n < 3:
+        return []
+    k_lat = 111_320.0
+    k_lng = k_lat * math.cos(math.radians(points[0][0]))
+    xs = [(p[1] - points[0][1]) * k_lng for p in points]
+    ys = [(p[0] - points[0][0]) * k_lat for p in points]
+    arc = [0.0]
+    for k in range(1, n):
+        arc.append(arc[-1] + math.hypot(xs[k] - xs[k - 1], ys[k] - ys[k - 1]))
+
+    hits: list[tuple[int, int]] = []
+    for i in range(2, n):
+        px, py = xs[i], ys[i]
+        limit = arc[i] - min_arc_gap_m
+        j = 0
+        while j + 1 < i and arc[j + 1] < limit:
+            ax, ay = xs[j], ys[j]
+            dx, dy = xs[j + 1] - ax, ys[j + 1] - ay
+            seg2 = dx * dx + dy * dy
+            t = 0.0 if seg2 == 0 else max(0.0, min(1.0, ((px - ax) * dx + (py - ay) * dy) / seg2))
+            d = math.hypot(px - (ax + t * dx), py - (ay + t * dy))
+            if d <= near_m:
+                hits.append((i, j))
+                j += 1
+                continue
+            # By the triangle inequality nothing nearer than this much further
+            # along the line can be within near_m — skip straight to it.
+            reach = arc[j + 1] + (d - near_m)
+            j += 1
+            while j + 1 < i and arc[j + 1] < reach:
+                j += 1
+    return hits

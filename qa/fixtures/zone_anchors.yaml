@@ -13,6 +13,10 @@
 #   min_length_m:  optional. Scenarios tuned to a long zone (a join 5.8 km in,
 #                  a stop mid-way) declare it, so an upstream split of the
 #                  section fails with a clear message instead of an odd timeout.
+#   withdrawn:     optional, true for a section BG TOLL no longer publishes. The
+#                  anchor stays so its scenario can say "not applicable" by
+#                  name (and come back by itself if the section returns); it is
+#                  exempt from the must-resolve-in-the-bundled-catalog test.
 #
 # To add one: pick a vertex near the middle of the zone's `centerline` in
 # backend/data/zones.json.
@@ -44,7 +48,11 @@ anchors:
     direction: south
 
   # Път I-1, Кочериново – Слатино. The zone the A3 motorway runs beside — see
-  # a3_kocherinovo_corridor.yaml.
+  # a3_kocherinovo_corridor.yaml. Gone from every source since the 2026-11
+  # feeds and from the bundled catalog since the 2026-11-18 refresh, so
+  # `edge.parallel_motorway` reports not applicable; qa/tests keeps the old
+  # geometry in tests/fixtures/kocherinovo_zones.json.
   i1-kocherinovo-slatino-north:
     near: [42.092398, 23.039942]
     direction: north
+    withdrawn: true

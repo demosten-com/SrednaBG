@@ -28,6 +28,8 @@ leaving 80 m on `i6-01-east` as the longest. A scenario pinned to one zone dies
 the night its defect is repaired upstream; this one moves to the worst jog that
 is still really being served. If no jog reaches `MIN_JOG_M`, the live case is
 reported as not applicable; the fixed native regression still runs nightly.
+A zone whose centerline *retraces itself* is a different defect and is never
+chosen — see `longest_jog_zone`.
 
 Asserts:
   (a) `InZone` is reached for the zone — a genuine approach still measures,
@@ -61,6 +63,7 @@ from ...drive import DrivePlan, TrackPoint
 from ...drive import pump
 from ...events import ZoneStateChange
 from ...runner import RunContext, Scenario, step_lambda
+from .. import catalog_geometry
 from ._helpers import scenario_setup, scenario_teardown
 
 # Below this an opening "jog" is ordinary vertex noise, not the ISSUE-001 shape.
@@ -134,9 +137,19 @@ def jog_length_m(zone: dict) -> float:
 
 
 def longest_jog_zone() -> dict:
-    """The zone of the catalog under test with the longest opening jog."""
-    zone = max(zone_source.zones_by_id().values(), key=jog_length_m)
-    if jog_length_m(zone) < MIN_JOG_M:
+    """The zone of the catalog under test with the longest opening jog.
+
+    Zones whose centerline retraces itself are not candidates. Such a line also
+    "opens with a jog", but it then comes back past the camera, so a drive
+    built from it U-turns mid-zone and the entry can match the backwards return
+    leg — the 2026-11 `i4-04-west` red, which this scenario reported as a
+    witness-threshold failure. That defect is `zones.geometry`'s to name
+    (`catalog_geometry`); here it would only hide the jog case behind it.
+    """
+    candidates = [z for z in zone_source.zones_by_id().values()
+                  if not catalog_geometry.is_retraced(z)]
+    zone = max(candidates, key=jog_length_m, default=None)
+    if zone is None or jog_length_m(zone) < MIN_JOG_M:
         from ...zone_selection import NotApplicable
         raise NotApplicable(
             f"no zone opens with a backwards jog of {MIN_JOG_M:.0f} m or more; "

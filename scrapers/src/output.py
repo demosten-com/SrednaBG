@@ -44,8 +44,10 @@ from src.feeds import (  # noqa: E402
 from src.validator import (  # noqa: E402
     REQUIRED_MOTORWAYS,
     align_centerline_to_endpoints,
+    centerline_retrace_spans,
     merge_all,
     normalize_road,
+    repair_centerline_retrace,
 )
 from src.zone_schema import ZoneDatabase  # noqa: E402
 
@@ -204,8 +206,27 @@ def publish_guard_errors(
             f"zone count dropped {prev_count} -> {count} "
             f"(more than {int((1 - MIN_PREV_RATIO) * 100)}%)"
         )
+    errors.extend(geometry_errors(db))
     errors.extend(client_contract_errors(db, feed))
     return errors
+
+
+def geometry_errors(db: ZoneDatabase) -> list[str]:
+    """Zones whose centerline every client can parse but none can use honestly.
+
+    A self-retracing line (see `validator.repair_centerline_retrace`) reaches
+    here only when the repair declined it — it would have cut too much of the
+    line to trust. Nothing in the wire contract objects to such a zone, which
+    is exactly why it needs its own rule: the apps would show a `distance_m`
+    kilometres too long and a remaining distance that jumps mid-zone, and no
+    client-side fix reaches installs already in the stores.
+    """
+    return [
+        f"zone {z.id} ({z.description}): centerline retraces itself and could "
+        f"not be repaired — fix the source geometry or the repair limits"
+        for z in db.zones
+        if centerline_retrace_spans(z.centerline)
+    ]
 
 
 def all_feeds_guard_errors(
@@ -328,7 +349,10 @@ def realign_existing(path: Path) -> ZoneDatabase:
     keep parsing the result.
     """
     db = ZoneDatabase.model_validate_json(path.read_text(encoding="utf-8"))
-    aligned = [align_centerline_to_endpoints(z) for z in db.zones]
+    aligned = [
+        repair_centerline_retrace(align_centerline_to_endpoints(z))
+        for z in db.zones
+    ]
     out = ZoneDatabase(version=db.version, zones=aligned).with_hash()
     atomic_write_text(path, out.model_dump_json(indent=2, exclude_none=True))
     logger.info("Realigned %d zones in %s (hash=%s)", len(out.zones), path, out.hash)

@@ -18,7 +18,7 @@ import pytest
 
 from src.geo import haversine_m
 from src.output import MIN_PUBLISH_ZONES, publish_guard_errors
-from src.validator import validate
+from src.validator import centerline_retrace_spans, validate
 from src.zone_schema import ZoneDatabase
 
 DATA_PATH = Path(__file__).parent.parent / "data" / "zones.json"
@@ -64,6 +64,14 @@ class TestShippedData:
             d_first = haversine_m(first[0], first[1], z.start.lat, z.start.lng)
             d_last = haversine_m(last[0], last[1], z.start.lat, z.start.lng)
             assert d_first <= d_last, f"{z.id} centerline is reversed"
+
+    def test_no_centerline_retraces_itself(self, db):
+        """No shipped line comes back over its own road (Път I-4 Омуртаг –
+        Моравица, 2026-11: BG TOLL's map drew 2.2 km of out-and-back at the
+        entry camera). The pipeline excises these; one surviving to a commit
+        means the repair was refused or skipped."""
+        retraced = [z.id for z in db.zones if centerline_retrace_spans(z.centerline)]
+        assert retraced == []
 
     def test_backend_copy_is_byte_identical(self):
         assert DATA_PATH.read_bytes() == BACKEND_DATA_PATH.read_bytes(), (

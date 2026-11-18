@@ -70,6 +70,19 @@ ids from. `auto` (default) = **live for `nightly`, bundled for everything else**
   so `_nightly()` / `_live_plan()` in `srednabg_qa.py` are generators. Nightly
   order is sync scenarios → pin → drives: the sync scenarios re-fetch and
   re-enable periodic sync, so the pin has to have the last word.
+- **`zones.geometry` judges the catalog before any drive is built from it**
+  (`qa/scenarios/catalog_geometry.py`, yielded right after the pin in
+  `_nightly()` / `_live_plan()`; on a bundled nightly it checks the bundled
+  catalog). Host-only, no device: it fails once, by zone id, when a centerline
+  **retraces itself** (`geo.polyline_retrace_spans` — a later vertex within 25 m
+  of a segment more than 300 m of arc behind it). The 2026-11-16 feed shipped
+  that on Път I-4 Омуртаг – Моравица, and the nightly reported it as
+  `edge.jog_start_measured` blaming `START_WITNESS_ARC_M` — a drive scenario
+  failing for a reason that was never its own. Scenarios that pick a zone by its
+  geometry (`longest_jog_zone`) skip retraced zones, so the defect costs exactly
+  this one red line and the jog case still runs on an honest zone. The detector
+  is a deliberate copy of the scraper's, not an import: the harness judges what
+  the scraper published. Like any non-pin step it is dropped by `--filter`.
 - **`full-zones` on a live run ignores `scenarios/bulk/*.yaml`** and derives one
   spec per served zone (`bulk_loader.specs_for_catalog`), so a section added
   upstream is driven the night it appears. The committed YAMLs still describe

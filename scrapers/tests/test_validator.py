@@ -10,6 +10,7 @@ import pytest
 from src.bgtoll_scraper import scrape as bgtoll_scrape
 from src.validator import (
     OFFICIAL_SOURCES,
+    RETRACE_MAX_REMOVED_FRACTION,
     ZoneMatch,
     _coords_close,
     _haversine,
@@ -18,11 +19,13 @@ from src.validator import (
     _polyline_length_m,
     align_centerline_to_endpoints,
     assign_ids,
+    centerline_retrace_spans,
     drop_unofficial_zones,
     match_zones,
     merge_all,
     merge_match,
     normalize_road,
+    repair_centerline_retrace,
     road_slug,
     snap_junction_seams,
     validate,
@@ -554,6 +557,141 @@ class TestAlignCenterlineToEndpoints:
         z = self._zone(centerline=[[42.0, 23.0]], start=[42.0, 23.0], end=[42.01, 23.0])
         out = align_centerline_to_endpoints(z)
         assert out.centerline == [[42.0, 23.0]]
+
+
+class TestCenterlineRetrace:
+    """A centerline that drives out along the road, turns round, comes back past
+    the entry camera and sets off again (BG TOLL's own map, Път I-4 Омуртаг –
+    Моравица, 2026-11). Published verbatim it inflated distance_m by 2.2 km and
+    let the engine project an entering car onto the return leg."""
+
+    LAT = 43.1
+    # Metres west of the entry camera -> longitude, along one parallel.
+    M_PER_DEG_LNG = 111_320.0 * 0.730162  # cos(43.1°)
+
+    def _pt(self, west_m: float, north_m: float = 0.0) -> list[float]:
+        return [self.LAT + north_m / 111_320.0, 26.4 - west_m / self.M_PER_DEG_LNG]
+
+    def _line(self, *west_m: float) -> list[list[float]]:
+        return [self._pt(w) for w in west_m]
+
+    def _zone(self, centerline, distance_m=9999):
+        return Zone(
+            id="i4-04-west", road="Път I-4", direction="west",
+            description="A – B",
+            start=ZoneEndpoint(lat=centerline[0][0], lng=centerline[0][1], settlement="A"),
+            end=ZoneEndpoint(lat=centerline[-1][0], lng=centerline[-1][1], settlement="B"),
+            distance_m=distance_m,
+            speed_limits=SpeedLimits(car=90, truck=80, bus=80),
+            centerline=[list(p) for p in centerline],
+            source="bgtoll+kml", last_verified="2026-11-16",
+        )
+
+    @staticmethod
+    def _span_m(zone) -> float:
+        """Camera-to-camera distance — what a straight fixture's arc must be."""
+        return _haversine(zone.start.lat, zone.start.lng, zone.end.lat, zone.end.lng)
+
+    # 1.15 km out, back to the camera, then the real road to the far end.
+    RETRACED = (0, 130, 480, 880, 1150, 880, 480, 130, 5,
+                130, 480, 880, 1150, 5000, 15000, 28000)
+    # The served shape adds a 100 m backwards stub at the camera, drawn on
+    # both passes.
+    RETRACED_WITH_STUB = (0, -6, -100, 130, 480, 880, 1150, 880, 480, 130, 5,
+                          -100, 70, 130, 480, 880, 1150, 5000, 15000, 28000)
+
+    def test_clean_line_has_no_spans_and_is_untouched(self):
+        z = self._zone(self._line(0, 500, 1500, 5000, 15000, 28000))
+        assert centerline_retrace_spans(z.centerline) == []
+        assert repair_centerline_retrace(z) is z
+
+    def test_out_and_back_is_detected(self):
+        assert centerline_retrace_spans(self._line(*self.RETRACED))
+
+    def test_out_and_back_is_excised_and_distance_recomputed(self, caplog):
+        z = self._zone(self._line(*self.RETRACED), distance_m=30500)
+        with caplog.at_level("WARNING"):
+            out = repair_centerline_retrace(z)
+
+        assert centerline_retrace_spans(out.centerline) == []
+        # Endpoints survive, and the line now only ever heads away from the camera.
+        assert out.centerline[0] == z.centerline[0]
+        assert out.centerline[-1] == z.centerline[-1]
+        from_camera = [_haversine(*p, *out.centerline[0]) for p in out.centerline]
+        assert from_camera == sorted(from_camera)
+        assert out.distance_m == pytest.approx(self._span_m(out), abs=30)
+        assert out.distance_m == round(_polyline_length_m(out.centerline))
+        assert "retraced itself" in caplog.text and "i4-04-west" in caplog.text
+
+    def test_retrace_at_the_tail_is_excised_too(self):
+        """The opposite carriageway is the same line reversed — the excursion
+        sits at its end, against the exit camera."""
+        z = self._zone(list(reversed(self._line(*self.RETRACED))))
+        out = repair_centerline_retrace(z)
+        assert centerline_retrace_spans(out.centerline) == []
+        assert out.distance_m == pytest.approx(self._span_m(out), abs=30)
+        to_camera = [_haversine(*p, *out.centerline[-1]) for p in out.centerline]
+        assert to_camera == sorted(to_camera, reverse=True)
+
+    def test_excision_does_not_chase_the_opening_stub(self):
+        """The out-and-back goes; the ~100 m stub is the separate ISSUE-001
+        defect and whether it survives depends on where the vertices fall. What
+        must hold is that no retrace is left and distance_m is the real arc."""
+        out = repair_centerline_retrace(self._zone(self._line(*self.RETRACED_WITH_STUB)))
+        assert centerline_retrace_spans(out.centerline) == []
+        assert out.distance_m == round(_polyline_length_m(out.centerline))
+        assert out.distance_m == pytest.approx(self._span_m(out) + 200, abs=30)
+
+    def test_sparse_retrace_between_vertices_is_detected(self):
+        """Point-to-segment, not vertex-to-vertex: the return leg's vertices
+        fall mid-way along long outbound segments."""
+        cl = self._line(0, 2000, 4000, 3000, 1000, 6000, 90000)
+        assert centerline_retrace_spans(cl)
+        out = repair_centerline_retrace(self._zone(cl))
+        assert centerline_retrace_spans(out.centerline) == []
+        assert out.distance_m == pytest.approx(self._span_m(out), abs=30)
+
+    def test_opening_jog_is_left_alone(self):
+        """ISSUE-001: a ~120 m backwards stub at the camera is a different,
+        engine-tolerated defect (START_WITNESS_ARC_M) and must not be 'repaired'."""
+        z = self._zone(self._line(0, -121, 40, 500, 5000, 28000))
+        assert centerline_retrace_spans(z.centerline) == []
+        assert repair_centerline_retrace(z) is z
+
+    def test_parallel_carriageway_offset_is_not_a_retrace(self):
+        """A hairpin whose legs are a road-width-and-a-bit apart is real road."""
+        cl = [self._pt(0), self._pt(1000), self._pt(1030, 40), self._pt(0, 60),
+              self._pt(-5000, 80)]
+        assert centerline_retrace_spans(cl) == []
+
+    def test_oversized_repair_is_refused_and_flagged(self, caplog):
+        """Cutting more than RETRACE_MAX_REMOVED_FRACTION is not a repair we
+        trust: the zone stays as scraped, validate() warns, and the publish
+        guard refuses it."""
+        cl = self._line(0, 1000, 2000, 1000, 0, 1000, 2000, 3000)
+        z = self._zone(cl)
+        assert 4000 / _polyline_length_m(cl) > RETRACE_MAX_REMOVED_FRACTION
+        with caplog.at_level("ERROR"):
+            out = repair_centerline_retrace(z)
+        assert out is z
+        assert "cannot be repaired" in caplog.text
+        _, warnings = validate([out])
+        assert any("retraces itself" in w for w in warnings)
+
+    def test_merge_all_repairs_a_retracing_kml_line(self):
+        cl = self._line(*self.RETRACED)
+        kml = _make_zone(
+            road="Път I-4", direction="west",
+            start_settlement="Омуртаг", end_settlement="Моравица",
+            start_lat=cl[0][0], start_lng=cl[0][1],
+            end_lat=cl[-1][0], end_lng=cl[-1][1],
+            start_km="204+539", end_km="175+799", distance_m=30500,
+            source="kml", car=90, truck=80, bus=80,
+        ).model_copy(update={"centerline": cl})
+        merged = merge_all([], [], [], [kml])
+        assert len(merged) == 1
+        assert centerline_retrace_spans(merged[0].centerline) == []
+        assert merged[0].distance_m == pytest.approx(self._span_m(merged[0]), abs=30)
 
 
 class TestOrientationReconciliation:

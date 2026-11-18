@@ -22,6 +22,7 @@ from datetime import UTC, datetime
 
 from src.geo import haversine_m as _haversine
 from src.geo import polyline_length_m as _polyline_length_m
+from src.geo import polyline_retrace_spans as _retrace_spans
 from src.roads import (
     ROAD_AXIS,
     ROAD_DIRECTIONS,
@@ -785,6 +786,97 @@ def align_centerline_to_endpoints(zone: Zone) -> Zone:
     })
 
 
+# A centerline that comes back over its own road: a later vertex within
+# RETRACE_NEAR_M of a part of the line more than RETRACE_MIN_ARC_GAP_M of arc
+# behind it. Calibrated on the 2026-11-16 feed (84 zones): only the two
+# Път I-4 Омуртаг – Моравица zones trip it, and they still do — alone — at
+# 60 m. The arc gap is what keeps the ≤122 m ISSUE-001 opening jogs out: at
+# 150 m those start to register, and they are a separate, engine-tolerated
+# defect this must leave alone.
+RETRACE_NEAR_M = 25.0
+RETRACE_MIN_ARC_GAP_M = 300.0
+# A repair may cut at most this share of the line. Beyond it the source line is
+# too strange to trust a mechanical fix: the zone is left as scraped, and the
+# publish guard then refuses it (`output.geometry_errors`).
+RETRACE_MAX_REMOVED_FRACTION = 0.10
+
+
+def centerline_retrace_spans(centerline: list[list[float]]) -> list[tuple[int, int]]:
+    """``(i, j)`` pairs where vertex ``i`` re-covers the earlier segment ``j``."""
+    return _retrace_spans(centerline, RETRACE_NEAR_M, RETRACE_MIN_ARC_GAP_M)
+
+
+def _excise_retrace(centerline: list[list[float]]) -> list[list[float]]:
+    """Cut every out-and-back excursion out of ``centerline``.
+
+    Each pass takes the hit spanning the most arc — the whole excursion, from
+    the first point that is later revisited to the last vertex that revisits
+    it — and drops the vertices strictly between, joining the two coincident
+    ends. Repeats until the line is clean. The first and last vertices are
+    never removed, so the zone's endpoints survive.
+    """
+    cl = [list(p) for p in centerline]
+    # Every pass removes at least one vertex, so this terminates; the cap only
+    # bounds a pathological input.
+    for _ in range(len(cl)):
+        hits = centerline_retrace_spans(cl)
+        if not hits:
+            break
+        arc = [0.0]
+        for a, b in zip(cl, cl[1:], strict=False):
+            arc.append(arc[-1] + _haversine(a[0], a[1], b[0], b[1]))
+        i, j = max(hits, key=lambda h: arc[h[0]] - arc[h[1]])
+        del cl[j + 1:i]
+    return cl
+
+
+def repair_centerline_retrace(zone: Zone) -> Zone:
+    """Remove a self-retracing excursion from the zone's centerline.
+
+    BG TOLL's own map has shipped a line that drives out along the road, turns
+    round, comes back past the entry camera and then sets off again (Път I-4
+    Омуртаг – Моравица, 2026-11: 2.2 km of excursion on a 28.7 km section).
+    Published verbatim, that inflates ``distance_m`` by the excursion, makes the
+    remaining distance jump by kilometres mid-zone, and lets the engine project
+    an entering car onto the return leg — where the heading is backwards and
+    the entry is rejected.
+
+    The excursion is excised and the geometry re-aligned, which recomputes
+    ``distance_m`` from the repaired arc. Run on an *aligned* zone, so the
+    camera itself is the line's first vertex and a line that passes it a second
+    time is cut right back to it. A no-op (same object) for a clean line.
+
+    A repair that would remove more than ``RETRACE_MAX_REMOVED_FRACTION`` of the
+    line is not applied — see that constant.
+    """
+    if not centerline_retrace_spans(zone.centerline):
+        return zone
+
+    repaired = _excise_retrace(zone.centerline)
+    before = _polyline_length_m(zone.centerline)
+    after = _polyline_length_m(repaired)
+    removed_m = before - after
+    removed_vertices = len(zone.centerline) - len(repaired)
+    if (centerline_retrace_spans(repaired)
+            or removed_m > before * RETRACE_MAX_REMOVED_FRACTION):
+        logger.error(
+            "Zone %s (%s): centerline retraces itself and cannot be repaired "
+            "safely (the fix would cut %.0f m of %.0f m) — left as scraped; "
+            "the publish guard will refuse it",
+            zone.id, zone.description, removed_m, before,
+        )
+        return zone
+
+    logger.warning(
+        "Zone %s (%s): centerline retraced itself — excised %d vertices, "
+        "%.0f m of out-and-back (%.0f m -> %.0f m)",
+        zone.id, zone.description, removed_vertices, removed_m, before, after,
+    )
+    return align_centerline_to_endpoints(
+        zone.model_copy(update={"centerline": repaired})
+    )
+
+
 # Junction continuity band: a gap below the floor is a shared camera (fine);
 # one above the ceiling is a genuine inter-zone stretch (fine); in between
 # is a seam that should coincide but doesn't — bad upstream data.
@@ -898,6 +990,14 @@ def validate(zones: list[Zone]) -> tuple[list[Zone], list[str]]:
                     f"{first_to_start:.0f} m from start but the last point is only "
                     f"{last_to_start:.0f} m) — not aligned to endpoints"
                 )
+
+        # Post-condition of repair_centerline_retrace: a line that still
+        # comes back over its own road is one the repair refused to touch.
+        if centerline_retrace_spans(z.centerline):
+            warnings.append(
+                f"Zone {z.id} centerline retraces itself — it re-covers road "
+                f"it has already traced, so distance_m is inflated"
+            )
 
         # Latin names must transliterate their Cyrillic counterparts. A
         # mismatch means per-endpoint fields from different sources were
@@ -1090,5 +1190,6 @@ def merge_all(
     with_ids = assign_ids(merged)
     snapped = snap_junction_seams(with_ids)
     aligned = [align_centerline_to_endpoints(z) for z in snapped]
-    valid, warnings = validate(aligned)
+    repaired = [repair_centerline_retrace(z) for z in aligned]
+    valid, warnings = validate(repaired)
     return valid
