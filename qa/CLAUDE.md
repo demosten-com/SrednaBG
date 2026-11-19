@@ -249,7 +249,13 @@ done — linting".
 - Use `pump()` / `device.current().feed_point(...)` and `qa.settings` / `qa.sync` (not `qa.adb` directly) so the scenario runs on both platforms.
 - User-reported bugs land with a reproducing scenario:
   - `stop_silences_tts.py` — Stop must silence in-flight TTS.
-  - `dense_centerline.py` — short-segment zones don't false-exit/re-enter.
+  - `dense_centerline.py` — short-segment zones don't false-exit/re-enter. Raw
+    short segments are kept as authored (they reproduce the bug), but any segment
+    longer than one fix's travel (`STEP_M` = 30 m) is split, and the approach is
+    spaced at `STEP_M`. Without that, the live pick `struma-03-south` (263 m first
+    segment) left only the start-vertex fix inside `START_WITNESS_ARC_M`. The 2 s
+    near-zone cadence forwards every other 1 Hz fix, so the zone opened
+    `Unmeasured` whenever that one fix was skipped (iOS, nightly run 44434329650).
   - `tts_cold_start_leadin.py` — Android-only: a cold audio-focus session must prepend silent lead-in so the AA/Bluetooth route-open delay can't clip announcement starts.
   - `parallel_motorway.py` — driving the A3 past Кочериново must not open a phantom traversal of the I-1 zone beside it, replayed from the real OSM geometry in `qa/fixtures/a3_kocherinovo_corridor.yaml`. Carries an anti-vacuous guard that re-derives the *old* engine's entry gates and fails loudly if the geometry ever stops tripping them — the fixture was verified to FAIL against a temporarily-reverted engine and PASS against the fix, so it genuinely discriminates. It forbids `Unmeasured` as well as `InZone`, since the third zone state made the failure *softer* (quiet, no History row) but no less wrong on a road the car was never on. It also forbids any **spoken** phantom entry: once the announcement moved to the entry candidate, the confirmation window stopped gagging the phantom *voice*, and what does is the `START_WITNESS_ARC_M` guard on the candidate's arc (the A3 first matches 282 m in on Android / 289 m on iOS, both far past the 200 m threshold — each run logs `provisional entry suppressed zone=i1-02-north arcM=… > 200`, so the clause is demonstrably not vacuous on either platform). Drop that guard and the user's original symptom returns with every other assertion here still green.
   - `bus_class_limit.py` — drives `struma-02-south` (car 140, bus 100) as

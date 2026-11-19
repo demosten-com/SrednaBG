@@ -26,6 +26,7 @@ exited exactly once.
 
 from __future__ import annotations
 
+import math
 import time
 
 from ... import device as device_mod
@@ -41,9 +42,40 @@ SPEED_MS = 30.0          # 108 km/h, under the 140 limit; > avg segment so the
 INTERVAL_S = 1.0
 
 
+STEP_M = SPEED_MS * INTERVAL_S  # ground one fix covers at the reported speed
+
+
+def _densify(pts: list[tuple[float, float]], max_step_m: float) -> list[tuple[float, float]]:
+    """Split every segment longer than `max_step_m` into equal sub-steps.
+
+    Segments already shorter stay exactly as authored. Those raw short segments
+    are what reproduce the integrator over-count, so they must not be resampled.
+    """
+    out = [pts[0]]
+    for a, b in zip(pts, pts[1:]):
+        seg = geo.haversine_m(*a, *b)
+        if seg > max_step_m:
+            n = math.ceil(seg / max_step_m)
+            brg = geo.bearing_deg(*a, *b)
+            out.extend(geo.destination_point(*a, brg, seg * k / n) for k in range(1, n))
+        out.append(b)
+    return out
+
+
 def _build_fixes(zone_id: str) -> list[tuple[float, float, float]]:
     """(lat, lng, bearing) per fix: 4 approach points then every raw centerline
-    vertex — deliberately uneven spacing to reproduce the integrator over-count."""
+    vertex — deliberately uneven spacing to reproduce the integrator over-count.
+
+    No two consecutive fixes may be further apart than `STEP_M`. The over-count
+    only needs segments *shorter* than a fix's travel, and a longer one makes
+    the trace physically impossible. It also makes the entry flaky: a zone that
+    opens with a long first segment (struma-03-south: 263 m) leaves exactly
+    one fix, the one on the start vertex, inside `START_WITNESS_ARC_M` (200 m).
+    The app's 2 s near-zone cadence forwards only every other 1 Hz fix, so
+    whether that fix survived was a coin flip. When it was dropped, the first
+    fix the engine saw sat 263 m in and the zone correctly opened `Unmeasured`
+    (iOS, nightly run 44434329650). At ≤ `STEP_M` spacing, a forwarded fix
+    always lands within 2 × `STEP_M` of the start."""
     zone = load_zone(zone_id)
     cl = [(p[0], p[1]) for p in zone["centerline"]]
     # Orient start -> end so we drive the zone's signed direction.
@@ -52,12 +84,11 @@ def _build_fixes(zone_id: str) -> list[tuple[float, float, float]]:
         cl = cl[::-1]
 
     entry_bearing = geo.bearing_deg(cl[0][0], cl[0][1], cl[1][0], cl[1][1])
-    seg0 = geo.haversine_m(cl[0][0], cl[0][1], cl[1][0], cl[1][1])
     approach = [
-        geo.destination_point(cl[0][0], cl[0][1], (entry_bearing + 180) % 360, seg0 * k)
+        geo.destination_point(cl[0][0], cl[0][1], (entry_bearing + 180) % 360, STEP_M * k)
         for k in (4, 3, 2, 1)
     ]
-    pts = approach + cl
+    pts = _densify(approach + cl, STEP_M)
 
     fixes: list[tuple[float, float, float]] = []
     for i in range(len(pts)):
