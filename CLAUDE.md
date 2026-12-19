@@ -109,6 +109,27 @@ absorb a new finding.
 
 **Never use git for write operations** (no `add`, `commit`, `push`, `merge`, `rebase`, `reset`, `checkout -- <file>`, `branch -d`, `tag`, etc.). Read-only (`status`, `log`, `diff`, `show`, `blame`, `branch -l`) and local restore (`git restore`, `git checkout <file>`) are fine. The user handles all commits and pushes.
 
+### Private information — this repo is public
+
+**Never write private or access-related details into anything that gets published**:
+tracked files (docs, `CLAUDE.md`s, comments, tests and fixtures included), commit
+messages, PR text, release notes, CI logs and uploaded artifacts. An SSH login once sat
+in `web/CLAUDE.md` for months and took a history rewrite to get out, and forks and old
+commits still have it.
+
+- **What counts:** account usernames, SSH/FTP logins (`user@host`, ports), IP addresses
+  and internal hostnames, passwords, tokens, keys, chat IDs, personal email addresses,
+  home-directory paths (`/Users/<name>/…`). A value doesn't have to be a secret to count.
+- **Instead:** use an environment variable that stops the command when it is unset
+  (`"${SREDNABG_WEB_SSH:?}"`), a repository secret in CI, or a placeholder
+  (`<account user>`). Name the variable in the docs, never its value. Real values belong
+  in the user's shell profile or a gitignored file.
+- **Already public, fine to use:** the `demosten-com` org, `demosten@gmail.com` as the
+  project contact, `srednabg.com`, the runner label `srednabg`.
+- **Before reporting work done**, check your own diff and new files for the above. If you
+  find something already committed, tell the user right away: deleting it from the
+  current files doesn't remove it from the history.
+
 ## Branding & Locale
 
 - **App name:** SrednaBG (Средна БГ) | **Repo:** `demosten-com/SrednaBG` (https://github.com/demosten-com/SrednaBG)
