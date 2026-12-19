@@ -9,7 +9,7 @@ emulator/Simulator**, and the **Android build** (fast on Apple silicon).
 | `ios-ci.yml` | push to `main` (`ios/**`) | `swiftlint --strict`, `swift test`, Simulator `xcodebuild` |
 | `android-build.yml` | push to `main` (app code) | core + app unit tests, `assembleDebug`, lint |
 | `qa.yml` (`smoke`) | push to `main` (`android/**`,`ios/**`,`qa/**`) | Android smoke suite on the emulator |
-| `qa.yml` (`nightly`) | 01:00 Europe/Sofia (cron `7 19 * * *` UTC arrives early; the hosted `wait-for-1am` job holds it until 01:00) + manual | Android **and** iOS full suites, in parallel |
+| `qa.yml` (`nightly`) | 01:00 Europe/Sofia (cron `7 19 * * *` UTC arrives early; the hosted `wait-for-1am` job holds it until 01:00), only if this commit + zone data hasn't passed yet; + manual | Android **and** iOS full suites, in parallel |
 
 ## Security model — why push-to-`main` only
 
@@ -84,6 +84,8 @@ moves to the mini, see the credential-transfer appendix in the implementation pl
 - `boot-emulator.sh` — boot the `Pixel_8a` AVD headless and wait for `sys.boot_completed`.
 - `android-build-install.sh` — `assembleGmsDebug` + `adb install -r` (QA uses the gms
   flavor on the emulator).
+- `nightly-gate.py` — decide whether a scheduled nightly is needed, and record a green
+  one (runs on GitHub-hosted runners, not here).
 - `ios-build-install.sh` — build the Debug `.app`, boot a Simulator, `simctl install`.
 
 ## Single-runner notes
@@ -94,6 +96,24 @@ so they never overlap, and `nightly` runs Android + iOS **concurrently inside on
 would serialise on a single runner). If short build/lint jobs start queueing behind a
 long nightly, register a second runner service for the build jobs and keep
 emulator/Simulator QA on this one.
+
+## When the nightly runs
+
+A scheduled nightly takes this machine for ~5 h, so it runs only when there is
+something it hasn't passed on: a **new commit on `main`**, or a **new zone-data hash**
+in `/api/version`. After the 01:00 wait, the hosted `check-needed` job looks for a
+marker for tonight's commit + hash and skips the nightly if it exists. A green nightly
+leaves that marker (hosted `record-pass` job) as a commit status,
+`qa-nightly/zones-<first 12 of the hash>`, visible on the commit in GitHub.
+
+- A failed or cancelled nightly leaves no marker, so it is retried the next night.
+- If the check can't read the feed or GitHub, the nightly **runs**, with a warning on
+  the run page. The logic is in `.github/scripts/nightly-gate.py`.
+- A manual `workflow_dispatch` always runs. It counts as a pass only with
+  `suite=nightly` and `platforms=both`.
+- A toolchain change on this machine (Xcode, emulator image) does not trigger a run.
+  It can't affect released apps; breakage shows up at the next nightly that runs. Start
+  one by hand to find out sooner.
 
 ## Nightly start time — and a future option
 
@@ -115,7 +135,8 @@ independent of GitHub's scheduler:
 - a LaunchAgent in `~/Library/LaunchAgents` (same GUI session as the runner) with
   `StartCalendarInterval` `Hour=1 Minute=0`;
 - `ProgramArguments`: `/opt/homebrew/bin/gh workflow run qa.yml --repo demosten-com/SrednaBG --ref main`
-  — a `workflow_dispatch`, whose defaults are already `suite=nightly`, `platforms=both`;
+  — a `workflow_dispatch`, whose defaults are already `suite=nightly`, `platforms=both`.
+  Manual runs bypass the `check-needed` gate, so the gate has to change with it;
 - the login needs the `workflow` scope and write access to the repo;
 - load with `launchctl bootstrap gui/$(id -u) <plist>`, test with `launchctl kickstart`.
   A missed 01:00 (machine asleep) fires once on wake.

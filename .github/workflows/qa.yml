@@ -120,15 +120,41 @@ jobs:
           echo "Now $(date '+%F %T %Z'); starting the nightly at $(date -d "@$target" '+%F %T %Z')."
           sleep $(( target - now ))
 
+  # ── Is there anything new to test? ─────────────────────────────────────────
+  # The nightly costs the Mac mini ~5 h, so a scheduled run goes ahead only for
+  # a commit + served zone-data hash that hasn't passed together yet. After the
+  # wait, so it judges what is being served at 01:00. Skipped for
+  # workflow_dispatch: a manual run always runs.
+  check-needed:
+    needs: wait-for-1am
+    # `!cancelled()`: a wait that hit its timeout still leads to a nightly.
+    if: ${{ !cancelled() && github.event_name == 'schedule' && needs.wait-for-1am.result != 'failure' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      statuses: read
+    outputs:
+      run: ${{ steps.gate.outputs.run }}
+    steps:
+      - uses: actions/checkout@v6
+      - name: Look for an earlier pass on this commit + zone data
+        id: gate
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 .github/scripts/nightly-gate.py check
+
   # ── Long nightly run: Android + iOS in PARALLEL within this one job. ───────
   # One runner executes one job at a time, so a matrix would serialise — we run
   # the two platforms as concurrent background processes instead. Wall-clock ≈
   # the slower platform (~2 h) rather than the ~4 h serial sum.
   nightly:
-    needs: wait-for-1am
-    # `!cancelled()` so the job still runs when `wait-for-1am` was skipped
-    # (workflow_dispatch) — a skipped `needs` otherwise skips its dependents.
-    if: ${{ !cancelled() && github.event_name != 'push' && needs.wait-for-1am.result != 'failure' }}
+    needs: [wait-for-1am, check-needed]
+    # `!cancelled()` so the job still runs when the two jobs before it were
+    # skipped (workflow_dispatch) — a skipped `needs` otherwise skips its
+    # dependents. Only an explicit `false` holds the nightly back: no answer
+    # from `check-needed` (skipped, or it broke) means run.
+    if: ${{ !cancelled() && github.event_name != 'push' && needs.wait-for-1am.result != 'failure' && needs.check-needed.outputs.run != 'false' }}
     runs-on: [self-hosted, macOS, srednabg]
     concurrency:
       group: qa
@@ -136,6 +162,8 @@ jobs:
     env:
       SUITE: ${{ github.event.inputs.suite || 'nightly' }}
       PLATFORMS: ${{ github.event.inputs.platforms || 'both' }}
+    outputs:
+      zones-hash: ${{ steps.live-catalog.outputs.hash }}
     steps:
       - uses: actions/checkout@v6
 
@@ -185,7 +213,12 @@ jobs:
       - name: Capture shared live zone catalog
         id: live-catalog
         if: ${{ !cancelled() }}
-        run: python3 -m qa.zone_source --download qa/reports/zones-live.json
+        run: |
+          python3 -m qa.zone_source --download qa/reports/zones-live.json
+          # What `record-pass` vouches for: the catalog driven tonight, which
+          # may be newer than the one `check-needed` saw.
+          hash=$(python3 -c 'import json; print(json.load(open("qa/reports/zones-live.json"))["hash"])')
+          echo "hash=$hash" >> "$GITHUB_OUTPUT"
 
       # ── Run both platforms concurrently ──
       - name: Run nightly suites in parallel
@@ -254,3 +287,27 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: python3 .github/scripts/notify-qa-failure.py
+
+  # ── Remember a green nightly, so `check-needed` can skip the next one. ─────
+  # Its own hosted job because it needs `statuses: write`, and the Mac mini
+  # gets no token that can write to the repo. A manual run counts only when it
+  # was the full nightly on both platforms.
+  record-pass:
+    needs: nightly
+    if: >-
+      ${{ !cancelled() && needs.nightly.result == 'success' &&
+      (github.event_name == 'schedule' ||
+      (github.event.inputs.suite == 'nightly' && github.event.inputs.platforms == 'both')) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      statuses: write
+    steps:
+      - uses: actions/checkout@v6
+      - name: Mark this commit + zone data as passed
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          ZONES_HASH: ${{ needs.nightly.outputs.zones-hash }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: python3 .github/scripts/nightly-gate.py record

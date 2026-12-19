@@ -34,6 +34,22 @@ def _retraced(zone: dict, out_m: float = 1100.0) -> dict:
     return bad
 
 
+def _eastbound_zone(zone_id: str, lat: float, jog_m: float = 0.0) -> dict:
+    """A made-up ~12 km zone running due east, whose centerline first reaches
+    `jog_m` behind the entry camera. Synthetic because the served catalog can
+    stop containing a jogged zone at any refresh."""
+    camera = (lat, 23.0)
+    jog_points = [geo.destination_point(*camera, 270.0, jog_m)] if jog_m else []
+    road = [(lat, 23.0 + i * 0.005) for i in range(1, 30)]
+    cl = [list(p) for p in [camera, *jog_points, *road]]
+    return {
+        "id": zone_id,
+        "start": {"lat": cl[0][0], "lng": cl[0][1]},
+        "end": {"lat": cl[-1][0], "lng": cl[-1][1]},
+        "centerline": cl,
+    }
+
+
 class RetraceSpanTests(unittest.TestCase):
     def test_straight_line_is_clean(self):
         line = [(42.0, 23.0 + i * 0.01) for i in range(20)]
@@ -86,10 +102,13 @@ class JogZoneSelectionTests(unittest.TestCase):
     def test_a_retraced_zone_is_never_the_jog_zone(self):
         """A retraced line whose out-leg starts backwards out-jogs every honest
         zone (it is what `i4-04-west` did) — and must still not be picked."""
-        zones = copy.deepcopy(zone_source.zones_by_id())
+        honest, victim = "jogged-01-east", "retraced-01-east"
+        zones = {
+            honest: _eastbound_zone(honest, 42.0, jog_m=80.0),
+            victim: _eastbound_zone(victim, 42.5),
+        }
         with mock.patch.object(zone_source, "zones_by_id", return_value=zones):
-            honest = jog.longest_jog_zone()["id"]
-            victim = next(z for z in sorted(zones) if z != honest)
+            self.assertEqual(jog.longest_jog_zone()["id"], honest)
             bad = _retraced(zones[victim])
             # Prepend a 140 m stub behind the camera so its jog is the longest.
             cl = jog._oriented_centerline(bad)

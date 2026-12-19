@@ -45,6 +45,9 @@ python -m unittest discover qa/tests
 | `ui` | <1 min | Phone UI walk via mobile-mcp / adb input |
 | `nightly` | Several hours | Live sync + representative + every live zone + edge cases + History + UI |
 
+In CI the scheduled nightly runs only when the commit or the served zone data has
+changed since it last passed (`.github/SELF_HOSTED_RUNNER.md`, "When the nightly runs").
+
 Nightly always uses the live feed by default. CI captures one snapshot and pins
 both platforms to its hash; every published zone and direction is traversed.
 The representative matrix is **additional** settings coverage, not a subset that

@@ -56,10 +56,12 @@ The site is live: the `X-Robots-Tag noindex` header has been dropped so search e
 
 None. The site is static. Edit `web/html/`, copy to `$HOME/srednabg_com/` on Namecheap (FTP/SSH or rsync). No bundler, no minifier.
 
-Deploy (checksum-compare, no `--delete` so the cron-produced `api/` tree survives):
+Deploy (checksum-compare, no `--delete` so the cron-produced `api/` tree survives).
+The SSH login stays out of this public repo: set `SREDNABG_WEB_SSH` (`user@host`) and
+`SREDNABG_WEB_SSH_PORT` in your shell first; the command stops if either is missing.
 
 ```bash
-rsync -avzc --no-perms --exclude '.DS_Store' -e "ssh -p 21098" web/html/ $SREDNABG_WEB_SSH:srednabg_com/
+rsync -avzc --no-perms --exclude '.DS_Store' -e "ssh -p ${SREDNABG_WEB_SSH_PORT:?}" web/html/ "${SREDNABG_WEB_SSH:?}:srednabg_com/"
 ```
 
 `--no-perms` matters: plain `-a` copies the **local** `web/html/` mode onto the remote docroot, and a `700` local dir silently drops the group-execute bit the web server needs — the whole site then answers 403/404. The docroot must stay `750 <account user>:nobody` (same as the other addon domains); if the site goes dark after a deploy, `chmod 750 $HOME/srednabg_com` is the fix.
