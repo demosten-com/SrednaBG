@@ -8,10 +8,10 @@
 Single home for haversine distance / initial bearing / destination-point /
 polyline resampling. Before this module the same four formulas were
 hand-reimplemented in `drive.py`, `screenshots/sequencer.py`, `feed_zone.py`,
-and the edge scenarios (which lazy-imported `scrapers/scripts/make_test_route.py`
+and the edge scenarios (which lazy-imported `scripts/make_test_route.py`
 just to borrow them) — divergent copies could produce subtly different geometry.
 
-Signatures mirror `scrapers/scripts/make_test_route.py` (scalar lat/lng), which
+Signatures mirror `scripts/make_test_route.py` (scalar lat/lng), which
 keeps its own stdlib-only copy on purpose (it must run without `qa/` on the
 path). The `atan2` haversine form matches that copy so the two don't drift on
 tiny distances.

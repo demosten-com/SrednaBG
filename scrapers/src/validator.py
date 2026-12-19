@@ -353,8 +353,8 @@ def _orientation(src: Zone, primary: Zone) -> int:
     """How ``src`` is oriented relative to ``primary``.
 
     Returns +1 (same direction), -1 (reversed), or 0 (undecidable).
-    Tries, in order: endpoint geometry, settlement names, km-marker order
-    vs the road's known km direction.
+    Tries, in order: endpoint geometry, km-marker order vs the road's known
+    km direction, settlement names.
     """
     # Geometric: compare summed endpoint distances for both pairings.
     if src.start.lat != 0 and primary.start.lat != 0:
@@ -366,6 +366,18 @@ def _orientation(src: Zone, primary: Zone) -> int:
         ) + _haversine(src.end.lat, src.end.lng, primary.start.lat, primary.start.lng)
         return 1 if fwd <= rev else -1
 
+    # km-marker order vs the road's known km direction for primary.direction.
+    # Before names: BG TOLL states its markers per endpoint, while the KML's
+    # names can be crossed (Път I-8) and would turn a correct row round.
+    start_km = _parse_km(src.start.km_marker)
+    end_km = _parse_km(src.end.km_marker)
+    directions = ROAD_DIRECTIONS.get(normalize_road(primary.road))
+    if None not in (start_km, end_km, directions) and start_km != end_km:
+        if primary.direction in directions:
+            expected_increasing = primary.direction == directions[0]
+            src_increasing = end_km > start_km
+            return 1 if src_increasing == expected_increasing else -1
+
     # Settlement names (works for BG TOLL, which has no coordinates).
     s_start = _normalize_settlement(src.start.settlement)
     s_end = _normalize_settlement(src.end.settlement)
@@ -376,16 +388,6 @@ def _orientation(src: Zone, primary: Zone) -> int:
             return 1
         if s_start == p_end or (s_end and p_start and s_end == p_start):
             return -1
-
-    # km-marker order vs the road's known km direction for primary.direction.
-    start_km = _parse_km(src.start.km_marker)
-    end_km = _parse_km(src.end.km_marker)
-    directions = ROAD_DIRECTIONS.get(normalize_road(primary.road))
-    if start_km is not None and end_km is not None and directions is not None:
-        if primary.direction in directions:
-            expected_increasing = primary.direction == directions[0]
-            src_increasing = end_km > start_km
-            return 1 if src_increasing == expected_increasing else -1
 
     return 0
 
@@ -406,6 +408,15 @@ def _orient_to(src: Zone | None, primary: Zone) -> Zone | None:
     return src
 
 
+def _latin_settlement(name: str | None) -> str | None:
+    """Latin form of a settlement, without BG TOLL's junction prefix."""
+    if not name:
+        return None
+    bare = re.sub(r"^м/у\s+\d+\s+и\s+п\.в\.\s*", "", name)
+    latin = to_latin(re.sub(r"[\"'„“”]", "", bare)).strip()
+    return latin[:1].upper() + latin[1:]
+
+
 def merge_match(m: ZoneMatch) -> Zone:
     """Merge a ZoneMatch into a single Zone using field priority rules.
 
@@ -424,7 +435,7 @@ def merge_match(m: ZoneMatch) -> Zone:
       `align_centerline_to_endpoints` with the drawn centerline's arc length
       (the apps project onto that polyline to derive "remaining", so it must
       describe the geometry we ship, not the km-marker arithmetic).
-    - Latin names:   TollTracker > KML — the KML authors none.
+    - Latin names:   TollTracker > transliterated — the KML authors none.
     - Direction: from the primary; sources within one match can never disagree,
       because `match_zones` groups on (road, direction).
 
@@ -511,6 +522,9 @@ def merge_match(m: ZoneMatch) -> Zone:
             start_latin = src.start.settlement_latin
             end_latin = src.end.settlement_latin
             break
+    # No source left that carries them: transliterate the Cyrillic names.
+    start_latin = start_latin or _latin_settlement(start_settlement)
+    end_latin = end_latin or _latin_settlement(end_settlement)
 
     # Speed limits: **BG TOLL is the authority — and for limits that means the
     # KML, not the `bgtoll` scraper.** Both are BG TOLL sources, but only the
@@ -611,6 +625,7 @@ def merge_match(m: ZoneMatch) -> Zone:
         if src and src.road_latin:
             road_latin = src.road_latin
             break
+    road_latin = road_latin or to_latin(re.sub(r"^(АМ|Път)\s+", "", road))
 
     return Zone(
         id="",  # Assigned later by assign_ids

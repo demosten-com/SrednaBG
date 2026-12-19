@@ -14,7 +14,7 @@ import org.junit.jupiter.params.provider.ValueSource
 
 /**
  * Guards against the class of bug where GPX files produced by
- * scrapers/scripts/make_test_route.py drift off-road on the approach, causing
+ * scripts/make_test_route.py drift off-road on the approach, causing
  * ZoneDetector to miss zone entry until the drive is already deep inside the
  * zone. Regenerate fixtures via:
  *

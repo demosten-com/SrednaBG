@@ -16,6 +16,7 @@ import com.demosten.srednabg.core.SpeedLimits
 import com.demosten.srednabg.core.Zone
 import com.demosten.srednabg.core.ZoneEndpoint
 import com.google.gson.Gson
+import com.google.gson.JsonParser
 import io.mockk.coEvery
 import io.mockk.coVerify
 import io.mockk.every
@@ -255,5 +256,28 @@ class ZoneRepositoryTest {
 
         assertEquals(SyncResult.Updated, result)
         coVerify { zoneApi.fetchZones() }
+    }
+
+    @Test
+    fun `syncFromServer stores the credit line even when zones are unchanged`() = runTest {
+        val sent = JsonParser.parseString("""{"bg": "Данни", "en": "Data"}""")
+        coEvery { zoneApi.fetchVersion() } returns
+            VersionResponse("2026-07-17T11:51:47Z", "samehash", attribution = sent)
+        every { settingsRepository.cachedZoneHash } returns flowOf("samehash")
+        every { settingsRepository.cachedZoneVersion } returns flowOf("2026-07-17T11:51:47Z")
+
+        assertEquals(SyncResult.UpToDate, repository.syncFromServer())
+
+        coVerify { settingsRepository.setZoneAttribution(ZoneAttribution("Данни", "Data")) }
+    }
+
+    @Test
+    fun `syncFromServer clears a credit line the server stopped sending`() = runTest {
+        coEvery { zoneApi.fetchVersion() } returns VersionResponse("v1", "samehash")
+        every { settingsRepository.cachedZoneHash } returns flowOf("samehash")
+
+        repository.syncFromServer()
+
+        coVerify { settingsRepository.setZoneAttribution(ZoneAttribution()) }
     }
 }

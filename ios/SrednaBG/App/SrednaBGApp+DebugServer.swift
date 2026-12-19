@@ -176,6 +176,16 @@ private func applyDebugSetting(_ settings: SettingsStore, key: String, value: St
     // the day we actually retire a feed.
     case "zone_feed_unsupported":
         settings.zoneFeedUnsupported = asBool
+    // QA only: same property the sync path writes. An empty value clears the
+    // line, as the server not sending one does.
+    case "zone_attribution_bg":
+        settings.zoneAttribution = ZoneAttribution(
+            bg: value.isEmpty ? nil : value, en: settings.zoneAttribution.en
+        )
+    case "zone_attribution_en":
+        settings.zoneAttribution = ZoneAttribution(
+            bg: settings.zoneAttribution.bg, en: value.isEmpty ? nil : value
+        )
     case "debug_auto_stop_seconds":
         if value.isEmpty {
             settings.debugAutoStopSeconds = nil

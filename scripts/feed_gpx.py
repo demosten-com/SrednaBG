@@ -14,16 +14,16 @@ working on a physical phone + DHU (no emulator, no mock-location app).
 Usage:
 
     # Generate a route first (if you don't have one):
-    python scrapers/scripts/make_test_route.py --out /tmp/route.gpx
+    python scripts/make_test_route.py --out /tmp/route.gpx
 
     # Then play it back in real time (requires debug APK installed, DHU open):
-    python scrapers/scripts/feed_gpx.py /tmp/route.gpx
+    python scripts/feed_gpx.py /tmp/route.gpx
 
     # 4x faster playback for impatient QA:
-    python scrapers/scripts/feed_gpx.py /tmp/route.gpx --speed 4
+    python scripts/feed_gpx.py /tmp/route.gpx --speed 4
 
     # Force a specific Hz if the GPX has no <time> tags:
-    python scrapers/scripts/feed_gpx.py /tmp/route.gpx --hz 2
+    python scripts/feed_gpx.py /tmp/route.gpx --hz 2
 
 Prereq: the debug APK must be installed and SrednaBG must be open on the
 DHU so ``LocationTrackingService`` is live (it is started automatically

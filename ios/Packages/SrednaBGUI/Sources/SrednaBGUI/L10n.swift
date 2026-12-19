@@ -104,6 +104,9 @@ public enum L10n {
     public static var aboutLicense: String { loc("aboutLicense") }
     public static var aboutAttribution: String { loc("aboutAttribution") }
     public static var aboutZoneData: String { loc("aboutZoneData") }
+    /// Which language the strings on screen are in ("bg" / "en"). Not shown;
+    /// read from the same file as they are, so it can't disagree with them.
+    public static var uiLanguage: String { loc("uiLanguage") }
 
     // MARK: Map
     public static var mapZoomIn: String { loc("mapZoomIn") }

@@ -86,7 +86,10 @@
     <string name="about_version">Версия %s</string>
     <string name="about_license">Отворен код — MIT лиценз</string>
     <string name="about_attribution">Карти: \u00A9 OpenMapTiles \u00A9 OpenStreetMap contributors</string>
-    <string name="about_zone_data">Данни за зони: БГ ТОЛ, TollTracker.eu</string>
+    <!-- Shown until the server has sent its own line (see ZoneAttribution). -->
+    <string name="about_zone_data">Данни за зони: официални публични източници</string>
+    <!-- Which language this file is. Not shown. -->
+    <string name="ui_language">bg</string>
 
     <!-- Permission gating -->
     <string name="permission_required_title">Нужно е разрешение \"Винаги\" за местоположение</string>

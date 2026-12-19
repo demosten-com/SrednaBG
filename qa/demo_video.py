@@ -63,7 +63,7 @@ from qa.drive import parse_gpx, pump  # noqa: E402
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 ZONES_JSON = REPO_ROOT / "backend" / "data" / "zones.json"
-MAKE_TEST_ROUTE = REPO_ROOT / "scrapers" / "scripts" / "make_test_route.py"
+MAKE_TEST_ROUTE = REPO_ROOT / "scripts" / "make_test_route.py"
 OUT_DIR = REPO_ROOT / "qa" / "out" / "video"
 FIXTURES_DIR = REPO_ROOT / "qa" / "fixtures" / "gpx"
 
@@ -76,7 +76,7 @@ AUDIO_EXTS = (".m4a", ".aac", ".wav", ".mp3", ".aif", ".aiff", ".caf")
 
 
 def _load_route_helpers():
-    """Import scrapers/scripts/make_test_route.py without installing it."""
+    """Import scripts/make_test_route.py without installing it."""
     spec = importlib.util.spec_from_file_location("make_test_route", MAKE_TEST_ROUTE)
     if not spec or not spec.loader:
         raise RuntimeError(f"could not load {MAKE_TEST_ROUTE}")

@@ -8,7 +8,7 @@ import Testing
 @testable import SrednaBGCore
 
 /// Mirrors GeneratedGpxDetectionTest.kt — guards against the class of bug
-/// where GPX files produced by `scrapers/scripts/make_test_route.py` drift
+/// where GPX files produced by `scripts/make_test_route.py` drift
 /// off-road on the approach, so ZoneDetector misses zone entry until the drive
 /// is already deep inside the zone.
 @Suite("GeneratedGpxDetection")

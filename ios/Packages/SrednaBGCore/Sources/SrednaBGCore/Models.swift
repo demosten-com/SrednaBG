@@ -84,8 +84,8 @@ public struct SpeedLimits: Sendable, Equatable, Hashable, Codable {
     /// Decodes a payload that omits `truck` / `bus`, falling back to the car
     /// limit rather than failing.
     ///
-    /// TollTracker tiles carry a single `speed_limit`, so a zone that merges
-    /// without a BG TOLL or KML partner publishes `{"car": 90}` alone. With the
+    /// A source may state a single limit, so a zone nothing else completes
+    /// publishes `{"car": 90}` alone. With the
     /// synthesized `Codable` conformance that missing key throws
     /// `keyNotFound`, which fails the decode of the **entire** `ZonesResponse`
     /// — one under-populated zone silently wedges zone sync forever (2026-08,

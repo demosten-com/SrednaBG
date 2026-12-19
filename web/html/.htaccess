@@ -61,7 +61,7 @@ RedirectMatch 404 ~$
 #    install fetches, so those two rules must never move. Feed N>1 is served
 #    from the parallel /api/zones.N + /api/version.N (files zones.N.json /
 #    version.N.json), which exist so a payload the older clients cannot parse
-#    can be published without reaching them. See scrapers/src/feeds.py.
+#    can be published without reaching them. See contracts/README.md.
 # ---------------------------------------------------------------------------
 <IfModule mod_rewrite.c>
     RewriteRule ^api/zones$   api/zones.json   [L]

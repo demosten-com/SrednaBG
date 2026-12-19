@@ -5,7 +5,7 @@
 
 """Dependency preflight for the QA / screenshot entry points.
 
-Same three-state behaviour as scrapers/src/_preflight.py (run / re-exec under an
+Same three-state behaviour as scripts/setup-python.sh (run / re-exec under an
 unactivated .venv / instruct), so a fresh clone gets an actionable message
 instead of a raw ``ModuleNotFoundError``. Stdlib-only; call before the
 third-party imports.

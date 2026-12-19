@@ -7,8 +7,7 @@
 """Tell the Telegram bot that the nightly QA job failed.
 
 Failure-only by design: the workflow calls this under `if: failure()`, so a
-green night is silent. Same bot and chat as the scraper cron
-(`scrapers/src/notify.py`), but the credentials are a separate copy — the cron
+green night is silent. Same bot and chat as the zone-data cron, but the credentials are a separate copy — the cron
 reads `~/.config/srednabg/scraper.env` on the web host, this reads the
 `TELEGRAM_BOT_TOKEN` / `TELEGRAM_CHAT_ID` repository secrets.
 

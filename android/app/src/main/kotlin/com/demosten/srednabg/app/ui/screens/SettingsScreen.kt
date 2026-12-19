@@ -86,6 +86,7 @@ fun SettingsScreen(viewModel: SettingsViewModel = hiltViewModel()) {
     val zoneDataHash by viewModel.zoneDataHash.collectAsStateWithLifecycle()
     val zoneCount by viewModel.zoneCount.collectAsStateWithLifecycle()
     val zoneFeedUnsupported by viewModel.zoneFeedUnsupported.collectAsStateWithLifecycle()
+    val zoneAttribution by viewModel.zoneAttribution.collectAsStateWithLifecycle()
 
     val snackbarHostState = remember { SnackbarHostState() }
     val context = LocalContext.current
@@ -597,9 +598,16 @@ fun SettingsScreen(viewModel: SettingsViewModel = hiltViewModel()) {
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         Text(
-            text = stringResource(R.string.about_zone_data),
+            // `ui_language` comes from the same resource file as every other
+            // string on screen, so the served line can't end up in a different
+            // language than the text around it.
+            text = zoneAttribution.text(stringResource(R.string.ui_language))
+                ?: stringResource(R.string.about_zone_data),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier
+                .semantics { testTagsAsResourceId = true }
+                .testTag("about-zone-data"),
         )
         }
     }

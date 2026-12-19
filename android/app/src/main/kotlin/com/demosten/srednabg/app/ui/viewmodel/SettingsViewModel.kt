@@ -9,6 +9,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.demosten.srednabg.app.data.SettingsRepository
 import com.demosten.srednabg.app.data.SyncResult
+import com.demosten.srednabg.app.data.ZoneAttribution
 import com.demosten.srednabg.app.data.ZoneRepository
 import com.demosten.srednabg.app.data.ZoneSyncScheduler
 import com.demosten.srednabg.core.MapThemeMode
@@ -90,6 +91,10 @@ class SettingsViewModel @Inject constructor(
     /** True once the server reports this build's zone-data feed as retired. */
     val zoneFeedUnsupported: StateFlow<Boolean> = settingsRepository.zoneFeedUnsupported
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), false)
+
+    /** The served zone-data credit line; empty until a sync has brought one. */
+    val zoneAttribution: StateFlow<ZoneAttribution> = settingsRepository.zoneAttribution
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), ZoneAttribution())
 
     val zoneCount: StateFlow<Int> = zoneRepository.zones
         .map { it.size }

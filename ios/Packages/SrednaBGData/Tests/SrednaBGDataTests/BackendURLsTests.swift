@@ -45,7 +45,7 @@ struct BackendURLsTests {
         #expect(urls.mapBundleURL.absoluteString == "https://srednabg.com/api/map/bundle.zip")
     }
 
-    /// Kept in sync with `scrapers/contracts/manifest.json` and the Feed column
+    /// Kept in sync with `contracts/manifest.json` and the Feed column
     /// in VERSIONS.md. If this fails, the change was deliberate — update those
     /// two as well, and check `Bundled Zones` still finds `zones.N.json`.
     @Test

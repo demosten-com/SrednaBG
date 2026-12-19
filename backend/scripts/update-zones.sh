@@ -4,37 +4,35 @@
 #
 # SrednaBG — backend / scripts
 
-# Update zone data from scrapers output.
+# Stage a published-format zones.json as the copy both apps bundle.
 #
-# Stages scrapers/data/zones.json into backend/data/ (local inspection copy)
-# and generates a matching version.json metadata file. The metadata follows the
-# production convention (scrapers/src/output.py write_target_dir): `version`
+# Copies it to backend/data/ and generates a matching version.json. `version`
 # and `hash` are the values embedded in zones.json — the canonical content hash
 # that excludes volatile per-zone fields — not a raw digest of the file bytes.
 # An existing map_hash (patched in by build-map-bundle.sh) is preserved.
 #
-# Every data feed the scraper wrote is staged, not just feed 1: `zones.json`
+# Every data feed beside it is staged, not just feed 1: `zones.json`
 # (feed 1, the name every published install fetches) plus any `zones.N.json`
 # beside it. Each app bundles the file matching the feed it was compiled
 # against, so a feed missing here is a build that silently falls back to
 # somebody else's data.
 #
 # Usage:
-#   ./update-zones.sh [path/to/zones.json]
+#   bash backend/scripts/update-zones.sh path/to/zones.json
 
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 DATA_DIR="$SCRIPT_DIR/../data"
-REPO_ROOT="$SCRIPT_DIR/../.."
 
-ZONES_SOURCE="${1:-$REPO_ROOT/scrapers/data/zones.json}"
+if [ $# -ne 1 ]; then
+    echo "usage: bash backend/scripts/update-zones.sh <path/to/zones.json>" >&2
+    exit 2
+fi
+ZONES_SOURCE="$1"
 
 if [ ! -f "$ZONES_SOURCE" ]; then
-    echo "ERROR: zones.json not found at $ZONES_SOURCE"
-    echo ""
-    echo "Generate it first:"
-    echo "  cd scrapers && python -m src.output"
+    echo "ERROR: zones.json not found at $ZONES_SOURCE" >&2
     exit 1
 fi
 
@@ -52,7 +50,7 @@ from pathlib import Path
 source, dest_dir = Path(sys.argv[1]), Path(sys.argv[2])
 
 # Feed 1 is the unsuffixed pair; feed N is `zones.N.json` / `version.N.json`.
-# Mirrors scrapers/src/feeds.py — the one place that rule is allowed to live.
+# Same rule as the apps' endpointPath() and the publishing pipeline.
 feeds = [(1, source)] + sorted(
     (int(m.group(1)), p)
     for p in source.parent.glob("zones.[0-9]*.json")

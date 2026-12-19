@@ -21,13 +21,13 @@ from pathlib import Path
 
 from src._preflight import require
 
-require("bs4", "requests", "overpy", "pydantic", module="src.output")
+require("bs4", "requests", "pydantic", module="src.output")
 
 from src import (  # noqa: E402
     bgtoll_scraper,
     kml_scraper,
     # osm_overpass,  # disabled for now — see run_pipeline()
-    tolltracker_fetcher,
+    # tolltracker_fetcher,  # disabled, source closed — see run_pipeline()
 )
 from src.client_contract import ContractError, contract_violations  # noqa: E402
 from src.feeds import (  # noqa: E402
@@ -107,14 +107,17 @@ def run_pipeline() -> ZoneDatabase:
 
     source_errors: list[str] = []
     bgtoll_zones = _scrape_source("BG TOLL", bgtoll_scraper.scrape, source_errors)
-    # BG TOLL runs first so its settlement pairs can place TollTracker
-    # features whose titles carry no road suffix (see parse_feature).
-    road_lookup = tolltracker_fetcher.road_lookup_from_zones(bgtoll_zones)
-    tolltracker_zones = _scrape_source(
-        "TollTracker",
-        lambda: tolltracker_fetcher.scrape(road_lookup),
-        source_errors,
-    )
+    # TollTracker disabled: it closed its tile data in 2026-12 (HTTP 403). The
+    # fetcher and its tests stay as an example of reading a vector-tile source.
+    # The merge takes coordinates from the KML when this list is empty. To add a
+    # source of your own, return its zones here through _scrape_source:
+    # road_lookup = tolltracker_fetcher.road_lookup_from_zones(bgtoll_zones)
+    # tolltracker_zones = _scrape_source(
+    #     "TollTracker",
+    #     lambda: tolltracker_fetcher.scrape(road_lookup),
+    #     source_errors,
+    # )
+    tolltracker_zones: list = []
     kml_zones = _scrape_source("KML", kml_scraper.scrape, source_errors)
 
     # OSM Overpass disabled for now: the API answers 406 and OSM has no

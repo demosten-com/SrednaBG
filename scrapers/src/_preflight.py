@@ -56,5 +56,5 @@ def require(*mods: str, module: str | None = None) -> None:
         f"error: Python env not set up (.venv missing or incomplete: "
         f"{', '.join(missing)}).\n"
     )
-    sys.stderr.write("error: run `bash scripts/setup-python.sh`, then retry.\n")
+    sys.stderr.write("error: run `pip install -r scrapers/requirements.txt`, then retry.\n")
     raise SystemExit(1)

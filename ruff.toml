@@ -1,0 +1,14 @@
+# ruff config for the Python helpers outside contracts/ and qa/, which have
+# their own (ruff uses the nearest config and does not merge them).
+#
+# The rules are named because ruff's built-in default set grows between
+# versions: without this file a fresh install reports findings an older one
+# does not, for code nobody changed.
+
+line-length = 88
+target-version = "py311"
+# Frozen, and a separate repository.
+extend-exclude = ["scrapers", "scrapers-v2"]
+
+[lint]
+select = ["E4", "E7", "E9", "F"]

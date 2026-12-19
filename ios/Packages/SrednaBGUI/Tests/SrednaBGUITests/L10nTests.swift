@@ -31,9 +31,19 @@ struct L10nTests {
         "settingMapHeadingUp", "settingMapHeadingUpDesc",
         "settingSyncNow", "syncUpdated", "syncUpToDate", "syncFailed",
         "settingZones", "settingZoneDataDate", "settingZoneDataHash",
-        "aboutTitle", "aboutVersion", "aboutLicense", "aboutAttribution", "aboutZoneData",
+        "aboutTitle", "aboutVersion", "aboutLicense", "aboutAttribution", "aboutZoneData", "uiLanguage",
         "mapZoomIn", "mapZoomOut", "mapHeadingUp", "mapNorthUp", "mapFollow", "mapNoZones"
     ]
+
+    /// The served credit line is chosen by this, so it must name its own file.
+    @Test
+    func uiLanguageNamesTheLanguageOnScreen() {
+        defer { L10n.currentLanguage = .system }
+        L10n.currentLanguage = .bg
+        #expect(L10n.uiLanguage == "bg")
+        L10n.currentLanguage = .en
+        #expect(L10n.uiLanguage == "en")
+    }
 
     /// Sanity: every settings-key string used by `SettingsScreen` is non-empty.
     /// Catches future renames that drop a key without updating the screen.

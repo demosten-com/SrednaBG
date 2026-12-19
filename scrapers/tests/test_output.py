@@ -225,73 +225,48 @@ class TestSourceFailure:
     """Any failed or empty source aborts the run — publishing without a
     source would silently degrade the shipped data."""
 
-    def _patch_sources(self, monkeypatch, bgtoll, tolltracker, kml):
+    def _patch_sources(self, monkeypatch, bgtoll, kml):
         monkeypatch.setattr(output.bgtoll_scraper, "scrape", bgtoll)
-        monkeypatch.setattr(output.tolltracker_fetcher, "scrape", tolltracker)
         monkeypatch.setattr(output.kml_scraper, "scrape", kml)
 
     def test_raising_source_fails_the_pipeline(self, monkeypatch):
-        def broken(road_lookup=None):
-            raise ValueError("tile schema changed")
+        def broken():
+            raise ValueError("page layout changed")
 
         self._patch_sources(
             monkeypatch,
-            bgtoll=lambda: [_sample_zone()],
-            tolltracker=broken,
+            bgtoll=broken,
             kml=lambda: [_sample_zone()],
         )
         with pytest.raises(output.SourceFailure) as exc:
             output.run_pipeline()
         assert exc.value.errors == [
-            "TollTracker: ValueError: tile schema changed"
+            "BG TOLL: ValueError: page layout changed"
         ]
 
     def test_empty_source_fails_the_pipeline(self, monkeypatch):
         self._patch_sources(
             monkeypatch,
             bgtoll=lambda: [_sample_zone()],
-            tolltracker=lambda road_lookup=None: [_sample_zone()],
             kml=lambda: [],
         )
         with pytest.raises(output.SourceFailure) as exc:
             output.run_pipeline()
         assert exc.value.errors == ["KML: returned no zones"]
 
-    def test_tolltracker_gets_road_lookup_from_bgtoll(self, monkeypatch):
-        seen = {}
-
-        def tolltracker(road_lookup=None):
-            seen["lookup"] = road_lookup
-            return [_sample_zone()]
-
-        self._patch_sources(
-            monkeypatch,
-            bgtoll=lambda: [_sample_zone()],
-            tolltracker=tolltracker,
-            kml=lambda: [],  # fail the run after the sources have run
-        )
-        with pytest.raises(output.SourceFailure):
-            output.run_pipeline()
-        z = _sample_zone()
-        assert seen["lookup"] == output.tolltracker_fetcher.road_lookup_from_zones(
-            [z]
-        )
-        assert list(seen["lookup"].values()) == [z.road]
-
     def test_all_failures_reported_together(self, monkeypatch):
-        def broken(road_lookup=None):
+        def broken():
             raise ConnectionError("timed out")
 
         self._patch_sources(
-            monkeypatch, bgtoll=broken, tolltracker=broken, kml=lambda: []
+            monkeypatch, bgtoll=broken, kml=lambda: []
         )
         with pytest.raises(output.SourceFailure) as exc:
             output.run_pipeline()
-        assert exc.value.errors[:2] == [
+        assert exc.value.errors == [
             "BG TOLL: ConnectionError: timed out",
-            "TollTracker: ConnectionError: timed out",
+            "KML: returned no zones",
         ]
-        assert exc.value.errors[-1] == "KML: returned no zones"
 
     def test_main_exits_nonzero_and_leaves_files(
         self, tmp_path, monkeypatch, caplog

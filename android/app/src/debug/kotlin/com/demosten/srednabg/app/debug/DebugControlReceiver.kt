@@ -240,6 +240,14 @@ class DebugControlReceiver : BroadcastReceiver() {
             // flag, which no live feed sets — the notice would otherwise be
             // untestable until the day we actually retire a feed.
             "zone_feed_unsupported" -> settings.setZoneFeedUnsupported(raw.toBooleanStrict())
+            // QA only: same setter the sync path uses. An empty value clears the
+            // line, as the server not sending one does.
+            "zone_attribution_bg" -> settings.setZoneAttribution(
+                settings.zoneAttribution.first().copy(bg = raw.ifEmpty { null }),
+            )
+            "zone_attribution_en" -> settings.setZoneAttribution(
+                settings.zoneAttribution.first().copy(en = raw.ifEmpty { null }),
+            )
             "zone_sync_enabled" -> settings.setZoneSyncEnabled(raw.toBooleanStrict())
             "overlay_enabled" -> settings.setOverlayEnabled(raw.toBooleanStrict())
             else -> throw IllegalArgumentException("unknown setting key: $key")

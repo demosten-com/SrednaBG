@@ -86,7 +86,10 @@
     <string name="about_version">Version %s</string>
     <string name="about_license">Open source — MIT License</string>
     <string name="about_attribution">Map data: \u00A9 OpenMapTiles \u00A9 OpenStreetMap contributors</string>
-    <string name="about_zone_data">Zone data: BG TOLL, TollTracker.eu</string>
+    <!-- Shown until the server has sent its own line (see ZoneAttribution). -->
+    <string name="about_zone_data">Zone data: official public sources</string>
+    <!-- Which language this file is. Not shown. -->
+    <string name="ui_language">en</string>
 
     <!-- Permission gating -->
     <string name="permission_required_title">"Always" location permission needed</string>

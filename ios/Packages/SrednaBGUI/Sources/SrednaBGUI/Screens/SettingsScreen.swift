@@ -213,9 +213,10 @@ public struct SettingsScreen: View {
             Text(L10n.aboutAttribution)
                 .font(.caption)
                 .foregroundStyle(.secondary)
-            Text(L10n.aboutZoneData)
+            Text(settings.zoneAttribution.text(language: L10n.uiLanguage) ?? L10n.aboutZoneData)
                 .font(.caption)
                 .foregroundStyle(.secondary)
+                .accessibilityIdentifier("about-zone-data")
         } header: {
             VStack(alignment: .leading, spacing: 8) {
                 Text(L10n.aboutTitle)

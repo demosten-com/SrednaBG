@@ -1,22 +1,22 @@
 # backend/
 
-Build-time tooling for the offline map bundle the apps ship — a single self-contained script needing only Java + standard CLI tools. No services to run; the apps are offline-first and the production zone API is served by the scraper cron on the Namecheap shared host (see `scrapers/CLAUDE.md` "Hosted deployment"). The former Docker Compose serving stack (tileserver-gl + nginx) and `download-tiles.sh` are retired.
+Build-time tooling for the offline map bundle the apps ship — a single self-contained script needing only Java + standard CLI tools. No services to run; the apps are offline-first and the production zone API is served from the Namecheap shared host by a private pipeline. The former Docker Compose serving stack (tileserver-gl + nginx) and `download-tiles.sh` are retired.
 
 Scripts:
 - `build-map-bundle.sh` — self-contained: downloads the pinned Planetiler JAR + Geofabrik Bulgaria OSM, generates z5–z12 tiles, packs the bundle from the in-repo `map-assets/`, cleans all scratch. `--keep-tiles` also drops a standalone mbtiles in `tiles/`.
 - `compute-map-hash.py` — deterministic content hash for `map_hash` (see below).
 - `derive-dark-style.py` — derives `style-dark.json` from the light style.
 - `fetch-fdroid-map-bundle.sh` — F-Droid prebuild fetch+verify of `map-bundle-<tag>.zip` from the GitHub Release (tag derived from `versionName`, digest read from `web/fdroid/map-bundle-checksums.txt` — no per-release edit).
-- `update-zones.sh` — local-inspection helper that stages `scrapers/data/zones.json` → `data/` + writes a `version.json`. Stages **every data feed** it finds beside the source (`zones.json` = feed 1, plus any `zones.N.json`), since each app bundles the file matching the feed it was compiled against — see `scrapers/CLAUDE.md` "Data feeds". Not the release path: `bash scrapers/scripts/refresh-zones.sh` is the canonical refresh, syncing the scraper output into `backend/data/zones.json`.
+- `update-zones.sh` — stages a given published-format `zones.json` → `data/` + writes a matching `version.json`. Stages **every data feed** it finds beside the source (`zones.json` = feed 1, plus any `zones.N.json`), since each app bundles the file matching the feed it was compiled against — see `contracts/README.md` "Feeds".
 - `map-assets/` — vendored static style template + Noto Sans glyph PBFs (the build's inputs; see `map-assets/LICENSE-NOTES.md`).
 
-`backend/data/zones.json` is the **single source of truth** both apps bundle at build time (iOS `Bundled Zones` phase, Android `prepareZonesAsset` task); it is committed, byte-identical to `scrapers/data/zones.json`. The map bundle below is independent of zone data.
+`backend/data/zones.json` is the **single source of truth** both apps bundle at build time (iOS `Bundled Zones` phase, Android `prepareZonesAsset` task); it is committed, and `contracts/tests/test_published_data.py` checks it. The map bundle below is independent of zone data.
 
 ## Build commands
 
 ```bash
 bash backend/scripts/build-map-bundle.sh # Self-contained offline map bundle (Java 21+)
-bash backend/scripts/update-zones.sh     # Stage zones.json + version.json into data/
+bash backend/scripts/update-zones.sh path/to/zones.json  # Stage it + version.json into data/
 ```
 
 ## Offline map bundle (build step)

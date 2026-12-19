@@ -22,9 +22,6 @@ from src.validator import centerline_retrace_spans, validate
 from src.zone_schema import ZoneDatabase
 
 DATA_PATH = Path(__file__).parent.parent / "data" / "zones.json"
-BACKEND_DATA_PATH = (
-    Path(__file__).parent.parent.parent / "backend" / "data" / "zones.json"
-)
 
 
 @pytest.fixture(scope="module")
@@ -72,9 +69,3 @@ class TestShippedData:
         means the repair was refused or skipped."""
         retraced = [z.id for z in db.zones if centerline_retrace_spans(z.centerline)]
         assert retraced == []
-
-    def test_backend_copy_is_byte_identical(self):
-        assert DATA_PATH.read_bytes() == BACKEND_DATA_PATH.read_bytes(), (
-            "scrapers/data/zones.json and backend/data/zones.json have "
-            "diverged — run scrapers/scripts/refresh-zones.sh"
-        )

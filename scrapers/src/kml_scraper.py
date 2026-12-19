@@ -24,7 +24,7 @@ import zipfile
 from datetime import UTC, datetime
 
 from src.fetch import fetch_bytes
-from src.geo import haversine_m, point_to_polyline_m
+from src.geo import haversine_m, point_to_polyline_m, polyline_length_m
 from src.roads import (
     infer_direction_from_coords,
     opposite_direction,
@@ -341,7 +341,9 @@ def segments_to_zones(
 
             distance_m = seg.get("distance_m", 0)
             if distance_m <= 0:
-                continue
+                # A section can be drawn but state no length (Кабиле –
+                # Воденичане, 2026-12); the line itself says how long it is.
+                distance_m = max(1, round(polyline_length_m(centerline)))
 
             # Speed limits
             car_limit = seg.get("car_limit", 140 if is_motorway else 90)

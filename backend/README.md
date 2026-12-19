@@ -3,8 +3,8 @@
 Build-time tooling for the **offline map bundle** that ships inside the Android
 APK and iOS app, plus a small helper for staging zone data locally. No services
 to run — the apps are offline-first, and the production zone API (`/api/zones`,
-`/api/version`) is served by the scraper cron on the Namecheap shared host (see
-`scrapers/CLAUDE.md` "Hosted deployment" and `web/CLAUDE.md`).
+`/api/version`) is served from the Namecheap shared host by a private pipeline
+(see `web/CLAUDE.md`).
 
 ## Prerequisites
 
@@ -33,16 +33,14 @@ contributors (ODbL); see `map-assets/LICENSE-NOTES.md`.
 ### 2. (Optional) Stage zone data locally
 
 `data/zones.json` is the **single source of truth** both apps bundle at build
-time (committed, byte-identical to `scrapers/data/zones.json`). Refresh it from a
-fresh scrape with the canonical helper:
+time. It is committed, so building needs nothing more; the maintainer refreshes it
+before a release. To try a catalog of your own, or the live one:
 
 ```bash
-bash ../scrapers/scripts/refresh-zones.sh   # scrape -> scrapers/data/ + sync backend/data/
+curl -fsS https://srednabg.com/api/zones -o /tmp/zones.json
+bash scripts/update-zones.sh /tmp/zones.json   # copies it and writes version.json
+python -m pytest ../contracts                  # would the released apps accept it?
 ```
-
-`scripts/update-zones.sh` is a lighter local-inspection alternative — it copies a
-generated `zones.json` into `data/` and writes a matching `data/version.json`. The
-live `/api/*` metadata is produced by the scraper cron, not from here.
 
 ## Layout
 

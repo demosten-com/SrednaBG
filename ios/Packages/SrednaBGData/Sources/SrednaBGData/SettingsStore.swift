@@ -57,6 +57,16 @@ public final class SettingsStore {
         didSet { defaults.set(zoneFeedUnsupported, forKey: SettingsKey.zoneFeedUnsupported) }
     }
 
+    /// Replaced on every successful `/api/version` fetch, so a line the server
+    /// stops sending goes away.
+    public var zoneAttribution: ZoneAttribution {
+        didSet {
+            // `set(nil, forKey:)` removes the key.
+            defaults.set(zoneAttribution.bg, forKey: SettingsKey.zoneAttributionBg)
+            defaults.set(zoneAttribution.en, forKey: SettingsKey.zoneAttributionEn)
+        }
+    }
+
     public var mapHeadingUp: Bool {
         didSet { defaults.set(mapHeadingUp, forKey: SettingsKey.mapHeadingUp) }
     }
@@ -134,6 +144,10 @@ public final class SettingsStore {
             ?? SettingsDefaults.cachedMapHash
         self.zoneFeedUnsupported = (defaults.object(forKey: SettingsKey.zoneFeedUnsupported) as? Bool)
             ?? SettingsDefaults.zoneFeedUnsupported
+        self.zoneAttribution = ZoneAttribution(
+            bg: defaults.string(forKey: SettingsKey.zoneAttributionBg),
+            en: defaults.string(forKey: SettingsKey.zoneAttributionEn)
+        )
         self.mapHeadingUp = (defaults.object(forKey: SettingsKey.mapHeadingUp) as? Bool)
             ?? SettingsDefaults.mapHeadingUp
         self.mapThemeMode = (defaults.string(forKey: SettingsKey.mapThemeMode))

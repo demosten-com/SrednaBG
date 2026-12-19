@@ -1,3 +1,6 @@
+> **Frozen 2026-12-19. Not used, not run by CI, not deployed. Do not edit or import.** See `README.md`.
+> The current client contract is `/contracts`; the live pipeline is private. Everything below describes the folder as it was, with one change: TollTracker is switched off in `run_pipeline()` since it closed its data, so coordinates come from the KML and Latin names are transliterated. The folder is self-contained; its tests no longer compare it with the rest of the repository.
+
 # scrapers/
 
 Python data pipeline (BeautifulSoup, requests, overpy) that scrapes zone data from 3 sources and produces `zones.json` (84 zones). Merges overlapping zones (prefer TollTracker coords, BG TOLL official status, OSM centerlines). Pydantic schema validation. 12 source files + 12 test files. `scripts/make_test_route.py` (stdlib-only) generates GPX drive-throughs from zone centerlines for emulator testing.

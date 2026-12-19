@@ -18,8 +18,8 @@ public enum ZoneSyncDecision: Sendable {
 /// Recency gate for zone data. A hash mismatch alone does not mean the server
 /// is newer — a client bundling a fresh local scrape can be ahead of the
 /// weekly server cron. The `version` field is the scrape timestamp in the
-/// fixed format `yyyy-MM-ddTHH:mm:ssZ` (UTC, zero-padded — see
-/// `scrapers/src/zone_schema.py now_version()`), so lexicographic order equals
+/// fixed format `yyyy-MM-ddTHH:mm:ssZ` (UTC, zero-padded — written
+/// by the publisher), so lexicographic order equals
 /// chronological order. Values that don't match that format (legacy "", "v1")
 /// are treated as not comparable and fall back to the pre-recency behavior.
 ///

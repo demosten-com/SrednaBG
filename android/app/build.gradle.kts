@@ -7,7 +7,7 @@ import java.time.Instant
 // choice is compile-time and never negotiated at runtime, so this literal is
 // the whole answer to "which data does this build see" — both over the network
 // and in the APK. Bump it only alongside a matching entry in
-// scrapers/contracts/manifest.json and a Feed row in VERSIONS.md.
+// contracts/manifest.json and a Feed row in VERSIONS.md.
 val zoneFeedVersion = 1
 val zoneFeedSuffix = if (zoneFeedVersion == 1) "" else ".$zoneFeedVersion"
 
@@ -270,7 +270,6 @@ val prepareMapAssets by tasks.registering(Copy::class) {
 // everything it later syncs.
 val zonesSource = rootProject.file("../backend/data/zones$zoneFeedSuffix.json")
 val zonesAssetDest = layout.projectDirectory.file("src/main/assets/zones.json")
-val zoneRefreshCmd = "bash scrapers/scripts/refresh-zones.sh"
 
 val prepareZonesAsset by tasks.registering {
     group = "build"
@@ -281,7 +280,7 @@ val prepareZonesAsset by tasks.registering {
         if (!zonesSource.exists()) {
             throw GradleException(
                 "[prepareZonesAsset] bundled zones JSON not found at $zonesSource. " +
-                    "Regenerate it with `$zoneRefreshCmd`."
+                    "It is committed to the repository; restore it from git."
             )
         }
         zonesSource.copyTo(zonesAssetDest.asFile, overwrite = true)
@@ -291,7 +290,7 @@ val prepareZonesAsset by tasks.registering {
 // Zone-data freshness check. zones.json is a point-in-time scrape (its top-level
 // `version` field is the scrape timestamp, ISO-8601 UTC). Zone data older than
 // this many days may ship outdated camera zones / speed limits, so warn at build
-// time and print the exact refresh command. This only WARNS — it never fails the
+// time. This only WARNS — it never fails the
 // build — so a machine without Python / network can still build. Reads the
 // shared source directly (mirrors the iOS `Bundled Zones` Run Script phase).
 val zoneDataMaxAgeDays = 10L
@@ -324,8 +323,7 @@ val checkZoneDataFreshness by tasks.registering {
             logger.warn(
                 "\nwarning: Bundled zone data is $ageDays days old (scraped $version; " +
                     "threshold $zoneDataMaxAgeDays days). Camera zones / speed limits may be stale.\n" +
-                    "         Refresh it with:\n" +
-                    "             $zoneRefreshCmd\n"
+                    "         Update backend/data/zones.json before a release.\n"
             )
         }
     }

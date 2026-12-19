@@ -78,7 +78,8 @@
 "aboutVersion" = "Версия %@";
 "aboutLicense" = "Отворен код с MIT лиценз";
 "aboutAttribution" = "Карти: © OpenMapTiles © OpenStreetMap contributors";
-"aboutZoneData" = "Данни за зони: БГ ТОЛ, TollTracker.eu";
+"aboutZoneData" = "Данни за зони: официални публични източници";
+"uiLanguage" = "bg";
 
 /* Map */
 "mapZoomIn" = "Приближаване";

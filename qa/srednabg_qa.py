@@ -289,6 +289,7 @@ def _ui_suite() -> list[Scenario]:
         font_scale_cards,
         history_show_on_map,
         smoke_walk_scenario,
+        zone_attribution,
         zone_feed_unsupported,
     )
     return [
@@ -296,6 +297,7 @@ def _ui_suite() -> list[Scenario]:
         font_scale_cards.build(),
         history_show_on_map.build(),
         zone_feed_unsupported.build(),
+        zone_attribution.build(),
     ]
 
 

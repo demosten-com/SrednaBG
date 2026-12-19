@@ -5,7 +5,7 @@
 # bar explicit and reproducible instead of "whatever this ruff version defaults
 # to".
 #
-# Note the deliberate difference from `scrapers/ruff.toml`, which additionally
+# Note the deliberate difference from `contracts/ruff.toml`, which additionally
 # selects I (import sorting), B (bugbear) and UP (pyupgrade): applying that set
 # here reports ~158 mostly-mechanical findings across the harness, and the
 # harness can only be regression-tested against a booted emulator/simulator.

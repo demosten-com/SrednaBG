@@ -57,6 +57,8 @@ class ZoneRepository @Inject constructor(
             // changing, so the branch that learns about it is the one that
             // decides nothing needs downloading.
             settingsRepository.setZoneFeedUnsupported(version.isFeedUnsupported)
+            // Same reasoning: the credit line can change while the zones do not.
+            settingsRepository.setZoneAttribution(version.zoneAttribution)
             val cachedHash = settingsRepository.cachedZoneHash.first()
             val cachedVersion = settingsRepository.cachedZoneVersion.first()
             when (ZoneDataRecency.decide(version.hash, version.version, cachedHash, cachedVersion)) {

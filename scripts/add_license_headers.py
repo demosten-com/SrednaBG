@@ -60,7 +60,7 @@ ROOTS: tuple[Root, ...] = (
     Root("ios/Packages/SrednaBGCarPlay", "ios / SrednaBGCarPlay", (".swift",)),
     # Python + shell — most specific first so backend/scripts wins over a backend root
     Root("backend/scripts", "backend / scripts", (".py", ".sh")),
-    Root("scrapers", "scrapers", (".py", ".sh")),
+    Root("contracts", "contracts", (".py", ".sh")),
     Root("qa", "qa", (".py", ".sh")),
     Root("scripts", "scripts", (".py", ".sh")),
     # Shell — web tooling (specific web/fdroid/scripts root before the broad web root)
@@ -88,7 +88,6 @@ SKIP_DIR_NAMES = frozenset(
 )
 # Skip these subtrees by relative path (prefix match).
 SKIP_PREFIXES = (
-    "scrapers/data",  # input/output data, not source
     "ios/.build/checkouts",  # fetched SPM deps
 )
 

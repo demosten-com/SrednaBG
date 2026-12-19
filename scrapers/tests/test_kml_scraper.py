@@ -200,3 +200,14 @@ class TestFindCameraKm:
         cameras = [(42.50063, 23.8000, "99+999", "neighbour")]
         km = _find_camera_km(*self.ENDPOINT, self.CENTERLINE, cameras)
         assert km == "99+999"
+
+
+def test_a_drawn_section_without_a_length_is_kept():
+    """BG TOLL's map states 0 m for Кабиле – Воденичане (2026-12)."""
+    segment = {
+        "name": "Кабиле - Воденичане", "road_id": "A-1", "distance_m": 0,
+        "centerline": [[42.53, 26.50], [42.53, 26.70]],
+    }
+    zones = segments_to_zones([segment], [])
+    assert [z.direction for z in zones] == ["east", "west"]
+    assert zones[0].distance_m > 16_000

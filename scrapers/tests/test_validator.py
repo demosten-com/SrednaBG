@@ -1254,3 +1254,34 @@ class TestOnlyBgTollBackedZonesShip:
             if not (OFFICIAL_SOURCES & set(z["source"].split("+")))
         ]
         assert unbacked == [], f"shipped zones with no BG TOLL source: {unbacked}"
+
+
+class TestWithoutTollTracker:
+    """BG TOLL's tables and map alone must still give a complete zone."""
+
+    def _merged(self) -> Zone:
+        common = dict(
+            road="Път I-8", start_km="123+404", end_km="134+876",
+            car=90, truck=80, bus=80,
+        )
+        # The map's title halves landed on the wrong ends, as they do on I-8.
+        kml = _make_zone(
+            start_settlement="Мирово", end_settlement="Ихтиман",
+            start_lat=42.4606, start_lng=23.8031,
+            end_lat=42.3794, end_lng=23.8764,
+            source="kml", **common,
+        )
+        bg = _make_zone(
+            start_settlement="Ихтиман", end_settlement="Мирово",
+            source="bgtoll", **common,
+        )
+        return merge_match(ZoneMatch(bgtoll=bg, kml=kml, confidence=1.0))
+
+    def test_crossed_map_names_do_not_turn_the_row_round(self):
+        z = self._merged()
+        assert z.description == "Ихтиман – Мирово"
+        assert z.start.km_marker == "123+404"
+
+    def test_latin_names_are_transliterated(self):
+        z = self._merged()
+        assert (z.start.settlement_latin, z.road_latin) == ("Ihtiman", "I-8")

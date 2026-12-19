@@ -28,7 +28,7 @@ public struct BackendURLs: Sendable {
     /// what lets the backend serve a shape or a zone set older releases could
     /// not parse.
     ///
-    /// Bump only alongside a matching entry in `scrapers/contracts/manifest.json`
+    /// Bump only alongside a matching entry in `contracts/manifest.json`
     /// and a Feed row in `VERSIONS.md`. Keep in sync with the Android
     /// `BuildConfig.ZONE_FEED_VERSION`; the `Bundled Zones` Run Script phase
     /// parses this literal to pick which `zones*.json` to bundle, so it must

@@ -38,6 +38,10 @@ class SettingsRepository @Inject constructor(
         // with no network — the user needs to see it precisely when their data
         // has stopped moving.
         private val KEY_ZONE_FEED_UNSUPPORTED = booleanPreferencesKey("zone_feed_unsupported")
+        // The zone-data credit line from /api/version, one per UI language.
+        // Absent means the About section shows its built-in text.
+        private val KEY_ZONE_ATTRIBUTION_BG = stringPreferencesKey("zone_attribution_bg")
+        private val KEY_ZONE_ATTRIBUTION_EN = stringPreferencesKey("zone_attribution_en")
         private val KEY_MAP_HEADING_UP = booleanPreferencesKey("map_heading_up")
         private val KEY_MAP_THEME_MODE = stringPreferencesKey("map_theme_mode")
         private val KEY_MAP_ZOOM_OVERRIDE = floatPreferencesKey("map_zoom_override")
@@ -116,6 +120,13 @@ class SettingsRepository @Inject constructor(
 
     val zoneFeedUnsupported: Flow<Boolean> = dataStore.data.map { prefs ->
         prefs[KEY_ZONE_FEED_UNSUPPORTED] ?: false
+    }
+
+    val zoneAttribution: Flow<ZoneAttribution> = dataStore.data.map { prefs ->
+        ZoneAttribution(
+            bg = prefs[KEY_ZONE_ATTRIBUTION_BG],
+            en = prefs[KEY_ZONE_ATTRIBUTION_EN],
+        )
     }
 
     val mapHeadingUp: Flow<Boolean> = dataStore.data.map { prefs ->
@@ -204,6 +215,20 @@ class SettingsRepository @Inject constructor(
      */
     suspend fun setZoneFeedUnsupported(value: Boolean) {
         dataStore.edit { it[KEY_ZONE_FEED_UNSUPPORTED] = value }
+    }
+
+    /**
+     * Replace the served credit line. Written on every successful
+     * `/api/version` fetch, so a line the server stops sending goes away.
+     */
+    suspend fun setZoneAttribution(value: ZoneAttribution) {
+        dataStore.edit { prefs ->
+            fun put(key: Preferences.Key<String>, text: String?) {
+                if (text == null) prefs.remove(key) else prefs[key] = text
+            }
+            put(KEY_ZONE_ATTRIBUTION_BG, value.bg)
+            put(KEY_ZONE_ATTRIBUTION_EN, value.en)
+        }
     }
 
     suspend fun setMapHeadingUp(value: Boolean) {

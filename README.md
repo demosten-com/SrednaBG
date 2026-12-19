@@ -34,16 +34,16 @@ cd android && ./gradlew :app:assembleDebug
 # Build release APK (R8 minified)
 cd android && ./gradlew :app:assembleRelease
 
-# One-time: set up the single root .venv the Python tooling uses (scrapers + QA).
-# The .sh wrappers (refresh-zones.sh, qa/*.sh) and the python entry points also
+# One-time: set up the single root .venv the Python tooling uses.
+# The .sh wrappers (qa/*.sh) and the python entry points also
 # use this venv automatically — if it's missing they tell you to run this.
 bash scripts/setup-python.sh && source .venv/bin/activate
 
-# Run Python scraper tests
-cd scrapers && python -m pytest
+# Check the zone data and the client wire contract
+python -m pytest contracts/
 
 # Generate a drive-through GPX for emulator testing (defaults to AM Trakiya east @ 130 km/h)
-cd scrapers && python scripts/make_test_route.py --out /tmp/route.gpx
+python scripts/make_test_route.py --out /tmp/route.gpx
 
 # Build the offline map bundle (mbtiles z5–z12 + vendored style/glyphs) for the APK and sync endpoint
 # Self-contained: pinned Planetiler JAR + Geofabrik OSM; needs Java 21+. Cleans up scratch.
@@ -58,7 +58,7 @@ python qa/srednabg_qa.py --suite nightly         # ~2 hr — everything
 
 The Gradle build auto-stages `backend/data/map-bundle/` into `android/app/src/main/assets/map/` via the `prepareMapAssets` task, so a debug APK built after `build-map-bundle.sh` ships with a fully-offline map. If the bundle directory is absent the build still succeeds and the app falls back to the network style at runtime.
 
-Zone data is bundled the same way: `backend/data/zones.json` is the single source of truth (the **same file iOS bundles**), and the Gradle `prepareZonesAsset` task copies it into `android/app/src/main/assets/zones.json` at build time — that asset is generated and gitignored, never committed. The build fails if the source is missing; a separate `checkZoneDataFreshness` task only warns when it's older than 10 days. Regenerate it with `bash scrapers/scripts/refresh-zones.sh`.
+Zone data is bundled the same way: `backend/data/zones.json` is the single source of truth (the **same file iOS bundles**), and the Gradle `prepareZonesAsset` task copies it into `android/app/src/main/assets/zones.json` at build time — that asset is generated and gitignored, never committed. The build fails if the source is missing; a separate `checkZoneDataFreshness` task only warns when it's older than 10 days. It is committed and refreshed before each release; see `backend/README.md` to build with a different catalog.
 
 ## Testing in an Emulator
 
@@ -90,7 +90,7 @@ To drive the map without actually driving, the `scripts/feed_gpx.py` script inje
 
 ```bash
 # Generate a route (see scripts/make_test_route.py --help for zone/speed flags)
-python scrapers/scripts/make_test_route.py --out /tmp/route.gpx
+python scripts/make_test_route.py --out /tmp/route.gpx
 
 # Real-time playback:
 python scripts/feed_gpx.py /tmp/route.gpx
@@ -106,7 +106,8 @@ On iOS, `scripts/feed_gpx_ios.py` is the Simulator-side equivalent — it shells
 ## Project Structure
 
 - `android/` - Android phone app (Compose, MapLibre, Car App Library); the Android Auto target is WIP and dev-only — not in the initial release. The pure-Kotlin calculation engine lives at `android/core/`
-- `scrapers/` - Python data pipeline for zone data
+- `contracts/` - What the zone data must look like for the released apps, and the checks that enforce it
+- `scrapers/` - The former zone-data pipeline, frozen and no longer used; kept as a model for building your own (see its README)
 - `backend/` - Offline map-bundle builder (self-contained Planetiler JAR) + local zone-data staging
 - `qa/` - End-to-end QA harness (drives the phone emulator via adb, asserts on logcat events)
 - `ios/` - iOS phone app (Swift 6, SwiftUI, MapLibre Native) — SPM packages + Xcode shell, ships with the same offline map bundle. CarPlay package is code-complete but unwired (WIP, not in the initial release; pending Apple's `carplay-navigation` entitlement).

@@ -21,7 +21,7 @@ synthesize them is closer to on-device behavior.
 Usage:
 
     # Generate a route first (if you don't have one):
-    python scrapers/scripts/make_test_route.py --out /tmp/route.gpx
+    python scripts/make_test_route.py --out /tmp/route.gpx
 
     # Then play it back at the speed encoded in the GPX <time> tags:
     python scripts/feed_gpx_ios.py /tmp/route.gpx

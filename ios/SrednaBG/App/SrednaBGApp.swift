@@ -328,6 +328,8 @@ final class AppContainer {
             // changing, so the branch that learns about it is the one that
             // decides nothing needs downloading.
             settings.zoneFeedUnsupported = version.isFeedUnsupported
+            // Same reasoning: the credit line can change while the zones do not.
+            settings.zoneAttribution = version.attribution ?? ZoneAttribution()
             switch ZoneDataRecency.decide(
                 remoteHash: version.hash,
                 remoteVersion: version.version,

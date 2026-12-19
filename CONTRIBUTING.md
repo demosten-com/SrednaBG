@@ -29,7 +29,8 @@ The repo is a monorepo. Each area has its own `CLAUDE.md` with build commands, k
 
 - `android/CLAUDE.md` — phone app (shipping) + the WIP Android Auto / AAOS targets. The pure-Kotlin calculation engine (no Android dependency; runs on JVM) lives at `android/core/CLAUDE.md`.
 - `ios/CLAUDE.md` — Swift 6 / SwiftUI phone app + the WIP, currently-unwired CarPlay target.
-- `scrapers/CLAUDE.md` — Python pipeline that produces `zones.json`.
+- `contracts/README.md` — the wire contract between the zone data and the released apps.
+- `scrapers/README.md` — the former data pipeline, frozen. Please don't send changes to it.
 - `backend/CLAUDE.md` — the self-contained offline map-bundle builder (Planetiler JAR).
 - `qa/CLAUDE.md` — end-to-end harness driving the phone emulator via `adb`.
 - `web/CLAUDE.md` — static marketing site at `srednabg.com`.
@@ -43,17 +44,17 @@ Top-level `README.md` has a Quick Start with the most common build/test commands
 3. Run the relevant tests for the area you touched (Gradle commands run from `android/`):
    - `cd android && ./gradlew :core:test` for engine changes.
    - `cd android && ./gradlew :app:test` and `cd android && ./gradlew :app:lint` for Android.
-   - `cd scrapers && python -m pytest` for the data pipeline.
+   - `python -m pytest contracts/` for the wire contract, the bundled zone data, or the apps' decode models.
    - For UI/behavior changes on Android, run `python qa/srednabg_qa.py --suite smoke` against an emulator with the debug APK installed.
    - For iOS, build and run on the Simulator; if behavior is location-dependent, drive it with `scripts/feed_gpx_ios.py`.
 4. Open a PR against `main`. Describe what changed and how you tested it. Link any related issue.
-5. CI (`.github/workflows/android-build.yml`) runs core tests, lint, and assembles a debug APK. The scraper workflow runs on `scrapers/**` paths. Please make sure CI is green before requesting review.
+5. CI (`.github/workflows/android-build.yml`) runs core tests, lint, and assembles a debug APK. `contracts.yml` checks the wire contract and the bundled zone data. Please make sure CI is green before requesting review.
 
 ## Coding style
 
 - **Kotlin** (android): follow the existing style. Pure-Kotlin code in `android/core/` must stay free of Android dependencies — it runs on the JVM. The iOS side maintains its own Swift hand-port mirror at `ios/Packages/SrednaBGCore/`.
 - **Swift** (ios): SwiftLint is configured; please run it locally before pushing. Swift 6 strict concurrency is on.
-- **Python** (scrapers): keep `requirements.txt` / `requirements-dev.txt` as the source of truth — no `pyproject.toml`.
+- **Python**: keep `requirements.txt` / `requirements-dev.txt` as the source of truth — no `pyproject.toml`.
 - **No new dependencies without discussion.** APK size and offline-first are constraints; map-bundle pages especially are scarce.
 - **No Google-Maps / Mapbox / paid-tile dependencies.** Tiles come from the self-hosted MapLibre stack.
 

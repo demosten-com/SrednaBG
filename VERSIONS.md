@@ -2,11 +2,11 @@
 
 Which SrednaBG releases actually reached users, and which is current.
 
-**This file is load-bearing, not a changelog.** The scraper refuses to publish
-zone data that any listed version cannot parse (`scrapers/contracts/`), because
+**This file is load-bearing, not a changelog.** The publishing pipeline refuses to publish
+zone data that any listed version cannot parse (`contracts/`), because
 a client-side fix can never reach an install that already exists. Getting a row
 wrong here either drops protection for real users or blocks publishing to
-protect nobody. `scrapers/contracts/manifest.json` is the machine-readable twin,
+protect nobody. `contracts/manifest.json` is the machine-readable twin,
 and `test_client_contract.py` fails if the two disagree.
 
 A git tag is **not** a release. Only rows in the first table below were ever
@@ -63,7 +63,7 @@ steps follow together — they are one change, not four:
 
 1. **This file** — add the new row as `live`, demote the previous `live` row to
    `published`, update "Latest published".
-2. **`scrapers/contracts/manifest.json`** — same two edits, same vocabulary.
+2. **`contracts/manifest.json`** — same two edits, same vocabulary.
    The consistency test fails until both agree.
 3. **Wire contract** — if the release changed the zone decode surface
    (`Zone` / `SpeedLimits` / `ZoneEndpoint` / `ZonesResponse` fields), add a new
@@ -71,7 +71,7 @@ steps follow together — they are one change, not four:
    existing one. `check_drift.py` will have already told you, since it fails the
    build when those models move.
 4. **Verify against the real client** —
-   `bash scrapers/contracts/verify_against_clients.sh`, which decodes every
+   `bash contracts/verify_against_clients.sh`, which decodes every
    fixture using the models as released at each published tag.
 
 Deliberately *not* recorded here: release notes, store metadata, build

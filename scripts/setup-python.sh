@@ -5,17 +5,18 @@
 # SrednaBG — scripts
 #
 # Set up (or verify) the single root .venv that the repo's Python tooling uses:
-# the scrapers pipeline (bs4, requests, overpy, pydantic) and the QA harness +
-# screenshot tooling (PyYAML, Pillow), plus the dev tools (pytest, ruff).
+# the QA harness + screenshot tooling (PyYAML, Pillow) and the dev tools (pytest,
+# ruff). When the maintainer's private scrapers-v2/ checkout is present, its
+# requirements are installed and checked too; nothing public needs it.
 #
 # Usage:
 #   bash scripts/setup-python.sh            # create .venv + install everything
 #   bash scripts/setup-python.sh --check    # verify only; print what to run, no install
 #
-# The shell wrappers (scrapers/scripts/refresh-zones.sh, qa/*.sh) call `--check`
+# The shell wrappers (qa/*.sh) call `--check`
 # as a preflight and then run Python via .venv/bin/python directly, so they work
 # whether or not the venv is "activated". The Python entry points have a matching
-# guard that auto-uses the venv when present (see scrapers/src/_preflight.py,
+# guard that auto-uses the venv when present (see
 # qa/_preflight.py). Nothing here installs itself behind your back — the default
 # mode only runs when you invoke it explicitly.
 set -euo pipefail
@@ -25,7 +26,12 @@ VENV="$REPO_ROOT/.venv"
 VENV_PY="$VENV/bin/python"
 
 # The third-party modules the repo's tooling needs (import names, not pip names).
-REQUIRED_MODS="bs4 requests overpy pydantic yaml PIL"
+REQUIRED_MODS="yaml PIL"
+REQUIREMENTS=(-r "$REPO_ROOT/requirements-dev.txt" -r "$REPO_ROOT/qa/requirements.txt")
+if [ -f "$REPO_ROOT/scrapers-v2/requirements-dev.txt" ]; then
+    REQUIRED_MODS="$REQUIRED_MODS bs4 requests pydantic"
+    REQUIREMENTS+=(-r "$REPO_ROOT/scrapers-v2/requirements-dev.txt")
+fi
 
 instruct() {
     # Print the actionable instruction in the repo's house "error:" style.
@@ -41,10 +47,10 @@ if [ "${1:-}" = "--check" ]; then
         instruct ".venv missing"
         exit 1
     fi
-    missing="$("$VENV_PY" - <<'PY'
+    missing="$("$VENV_PY" - $REQUIRED_MODS <<'PY'
 import importlib.util
-mods = "bs4 requests overpy pydantic yaml PIL".split()
-print(" ".join(m for m in mods if importlib.util.find_spec(m) is None))
+import sys
+print(" ".join(m for m in sys.argv[1:] if importlib.util.find_spec(m) is None))
 PY
 )"
     if [ -n "$missing" ]; then
@@ -75,10 +81,8 @@ if [ ! -x "$VENV_PY" ]; then
     python3 -m venv "$VENV"
 fi
 
-echo "Installing dependencies (scrapers dev + qa) …" >&2
-"$VENV_PY" -m pip install \
-    -r "$REPO_ROOT/scrapers/requirements-dev.txt" \
-    -r "$REPO_ROOT/qa/requirements.txt"
+echo "Installing dependencies …" >&2
+"$VENV_PY" -m pip install "${REQUIREMENTS[@]}"
 
 # Upgrade pip last (per project preference: keep it current after the deps land).
 echo "Upgrading pip …" >&2

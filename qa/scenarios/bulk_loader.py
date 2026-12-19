@@ -141,7 +141,7 @@ def _ensure_gpx(spec: BulkScenarioSpec) -> Path:
     # zone_source prunes stale live catalog directories as a whole instead.
     # Lazy-import to avoid stdlib path mangling at module load.
     import importlib.util
-    script_path = REPO_ROOT / "scrapers" / "scripts" / "make_test_route.py"
+    script_path = REPO_ROOT / "scripts" / "make_test_route.py"
     spec_mod = importlib.util.spec_from_file_location("make_test_route", script_path)
     if not spec_mod or not spec_mod.loader:
         raise RuntimeError("could not load make_test_route.py")

@@ -27,6 +27,10 @@ public enum SettingsKey {
     /// with no network — the user needs to see it precisely when their data has
     /// stopped moving. Mirrors Android `KEY_ZONE_FEED_UNSUPPORTED`.
     public static let zoneFeedUnsupported = "zone_feed_unsupported"
+    /// The zone-data credit line from `/api/version`, one per UI language.
+    /// Absent means the About section shows its built-in text.
+    public static let zoneAttributionBg = "zone_attribution_bg"
+    public static let zoneAttributionEn = "zone_attribution_en"
     public static let mapHeadingUp = "map_heading_up"
     public static let mapThemeMode = "map_theme_mode"
     public static let mapZoomOverride = "map_zoom_override"

@@ -80,7 +80,7 @@
   "download.cta": "Open",
 
   "footer.map_attr": "Map data: © OpenMapTiles, © OpenStreetMap contributors.",
-  "footer.zone_attr": "Zone data: BG TOLL, TollTracker.eu, OpenStreetMap.",
+  "footer.zone_attr": "Zone data: official public sources.",
   "footer.license": "MIT License",
   "footer.copyright": "© 2026 SrednaBG contributors",
   "footer.no_cookies": "This page stores nothing on your device.",

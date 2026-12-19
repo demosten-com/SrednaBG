@@ -235,7 +235,7 @@ change affects on a device.
 
 The harness pins ruff's **default** rule set (`E4`, `E7`, `E9`, `F`) — real
 defects: unused/misplaced imports, undefined names, dead locals. That is
-deliberately narrower than `scrapers/ruff.toml`'s `E, F, I, B, UP`; the reason and
+deliberately narrower than `contracts/ruff.toml`'s `E, F, I, B, UP`; the reason and
 the migration path are recorded as LINT-Q01 in `test-data/known-lint-issues.md`
 (gitignored). Anything else you choose not to fix belongs in that file too, with
 the rule and the reason — a finding that is neither fixed nor registered is a
@@ -274,6 +274,7 @@ done — linting".
   - `provisional_entry_abandoned.py` — the accepted cost of the above: drive far enough in to open (and announce) a candidate, then leave the road before `ENTRY_CONFIRM_DISTANCE_M`. Asserts the abandonment is reported on the QA channel, that nothing further is spoken (**no retraction**, no invented exit line), and that neither a traversal nor a History row was created — the early announcement is voice-only.
   - `mid_zone_join.py` — start feeding fixes 5.8 km into the default zone (Вакарел – Ихтиман), never crossing its entry camera, and assert the full `ZoneState.Unmeasured` contract end-to-end: the state is reached, no measured traversal ever opens, nothing is spoken, and `DUMP_HISTORY` reports no new row.
   - `sync/zones_all_usable.py` — a tripwire on the **served** data rather than the client. Forces a real re-fetch (requiring `Updated`) and fails on either line `ZoneSanitizer` emits, identically on both platforms: `zones repaired (n=…) ids=[…]` (a zone missing its truck/bus limit) or `zones dropped (n=…) ids=[…]` (placeholder `(0, 0)` endpoints, an empty centerline, no car limit). **The `repaired` half is the point of the scenario**: current builds handle that payload perfectly, and the 1.x clients the stores serve do not — iOS 1.x fails the whole `/api/zones` decode on it, so it is a silent fleet outage that looks like healthy data to QA. Three separate ways this scenario tried to pass vacuously, all now closed, all worth knowing before editing it: (1) the log lines arrive *before* the closing `DebugSync` event, so it must pass `collect=` to `sync.wait_for_sync` or the wait consumes them; (2) the recency gate returns `UpToDate` whenever the app bundles a fresher scrape than the cron has published (the normal state after `refresh-zones.sh`), so it backdates `cached_zone_version` and requires `Updated`; (3) it originally checked only `dropped`, which meant it stayed green on `i8-01-north` — the exact zone that broke every published install.
+  - `ui/zone_attribution.py` — the zone-data credit line in About: built-in until served, then the served text in the UI's language, following a language switch, and back to built-in when the server stops sending one. Driven through the debug keys `zone_attribution_bg` / `zone_attribution_en`, because the live text may equal the built-in one.
   - `ui/zone_feed_unsupported.py` — the Settings notice shown when this build's
     **data feed** is retired (`/api/version`'s `unsupported` flag → the persisted
     `zone_feed_unsupported` → the `settings-zone-data-unsupported` row). Driven

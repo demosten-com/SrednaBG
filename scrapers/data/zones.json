@@ -1,6 +1,6 @@
 {
-  "version": "2026-11-18T16:28:41Z",
-  "hash": "sha256:d88e4e8867f0ba144348de94c1d3266bebee706b90e68f28dba40681ba60545c",
+  "version": "2026-12-19T13:38:56Z",
+  "hash": "sha256:afe2cc349ecbab90e4c9423961bf1c806f08e0b743a7e22f70cbd93a74b2496e",
   "zones": [
     {
       "id": "europa-01-east",
@@ -9,20 +9,20 @@
       "direction": "east",
       "description": "м/у 18 и п.в.Илиянци – Чепинци",
       "start": {
-        "lat": 42.7653671,
-        "lng": 23.2969379,
+        "lat": 42.765374,
+        "lng": 23.296963,
         "km_marker": "50+427",
         "settlement": "м/у 18 и п.в.Илиянци",
         "settlement_latin": "Iliyantsi"
       },
       "end": {
-        "lat": 42.7196194,
-        "lng": 23.4004068,
+        "lat": 42.719634,
+        "lng": 23.400471,
         "km_marker": "60+705",
         "settlement": "Чепинци",
         "settlement_latin": "Chepintsi"
       },
-      "distance_m": 10260,
+      "distance_m": 10253,
       "speed_limits": {
         "car": 120,
         "truck": 90,
@@ -31,8 +31,8 @@
       },
       "centerline": [
         [
-          42.7653671,
-          23.2969379
+          42.765374,
+          23.296963
         ],
         [
           42.764194,
@@ -613,15 +613,11 @@
         [
           42.719634,
           23.400471
-        ],
-        [
-          42.7196194,
-          23.4004068
         ]
       ],
       "road_type": "motorway",
-      "source": "bgtoll+tolltracker+kml",
-      "last_verified": "2026-11-18"
+      "source": "bgtoll+kml",
+      "last_verified": "2026-12-19"
     },
     {
       "id": "europa-01-west",
@@ -630,20 +626,20 @@
       "direction": "west",
       "description": "Чепинци – м/у 18 и п.в.Илиянци",
       "start": {
-        "lat": 42.7197455,
-        "lng": 23.4005141,
+        "lat": 42.719634,
+        "lng": 23.400471,
         "km_marker": "60+705",
         "settlement": "Чепинци",
         "settlement_latin": "Chepintsi"
       },
       "end": {
-        "lat": 42.7654773,
-        "lng": 23.2970667,
+        "lat": 42.765374,
+        "lng": 23.296963,
         "km_marker": "50+427",
         "settlement": "м/у 18 и п.в.Илиянци",
         "settlement_latin": "Iliyantsi"
       },
-      "distance_m": 10280,
+      "distance_m": 10253,
       "speed_limits": {
         "car": 120,
         "truck": 90,
@@ -651,10 +647,6 @@
         "motorcycle": 120
       },
       "centerline": [
-        [
-          42.7197455,
-          23.4005141
-        ],
         [
           42.719634,
           23.400471
@@ -1238,15 +1230,11 @@
         [
           42.765374,
           23.296963
-        ],
-        [
-          42.7654773,
-          23.2970667
         ]
       ],
       "road_type": "motorway",
-      "source": "bgtoll+tolltracker+kml",
-      "last_verified": "2026-11-18"
+      "source": "bgtoll+kml",
+      "last_verified": "2026-12-19"
     },
     {
       "id": "maritsa-01-east",
@@ -1255,20 +1243,20 @@
       "direction": "east",
       "description": "Харманли – Любимец",
       "start": {
-        "lat": 41.9578625,
-        "lng": 25.882566,
+        "lat": 41.957838,
+        "lng": 25.882517,
         "km_marker": "62+476",
         "settlement": "Харманли",
         "settlement_latin": "Harmanli"
       },
       "end": {
-        "lat": 41.8627056,
-        "lng": 26.0874224,
+        "lat": 41.862541,
+        "lng": 26.087461,
         "km_marker": "83+554",
         "settlement": "Любимец",
         "settlement_latin": "Lyubimets"
       },
-      "distance_m": 20973,
+      "distance_m": 20958,
       "speed_limits": {
         "car": 140,
         "truck": 90,
@@ -1277,8 +1265,8 @@
       },
       "centerline": [
         [
-          41.9578625,
-          25.882566
+          41.957838,
+          25.882517
         ],
         [
           41.95781,
@@ -4203,15 +4191,11 @@
         [
           41.862541,
           26.087461
-        ],
-        [
-          41.8627056,
-          26.0874224
         ]
       ],
       "road_type": "motorway",
-      "source": "bgtoll+tolltracker+kml",
-      "last_verified": "2026-11-18"
+      "source": "bgtoll+kml",
+      "last_verified": "2026-12-19"
     },
     {
       "id": "maritsa-02-east",
@@ -4220,20 +4204,20 @@
       "direction": "east",
       "description": "Любимец – Момково",
       "start": {
-        "lat": 41.8627056,
-        "lng": 26.0874224,
+        "lat": 41.862541,
+        "lng": 26.087461,
         "km_marker": "83+554",
         "settlement": "Любимец",
         "settlement_latin": "Lyubimets"
       },
       "end": {
-        "lat": 41.8322714,
-        "lng": 26.1404443,
+        "lat": 41.832178,
+        "lng": 26.140515,
         "km_marker": "89+476",
         "settlement": "Момково",
         "settlement_latin": "Momkovo"
       },
-      "distance_m": 5920,
+      "distance_m": 5890,
       "speed_limits": {
         "car": 140,
         "truck": 90,
@@ -4241,10 +4225,6 @@
         "motorcycle": 140
       },
       "centerline": [
-        [
-          41.8627056,
-          26.0874224
-        ],
         [
           41.862541,
           26.087461
@@ -4932,15 +4912,11 @@
         [
           41.832178,
           26.140515
-        ],
-        [
-          41.8322714,
-          26.1404443
         ]
       ],
       "road_type": "motorway",
-      "source": "bgtoll+tolltracker+kml",
-      "last_verified": "2026-11-18"
+      "source": "bgtoll+kml",
+      "last_verified": "2026-12-19"
     },
     {
       "id": "maritsa-01-west",
@@ -4949,20 +4925,20 @@
       "direction": "west",
       "description": "Любимец – Харманли",
       "start": {
-        "lat": 41.8627375,
-        "lng": 26.0875511,
+        "lat": 41.862541,
+        "lng": 26.087461,
         "km_marker": "83+554",
         "settlement": "Любимец",
         "settlement_latin": "Lyubimets"
       },
       "end": {
-        "lat": 41.9579583,
-        "lng": 25.8826518,
+        "lat": 41.957838,
+        "lng": 25.882517,
         "km_marker": "62+476",
         "settlement": "Харманли",
         "settlement_latin": "Harmanli"
       },
-      "distance_m": 20999,
+      "distance_m": 20958,
       "speed_limits": {
         "car": 140,
         "truck": 90,
@@ -4970,10 +4946,6 @@
         "motorcycle": 140
       },
       "centerline": [
-        [
-          41.8627375,
-          26.0875511
-        ],
         [
           41.862541,
           26.087461
@@ -7901,15 +7873,11 @@
         [
           41.957838,
           25.882517
-        ],
-        [
-          41.9579583,
-          25.8826518
         ]
       ],
       "road_type": "motorway",
-      "source": "bgtoll+tolltracker+kml",
-      "last_verified": "2026-11-18"
+      "source": "bgtoll+kml",
+      "last_verified": "2026-12-19"
     },
     {
       "id": "maritsa-02-west",
@@ -7918,20 +7886,20 @@
       "direction": "west",
       "description": "Момково – Любимец",
       "start": {
-        "lat": 41.8323194,
-        "lng": 26.140573,
+        "lat": 41.832232,
+        "lng": 26.140654,
         "km_marker": "89+476",
         "settlement": "Момково",
         "settlement_latin": "Momkovo"
       },
       "end": {
-        "lat": 41.8627375,
-        "lng": 26.0875511,
+        "lat": 41.862541,
+        "lng": 26.087461,
         "km_marker": "83+554",
         "settlement": "Любимец",
         "settlement_latin": "Lyubimets"
       },
-      "distance_m": 5929,
+      "distance_m": 5903,
       "speed_limits": {
         "car": 140,
         "truck": 90,
@@ -7940,8 +7908,8 @@
       },
       "centerline": [
         [
-          41.8323194,
-          26.140573
+          41.832232,
+          26.140654
         ],
         [
           41.832178,
@@ -8630,15 +8598,11 @@
         [
           41.862541,
           26.087461
-        ],
-        [
-          41.8627375,
-          26.0875511
         ]
       ],
       "road_type": "motorway",
-      "source": "bgtoll+tolltracker+kml",
-      "last_verified": "2026-11-18"
+      "source": "bgtoll+kml",
+      "last_verified": "2026-12-19"
     },
     {
       "id": "maritsa-03-east",
@@ -8647,20 +8611,20 @@
       "direction": "east",
       "description": "Момково – Свиленград",
       "start": {
-        "lat": 41.8322714,
-        "lng": 26.1404443,
+        "lat": 41.832178,
+        "lng": 26.140515,
         "km_marker": "89+476",
         "settlement": "Момково",
         "settlement_latin": "Momkovo"
       },
       "end": {
-        "lat": 41.7787208,
-        "lng": 26.2173915,
+        "lat": 41.778877,
+        "lng": 26.217418,
         "km_marker": "98+481",
         "settlement": "Свиленград",
         "settlement_latin": "Svilengrad"
       },
-      "distance_m": 9002,
+      "distance_m": 8979,
       "speed_limits": {
         "car": 140,
         "truck": 90,
@@ -8669,8 +8633,8 @@
       },
       "centerline": [
         [
-          41.8322714,
-          26.1404443
+          41.832178,
+          26.140515
         ],
         [
           41.832232,
@@ -9439,15 +9403,11 @@
         [
           41.778877,
           26.217418
-        ],
-        [
-          41.7787208,
-          26.2173915
         ]
       ],
       "road_type": "motorway",
-      "source": "tolltracker+kml",
-      "last_verified": "2026-11-18"
+      "source": "kml",
+      "last_verified": "2026-12-19"
     },
     {
       "id": "maritsa-03-west",
@@ -9456,20 +9416,20 @@
       "direction": "west",
       "description": "Свиленград – Момково",
       "start": {
-        "lat": 41.7788328,
-        "lng": 26.2174559,
+        "lat": 41.778877,
+        "lng": 26.217418,
         "km_marker": "98+481",
         "settlement": "Свиленград",
         "settlement_latin": "Svilengrad"
       },
       "end": {
-        "lat": 41.8323194,
-        "lng": 26.140573,
+        "lat": 41.832232,
+        "lng": 26.140654,
         "km_marker": "89+476",
         "settlement": "Момково",
         "settlement_latin": "Momkovo"
       },
-      "distance_m": 8984,
+      "distance_m": 8966,
       "speed_limits": {
         "car": 140,
         "truck": 90,
@@ -9477,10 +9437,6 @@
         "motorcycle": 140
       },
       "centerline": [
-        [
-          41.7788328,
-          26.2174559
-        ],
         [
           41.778877,
           26.217418
@@ -10248,15 +10204,11 @@
         [
           41.832232,
           26.140654
-        ],
-        [
-          41.8323194,
-          26.140573
         ]
       ],
       "road_type": "motorway",
-      "source": "bgtoll+tolltracker+kml",
-      "last_verified": "2026-11-18"
+      "source": "bgtoll+kml",
+      "last_verified": "2026-12-19"
     },
     {
       "id": "struma-01-south",
@@ -10265,20 +10217,20 @@
       "direction": "south",
       "description": "София – Тунел \"Мало Бучино\"",
       "start": {
-        "lat": 42.7107118,
-        "lng": 23.2229304,
+        "lat": 42.710719,
+        "lng": 23.223043,
         "km_marker": "0+672",
         "settlement": "София",
         "settlement_latin": "Sofiya"
       },
       "end": {
-        "lat": 42.6779239,
-        "lng": 23.1522059,
+        "lat": 42.677882,
+        "lng": 23.15219,
         "km_marker": "8+226",
         "settlement": "Тунел \"Мало Бучино\"",
         "settlement_latin": "Tunel Malo Buchino"
       },
-      "distance_m": 7525,
+      "distance_m": 7521,
       "speed_limits": {
         "car": 140,
         "truck": 90,
@@ -10286,10 +10238,6 @@
         "motorcycle": 140
       },
       "centerline": [
-        [
-          42.7107118,
-          23.2229304
-        ],
         [
           42.710719,
           23.223043
@@ -11387,13 +11335,13 @@
           23.152322
         ],
         [
-          42.6779239,
-          23.1522059
+          42.677882,
+          23.15219
         ]
       ],
       "road_type": "motorway",
-      "source": "bgtoll+tolltracker+kml",
-      "last_verified": "2026-11-18"
+      "source": "bgtoll+kml",
+      "last_verified": "2026-12-19"
     },
     {
       "id": "struma-01-north",
@@ -11402,20 +11350,20 @@
       "direction": "north",
       "description": "Тунел \"Мало Бучино\" – София",
       "start": {
-        "lat": 42.6778292,
-        "lng": 23.1523347,
+        "lat": 42.677882,
+        "lng": 23.15219,
         "km_marker": "8+226",
         "settlement": "Тунел \"Мало Бучино\"",
         "settlement_latin": "Tunel Malo Buchino"
       },
       "end": {
-        "lat": 42.7106014,
-        "lng": 23.2230163,
+        "lat": 42.710719,
+        "lng": 23.223043,
         "km_marker": "0+672",
         "settlement": "София",
         "settlement_latin": "Sofiya"
       },
-      "distance_m": 7547,
+      "distance_m": 7521,
       "speed_limits": {
         "car": 140,
         "truck": 90,
@@ -11423,10 +11371,6 @@
         "motorcycle": 140
       },
       "centerline": [
-        [
-          42.6778292,
-          23.1523347
-        ],
         [
           42.677882,
           23.15219
@@ -12526,15 +12470,11 @@
         [
           42.710719,
           23.223043
-        ],
-        [
-          42.7106014,
-          23.2230163
         ]
       ],
       "road_type": "motorway",
-      "source": "bgtoll+tolltracker+kml",
-      "last_verified": "2026-11-18"
+      "source": "bgtoll+kml",
+      "last_verified": "2026-12-19"
     },
     {
       "id": "struma-02-south",
@@ -12543,20 +12483,20 @@
       "direction": "south",
       "description": "яз. Дяково – Дяково",
       "start": {
-        "lat": 42.3458261,
-        "lng": 23.0953217,
+        "lat": 42.34582,
+        "lng": 23.095353,
         "km_marker": "49+474",
         "settlement": "яз. Дяково",
         "settlement_latin": "Yaz. Dyakovo"
       },
       "end": {
-        "lat": 42.3241746,
-        "lng": 23.0959439,
+        "lat": 42.324197,
+        "lng": 23.095972,
         "km_marker": "52+049",
         "settlement": "Дяково",
         "settlement_latin": "Dyakovo"
       },
-      "distance_m": 2521,
+      "distance_m": 2516,
       "speed_limits": {
         "car": 140,
         "truck": 90,
@@ -12565,8 +12505,8 @@
       },
       "centerline": [
         [
-          42.3458261,
-          23.0953217
+          42.34582,
+          23.095353
         ],
         [
           42.345788,
@@ -13029,13 +12969,13 @@
           23.096058
         ],
         [
-          42.3241746,
-          23.0959439
+          42.324197,
+          23.095972
         ]
       ],
       "road_type": "motorway",
-      "source": "bgtoll+tolltracker+kml",
-      "last_verified": "2026-11-18"
+      "source": "bgtoll+kml",
+      "last_verified": "2026-12-19"
     },
     {
       "id": "struma-02-north",
@@ -13044,20 +12984,20 @@
       "direction": "north",
       "description": "Дяково – яз. Дяково",
       "start": {
-        "lat": 42.324127,
-        "lng": 23.0961156,
+        "lat": 42.324197,
+        "lng": 23.095972,
         "km_marker": "52+049",
         "settlement": "Дяково",
         "settlement_latin": "Dyakovo"
       },
       "end": {
-        "lat": 42.3458261,
-        "lng": 23.0954933,
+        "lat": 42.34582,
+        "lng": 23.095353,
         "km_marker": "49+474",
         "settlement": "яз. Дяково",
-        "settlement_latin": "yaz. Dyakovo"
+        "settlement_latin": "Yaz. Dyakovo"
       },
-      "distance_m": 2542,
+      "distance_m": 2516,
       "speed_limits": {
         "car": 140,
         "truck": 90,
@@ -13065,10 +13005,6 @@
         "motorcycle": 140
       },
       "centerline": [
-        [
-          42.324127,
-          23.0961156
-        ],
         [
           42.324197,
           23.095972
@@ -13536,15 +13472,11 @@
         [
           42.34582,
           23.095353
-        ],
-        [
-          42.3458261,
-          23.0954933
         ]
       ],
       "road_type": "motorway",
-      "source": "bgtoll+tolltracker+kml",
-      "last_verified": "2026-11-18"
+      "source": "bgtoll+kml",
+      "last_verified": "2026-12-19"
     },
     {
       "id": "struma-03-south",
@@ -13553,20 +13485,20 @@
       "direction": "south",
       "description": "Българчево – Покровник",
       "start": {
-        "lat": 42.0115024,
-        "lng": 23.0447459,
+        "lat": 42.011484,
+        "lng": 23.044742,
         "km_marker": "90+219",
         "settlement": "Българчево",
         "settlement_latin": "Balgarchevo"
       },
       "end": {
-        "lat": 41.9919051,
-        "lng": 23.0539083,
+        "lat": 41.992595,
+        "lng": 23.053808,
         "km_marker": "92+548",
         "settlement": "Покровник",
         "settlement_latin": "Pokrovnik"
       },
-      "distance_m": 2334,
+      "distance_m": 2256,
       "speed_limits": {
         "car": 140,
         "truck": 90,
@@ -13575,8 +13507,8 @@
       },
       "centerline": [
         [
-          42.0115024,
-          23.0447459
+          42.011484,
+          23.044742
         ],
         [
           42.009591,
@@ -13981,15 +13913,11 @@
         [
           41.992595,
           23.053808
-        ],
-        [
-          41.9919051,
-          23.0539083
         ]
       ],
       "road_type": "motorway",
-      "source": "bgtoll+tolltracker+kml",
-      "last_verified": "2026-11-18"
+      "source": "bgtoll+kml",
+      "last_verified": "2026-12-19"
     },
     {
       "id": "struma-03-north",
@@ -13998,20 +13926,20 @@
       "direction": "north",
       "description": "Покровник – Българчево",
       "start": {
-        "lat": 41.991937,
-        "lng": 23.0540586,
+        "lat": 41.992595,
+        "lng": 23.053808,
         "km_marker": "92+548",
         "settlement": "Покровник",
         "settlement_latin": "Pokrovnik"
       },
       "end": {
-        "lat": 42.0115183,
-        "lng": 23.0448747,
+        "lat": 42.011484,
+        "lng": 23.044742,
         "km_marker": "90+219",
         "settlement": "Българчево",
         "settlement_latin": "Balgarchevo"
       },
-      "distance_m": 2343,
+      "distance_m": 2256,
       "speed_limits": {
         "car": 140,
         "truck": 90,
@@ -14019,10 +13947,6 @@
         "motorcycle": 140
       },
       "centerline": [
-        [
-          41.991937,
-          23.0540586
-        ],
         [
           41.992595,
           23.053808
@@ -14430,15 +14354,11 @@
         [
           42.011484,
           23.044742
-        ],
-        [
-          42.0115183,
-          23.0448747
         ]
       ],
       "road_type": "motorway",
-      "source": "bgtoll+tolltracker+kml",
-      "last_verified": "2026-11-18"
+      "source": "bgtoll+kml",
+      "last_verified": "2026-12-19"
     },
     {
       "id": "struma-04-south",
@@ -14447,20 +14367,20 @@
       "direction": "south",
       "description": "Долна Градешница – Сандански",
       "start": {
-        "lat": 41.6846752,
-        "lng": 23.1815815,
+        "lat": 41.684623,
+        "lng": 23.181608,
         "km_marker": "129+714",
         "settlement": "Долна Градешница",
         "settlement_latin": "Dolna Gradeshnitsa"
       },
       "end": {
-        "lat": 41.5730289,
-        "lng": 23.239646,
+        "lat": 41.573331,
+        "lng": 23.239603,
         "km_marker": "143+945",
         "settlement": "Сандански",
         "settlement_latin": "Sandanski"
       },
-      "distance_m": 14259,
+      "distance_m": 14219,
       "speed_limits": {
         "car": 140,
         "truck": 90,
@@ -14468,10 +14388,6 @@
         "motorcycle": 140
       },
       "centerline": [
-        [
-          41.6846752,
-          23.1815815
-        ],
         [
           41.684623,
           23.181608
@@ -15651,15 +15567,11 @@
         [
           41.573331,
           23.239603
-        ],
-        [
-          41.5730289,
-          23.239646
         ]
       ],
       "road_type": "motorway",
-      "source": "bgtoll+tolltracker+kml",
-      "last_verified": "2026-11-18"
+      "source": "bgtoll+kml",
+      "last_verified": "2026-12-19"
     },
     {
       "id": "struma-05-south",
@@ -15668,20 +15580,20 @@
       "direction": "south",
       "description": "Сандански – Дамяница",
       "start": {
-        "lat": 41.5730289,
-        "lng": 23.239646,
+        "lat": 41.573331,
+        "lng": 23.239603,
         "km_marker": "143+945",
         "settlement": "Сандански",
         "settlement_latin": "Sandanski"
       },
       "end": {
-        "lat": 41.5145224,
-        "lng": 23.2714462,
+        "lat": 41.514514,
+        "lng": 23.27143,
         "km_marker": "151+251",
         "settlement": "Дамяница",
         "settlement_latin": "Damyanitsa"
       },
-      "distance_m": 7353,
+      "distance_m": 7327,
       "speed_limits": {
         "car": 140,
         "truck": 90,
@@ -15690,12 +15602,8 @@
       },
       "centerline": [
         [
-          41.5730289,
-          23.239646
-        ],
-        [
-          41.573301,
-          23.23961
+          41.573331,
+          23.239603
         ],
         [
           41.5697,
@@ -16370,13 +16278,13 @@
           23.271428
         ],
         [
-          41.5145224,
-          23.2714462
+          41.514514,
+          23.27143
         ]
       ],
       "road_type": "motorway",
-      "source": "bgtoll+tolltracker+kml",
-      "last_verified": "2026-11-18"
+      "source": "bgtoll+kml",
+      "last_verified": "2026-12-19"
     },
     {
       "id": "struma-04-north",
@@ -16385,20 +16293,20 @@
       "direction": "north",
       "description": "Сандански – Долна Градешница",
       "start": {
-        "lat": 41.5730611,
-        "lng": 23.2398176,
+        "lat": 41.573301,
+        "lng": 23.23961,
         "km_marker": "143+945",
         "settlement": "Сандански",
         "settlement_latin": "Sandanski"
       },
       "end": {
-        "lat": 41.6847233,
-        "lng": 23.1817532,
+        "lat": 41.684623,
+        "lng": 23.181608,
         "km_marker": "129+714",
         "settlement": "Долна Градешница",
         "settlement_latin": "Dolna Gradeshnitsa"
       },
-      "distance_m": 14271,
+      "distance_m": 14223,
       "speed_limits": {
         "car": 140,
         "truck": 90,
@@ -16407,12 +16315,8 @@
       },
       "centerline": [
         [
-          41.5730611,
-          23.2398176
-        ],
-        [
-          41.573331,
-          23.239603
+          41.573301,
+          23.23961
         ],
         [
           41.57353,
@@ -17589,15 +17493,11 @@
         [
           41.684623,
           23.181608
-        ],
-        [
-          41.6847233,
-          23.1817532
         ]
       ],
       "road_type": "motorway",
-      "source": "bgtoll+tolltracker+kml",
-      "last_verified": "2026-11-18"
+      "source": "bgtoll+kml",
+      "last_verified": "2026-12-19"
     },
     {
       "id": "struma-06-south",
@@ -17606,20 +17506,20 @@
       "direction": "south",
       "description": "Дамяница – Марикостиново",
       "start": {
-        "lat": 41.5145224,
-        "lng": 23.2714462,
+        "lat": 41.514514,
+        "lng": 23.27143,
         "km_marker": "151+251",
         "settlement": "Дамяница",
         "settlement_latin": "Damyanitsa"
       },
       "end": {
-        "lat": 41.4190288,
-        "lng": 23.3336949,
+        "lat": 41.419029,
+        "lng": 23.333742,
         "km_marker": "163+488",
         "settlement": "Марикостиново",
         "settlement_latin": "Marikostinovo"
       },
-      "distance_m": 12216,
+      "distance_m": 12218,
       "speed_limits": {
         "car": 140,
         "truck": 90,
@@ -17628,8 +17528,8 @@
       },
       "centerline": [
         [
-          41.5145224,
-          23.2714462
+          41.514514,
+          23.27143
         ],
         [
           41.514392,
@@ -19392,13 +19292,13 @@
           23.333498
         ],
         [
-          41.4190288,
-          23.3336949
+          41.419029,
+          23.333742
         ]
       ],
       "road_type": "motorway",
-      "source": "bgtoll+tolltracker+kml",
-      "last_verified": "2026-11-18"
+      "source": "bgtoll+kml",
+      "last_verified": "2026-12-19"
     },
     {
       "id": "struma-05-north",
@@ -19407,20 +19307,20 @@
       "direction": "north",
       "description": "Дамяница – Сандански",
       "start": {
-        "lat": 41.5145385,
-        "lng": 23.2715964,
+        "lat": 41.514514,
+        "lng": 23.27143,
         "km_marker": "151+251",
         "settlement": "Дамяница",
         "settlement_latin": "Damyanitsa"
       },
       "end": {
-        "lat": 41.5730611,
-        "lng": 23.2398176,
+        "lat": 41.573301,
+        "lng": 23.23961,
         "km_marker": "143+945",
         "settlement": "Сандански",
         "settlement_latin": "Sandanski"
       },
-      "distance_m": 7369,
+      "distance_m": 7323,
       "speed_limits": {
         "car": 140,
         "truck": 90,
@@ -19428,10 +19328,6 @@
         "motorcycle": 140
       },
       "centerline": [
-        [
-          41.5145385,
-          23.2715964
-        ],
         [
           41.514514,
           23.27143
@@ -20111,15 +20007,11 @@
         [
           41.573301,
           23.23961
-        ],
-        [
-          41.5730611,
-          23.2398176
         ]
       ],
       "road_type": "motorway",
-      "source": "bgtoll+tolltracker+kml",
-      "last_verified": "2026-11-18"
+      "source": "bgtoll+kml",
+      "last_verified": "2026-12-19"
     },
     {
       "id": "struma-06-north",
@@ -20128,20 +20020,20 @@
       "direction": "north",
       "description": "Марикостиново – Дамяница",
       "start": {
-        "lat": 41.419077,
-        "lng": 23.3338881,
+        "lat": 41.419029,
+        "lng": 23.333742,
         "km_marker": "163+488",
         "settlement": "Марикостиново",
         "settlement_latin": "Marikostinovo"
       },
       "end": {
-        "lat": 41.5145385,
-        "lng": 23.2715964,
+        "lat": 41.514514,
+        "lng": 23.27143,
         "km_marker": "151+251",
         "settlement": "Дамяница",
         "settlement_latin": "Damyanitsa"
       },
-      "distance_m": 12245,
+      "distance_m": 12218,
       "speed_limits": {
         "car": 140,
         "truck": 90,
@@ -20149,10 +20041,6 @@
         "motorcycle": 140
       },
       "centerline": [
-        [
-          41.419077,
-          23.3338881
-        ],
         [
           41.419029,
           23.333742
@@ -21920,15 +21808,11 @@
         [
           41.514514,
           23.27143
-        ],
-        [
-          41.5145385,
-          23.2715964
         ]
       ],
       "road_type": "motorway",
-      "source": "bgtoll+tolltracker+kml",
-      "last_verified": "2026-11-18"
+      "source": "bgtoll+kml",
+      "last_verified": "2026-12-19"
     },
     {
       "id": "trakiya-01-east",
@@ -21937,20 +21821,20 @@
       "direction": "east",
       "description": "Крушовица – Вакарел",
       "start": {
-        "lat": 42.5738944,
-        "lng": 23.6573839,
+        "lat": 42.573843,
+        "lng": 23.657359,
         "km_marker": "19+460",
         "settlement": "Крушовица",
         "settlement_latin": "Krushovitsa"
       },
       "end": {
-        "lat": 42.5503773,
-        "lng": 23.7028742,
+        "lat": 42.550429,
+        "lng": 23.702749,
         "km_marker": "24+288",
         "settlement": "Вакарел",
         "settlement_latin": "Vakarel"
       },
-      "distance_m": 4886,
+      "distance_m": 4868,
       "speed_limits": {
         "car": 140,
         "truck": 90,
@@ -21958,10 +21842,6 @@
         "motorcycle": 140
       },
       "centerline": [
-        [
-          42.5738944,
-          23.6573839
-        ],
         [
           42.573843,
           23.657359
@@ -22601,15 +22481,11 @@
         [
           42.550429,
           23.702749
-        ],
-        [
-          42.5503773,
-          23.7028742
         ]
       ],
       "road_type": "motorway",
-      "source": "bgtoll+tolltracker+kml",
-      "last_verified": "2026-11-18"
+      "source": "bgtoll+kml",
+      "last_verified": "2026-12-19"
     },
     {
       "id": "trakiya-02-east",
@@ -22618,20 +22494,20 @@
       "direction": "east",
       "description": "Вакарел – Ихтиман",
       "start": {
-        "lat": 42.5503773,
-        "lng": 23.7028742,
+        "lat": 42.550429,
+        "lng": 23.702749,
         "km_marker": "24+288",
         "settlement": "Вакарел",
         "settlement_latin": "Vakarel"
       },
       "end": {
-        "lat": 42.4266719,
-        "lng": 23.8543653,
+        "lat": 42.426994,
+        "lng": 23.854163,
         "km_marker": "43+448",
         "settlement": "Ихтиман",
         "settlement_latin": "Ihtiman"
       },
-      "distance_m": 19224,
+      "distance_m": 19173,
       "speed_limits": {
         "car": 140,
         "truck": 90,
@@ -22640,8 +22516,8 @@
       },
       "centerline": [
         [
-          42.5503773,
-          23.7028742
+          42.550429,
+          23.702749
         ],
         [
           42.550487,
@@ -24730,15 +24606,11 @@
         [
           42.426994,
           23.854163
-        ],
-        [
-          42.4266719,
-          23.8543653
         ]
       ],
       "road_type": "motorway",
-      "source": "bgtoll+tolltracker+kml",
-      "last_verified": "2026-11-18"
+      "source": "bgtoll+kml",
+      "last_verified": "2026-12-19"
     },
     {
       "id": "trakiya-01-west",
@@ -24747,20 +24619,20 @@
       "direction": "west",
       "description": "Вакарел – Крушовица",
       "start": {
-        "lat": 42.5503615,
-        "lng": 23.7031317,
+        "lat": 42.550487,
+        "lng": 23.702641,
         "km_marker": "24+288",
         "settlement": "Вакарел",
         "settlement_latin": "Vakarel"
       },
       "end": {
-        "lat": 42.5739734,
-        "lng": 23.6575127,
+        "lat": 42.573843,
+        "lng": 23.657359,
         "km_marker": "19+460",
         "settlement": "Крушовица",
         "settlement_latin": "Krushovitsa"
       },
-      "distance_m": 4920,
+      "distance_m": 4879,
       "speed_limits": {
         "car": 140,
         "truck": 90,
@@ -24769,8 +24641,8 @@
       },
       "centerline": [
         [
-          42.5503615,
-          23.7031317
+          42.550487,
+          23.702641
         ],
         [
           42.550429,
@@ -25411,15 +25283,11 @@
         [
           42.573843,
           23.657359
-        ],
-        [
-          42.5739734,
-          23.6575127
         ]
       ],
       "road_type": "motorway",
-      "source": "bgtoll+tolltracker+kml",
-      "last_verified": "2026-11-18"
+      "source": "bgtoll+kml",
+      "last_verified": "2026-12-19"
     },
     {
       "id": "trakiya-02-west",
@@ -25428,20 +25296,20 @@
       "direction": "west",
       "description": "Ихтиман – Вакарел",
       "start": {
-        "lat": 42.4267511,
-        "lng": 23.8544726,
+        "lat": 42.426994,
+        "lng": 23.854163,
         "km_marker": "43+448",
         "settlement": "Ихтиман",
         "settlement_latin": "Ihtiman"
       },
       "end": {
-        "lat": 42.5503615,
-        "lng": 23.7031317,
+        "lat": 42.550487,
+        "lng": 23.702641,
         "km_marker": "24+288",
         "settlement": "Вакарел",
         "settlement_latin": "Vakarel"
       },
-      "distance_m": 19241,
+      "distance_m": 19162,
       "speed_limits": {
         "car": 140,
         "truck": 90,
@@ -25449,10 +25317,6 @@
         "motorcycle": 140
       },
       "centerline": [
-        [
-          42.4267511,
-          23.8544726
-        ],
         [
           42.426994,
           23.854163
@@ -27540,15 +27404,11 @@
         [
           42.550487,
           23.702641
-        ],
-        [
-          42.5503615,
-          23.7031317
         ]
       ],
       "road_type": "motorway",
-      "source": "bgtoll+tolltracker+kml",
-      "last_verified": "2026-11-18"
+      "source": "bgtoll+kml",
+      "last_verified": "2026-12-19"
     },
     {
       "id": "trakiya-03-east",
@@ -27557,20 +27417,20 @@
       "direction": "east",
       "description": "Щърково – Цалапица",
       "start": {
-        "lat": 42.2947864,
-        "lng": 24.2327499,
+        "lat": 42.295147,
+        "lng": 24.232187,
         "km_marker": "82+263",
         "settlement": "Щърково",
         "settlement_latin": "Shtarkovo"
       },
       "end": {
-        "lat": 42.2049817,
-        "lng": 24.509511,
+        "lat": 42.204985,
+        "lng": 24.508573,
         "km_marker": "107+663",
         "settlement": "Цалапица",
         "settlement_latin": "Tsalapitsa"
       },
-      "distance_m": 25494,
+      "distance_m": 25355,
       "speed_limits": {
         "car": 140,
         "truck": 90,
@@ -27578,10 +27438,6 @@
         "motorcycle": 140
       },
       "centerline": [
-        [
-          42.2947864,
-          24.2327499
-        ],
         [
           42.295147,
           24.232187
@@ -29865,15 +29721,11 @@
         [
           42.204985,
           24.508573
-        ],
-        [
-          42.2049817,
-          24.509511
         ]
       ],
       "road_type": "motorway",
-      "source": "bgtoll+tolltracker+kml",
-      "last_verified": "2026-11-18"
+      "source": "bgtoll+kml",
+      "last_verified": "2026-12-19"
     },
     {
       "id": "trakiya-04-east",
@@ -29882,20 +29734,20 @@
       "direction": "east",
       "description": "Цалапица – Радиново",
       "start": {
-        "lat": 42.2049817,
-        "lng": 24.509511,
+        "lat": 42.204985,
+        "lng": 24.508573,
         "km_marker": "107+663",
         "settlement": "Цалапица",
         "settlement_latin": "Tsalapitsa"
       },
       "end": {
-        "lat": 42.1983374,
-        "lng": 24.6405745,
+        "lat": 42.198346,
+        "lng": 24.640317,
         "km_marker": "118+599",
         "settlement": "Радиново",
         "settlement_latin": "Radinovo"
       },
-      "distance_m": 11000,
+      "distance_m": 10902,
       "speed_limits": {
         "car": 140,
         "truck": 90,
@@ -29903,10 +29755,6 @@
         "motorcycle": 140
       },
       "centerline": [
-        [
-          42.2049817,
-          24.509511
-        ],
         [
           42.204985,
           24.508573
@@ -30766,15 +30614,11 @@
         [
           42.198346,
           24.640317
-        ],
-        [
-          42.1983374,
-          24.6405745
         ]
       ],
       "road_type": "motorway",
-      "source": "bgtoll+tolltracker+kml",
-      "last_verified": "2026-11-18"
+      "source": "bgtoll+kml",
+      "last_verified": "2026-12-19"
     },
     {
       "id": "trakiya-03-west",
@@ -30783,20 +30627,20 @@
       "direction": "west",
       "description": "Цалапица – Щърково",
       "start": {
-        "lat": 42.205093,
-        "lng": 24.5096397,
+        "lat": 42.204985,
+        "lng": 24.508573,
         "km_marker": "107+663",
         "settlement": "Цалапица",
         "settlement_latin": "Tsalapitsa"
       },
       "end": {
-        "lat": 42.2948657,
-        "lng": 24.2328143,
+        "lat": 42.295147,
+        "lng": 24.232187,
         "km_marker": "82+263",
         "settlement": "Щърково",
         "settlement_latin": "Shtarkovo"
       },
-      "distance_m": 25504,
+      "distance_m": 25355,
       "speed_limits": {
         "car": 140,
         "truck": 90,
@@ -30804,10 +30648,6 @@
         "motorcycle": 140
       },
       "centerline": [
-        [
-          42.205093,
-          24.5096397
-        ],
         [
           42.204985,
           24.508573
@@ -33091,15 +32931,11 @@
         [
           42.295147,
           24.232187
-        ],
-        [
-          42.2948657,
-          24.2328143
         ]
       ],
       "road_type": "motorway",
-      "source": "bgtoll+tolltracker+kml",
-      "last_verified": "2026-11-18"
+      "source": "bgtoll+kml",
+      "last_verified": "2026-12-19"
     },
     {
       "id": "trakiya-05-east",
@@ -33108,20 +32944,20 @@
       "direction": "east",
       "description": "Радиново – Царацово",
       "start": {
-        "lat": 42.1983374,
-        "lng": 24.6405745,
+        "lat": 42.198346,
+        "lng": 24.640317,
         "km_marker": "118+599",
         "settlement": "Радиново",
         "settlement_latin": "Radinovo"
       },
       "end": {
-        "lat": 42.2075089,
-        "lng": 24.6875024,
+        "lat": 42.207545,
+        "lng": 24.68773,
         "km_marker": "122+673",
         "settlement": "Царацово",
         "settlement_latin": "Tsaratsovo"
       },
-      "distance_m": 4095,
+      "distance_m": 4058,
       "speed_limits": {
         "car": 140,
         "truck": 90,
@@ -33130,12 +32966,8 @@
       },
       "centerline": [
         [
-          42.1983374,
-          24.6405745
-        ],
-        [
-          42.198347,
-          24.640341
+          42.198346,
+          24.640317
         ],
         [
           42.198358,
@@ -33448,15 +33280,11 @@
         [
           42.207545,
           24.68773
-        ],
-        [
-          42.2075089,
-          24.6875024
         ]
       ],
       "road_type": "motorway",
-      "source": "bgtoll+tolltracker+kml",
-      "last_verified": "2026-11-18"
+      "source": "bgtoll+kml",
+      "last_verified": "2026-12-19"
     },
     {
       "id": "trakiya-04-west",
@@ -33465,20 +33293,20 @@
       "direction": "west",
       "description": "Радиново – Цалапица",
       "start": {
-        "lat": 42.1984645,
-        "lng": 24.6406174,
+        "lat": 42.198347,
+        "lng": 24.640341,
         "km_marker": "118+599",
         "settlement": "Радиново",
         "settlement_latin": "Radinovo"
       },
       "end": {
-        "lat": 42.205093,
-        "lng": 24.5096397,
+        "lat": 42.204985,
+        "lng": 24.508573,
         "km_marker": "107+663",
         "settlement": "Цалапица",
         "settlement_latin": "Tsalapitsa"
       },
-      "distance_m": 11018,
+      "distance_m": 10904,
       "speed_limits": {
         "car": 140,
         "truck": 90,
@@ -33487,12 +33315,8 @@
       },
       "centerline": [
         [
-          42.1984645,
-          24.6406174
-        ],
-        [
-          42.198346,
-          24.640317
+          42.198347,
+          24.640341
         ],
         [
           42.198321,
@@ -34349,15 +34173,11 @@
         [
           42.204985,
           24.508573
-        ],
-        [
-          42.205093,
-          24.5096397
         ]
       ],
       "road_type": "motorway",
-      "source": "bgtoll+tolltracker+kml",
-      "last_verified": "2026-11-18"
+      "source": "bgtoll+kml",
+      "last_verified": "2026-12-19"
     },
     {
       "id": "trakiya-06-east",
@@ -34366,20 +34186,20 @@
       "direction": "east",
       "description": "Царацово – Трилистник",
       "start": {
-        "lat": 42.2075089,
-        "lng": 24.6875024,
+        "lat": 42.207545,
+        "lng": 24.68773,
         "km_marker": "122+673",
         "settlement": "Царацово",
         "settlement_latin": "Tsaratsovo"
       },
       "end": {
-        "lat": 42.216838,
-        "lng": 24.8594856,
+        "lat": 42.216798,
+        "lng": 24.859428,
         "km_marker": "137+007",
         "settlement": "Трилистник",
         "settlement_latin": "Trilistnik"
       },
-      "distance_m": 14339,
+      "distance_m": 14313,
       "speed_limits": {
         "car": 140,
         "truck": 90,
@@ -34388,12 +34208,8 @@
       },
       "centerline": [
         [
-          42.2075089,
-          24.6875024
-        ],
-        [
-          42.207546,
-          24.687731
+          42.207545,
+          24.68773
         ],
         [
           42.207696,
@@ -35462,15 +35278,11 @@
         [
           42.216798,
           24.859428
-        ],
-        [
-          42.216838,
-          24.8594856
         ]
       ],
       "road_type": "motorway",
-      "source": "bgtoll+tolltracker+kml",
-      "last_verified": "2026-11-18"
+      "source": "bgtoll+kml",
+      "last_verified": "2026-12-19"
     },
     {
       "id": "trakiya-05-west",
@@ -35479,20 +35291,20 @@
       "direction": "west",
       "description": "Царацово – Радиново",
       "start": {
-        "lat": 42.2076361,
-        "lng": 24.6875453,
+        "lat": 42.207546,
+        "lng": 24.687731,
         "km_marker": "122+673",
         "settlement": "Царацово",
         "settlement_latin": "Tsaratsovo"
       },
       "end": {
-        "lat": 42.1984645,
-        "lng": 24.6406174,
+        "lat": 42.198347,
+        "lng": 24.640341,
         "km_marker": "118+599",
         "settlement": "Радиново",
         "settlement_latin": "Radinovo"
       },
-      "distance_m": 4101,
+      "distance_m": 4056,
       "speed_limits": {
         "car": 140,
         "truck": 90,
@@ -35501,12 +35313,8 @@
       },
       "centerline": [
         [
-          42.2076361,
-          24.6875453
-        ],
-        [
-          42.207545,
-          24.68773
+          42.207546,
+          24.687731
         ],
         [
           42.207489,
@@ -35819,15 +35627,11 @@
         [
           42.198347,
           24.640341
-        ],
-        [
-          42.1984645,
-          24.6406174
         ]
       ],
       "road_type": "motorway",
-      "source": "bgtoll+tolltracker+kml",
-      "last_verified": "2026-11-18"
+      "source": "bgtoll+kml",
+      "last_verified": "2026-12-19"
     },
     {
       "id": "trakiya-07-east",
@@ -35836,20 +35640,20 @@
       "direction": "east",
       "description": "Трилистник – Опълченец",
       "start": {
-        "lat": 42.216838,
-        "lng": 24.8594856,
+        "lat": 42.216798,
+        "lng": 24.859428,
         "km_marker": "137+007",
         "settlement": "Трилистник",
         "settlement_latin": "Trilistnik"
       },
       "end": {
-        "lat": 42.1995773,
-        "lng": 25.121119,
+        "lat": 42.199711,
+        "lng": 25.121087,
         "km_marker": "159+028",
         "settlement": "Опълченец",
         "settlement_latin": "Opalchenets"
       },
-      "distance_m": 22008,
+      "distance_m": 21987,
       "speed_limits": {
         "car": 140,
         "truck": 90,
@@ -35857,10 +35661,6 @@
         "motorcycle": 140
       },
       "centerline": [
-        [
-          42.216838,
-          24.8594856
-        ],
         [
           42.216798,
           24.859428
@@ -37832,15 +37632,11 @@
         [
           42.199711,
           25.121087
-        ],
-        [
-          42.1995773,
-          25.121119
         ]
       ],
       "road_type": "motorway",
-      "source": "bgtoll+tolltracker+kml",
-      "last_verified": "2026-11-18"
+      "source": "bgtoll+kml",
+      "last_verified": "2026-12-19"
     },
     {
       "id": "trakiya-06-west",
@@ -37849,20 +37645,20 @@
       "direction": "west",
       "description": "Трилистник – Царацово",
       "start": {
-        "lat": 42.2169493,
-        "lng": 24.85955,
+        "lat": 42.216798,
+        "lng": 24.859428,
         "km_marker": "137+007",
         "settlement": "Трилистник",
         "settlement_latin": "Trilistnik"
       },
       "end": {
-        "lat": 42.2076361,
-        "lng": 24.6875453,
+        "lat": 42.207546,
+        "lng": 24.687731,
         "km_marker": "122+673",
         "settlement": "Царацово",
         "settlement_latin": "Tsaratsovo"
       },
-      "distance_m": 14351,
+      "distance_m": 14313,
       "speed_limits": {
         "car": 140,
         "truck": 90,
@@ -37870,10 +37666,6 @@
         "motorcycle": 140
       },
       "centerline": [
-        [
-          42.2169493,
-          24.85955
-        ],
         [
           42.216798,
           24.859428
@@ -38945,15 +38737,11 @@
         [
           42.207546,
           24.687731
-        ],
-        [
-          42.2076361,
-          24.6875453
         ]
       ],
       "road_type": "motorway",
-      "source": "bgtoll+tolltracker+kml",
-      "last_verified": "2026-11-18"
+      "source": "bgtoll+kml",
+      "last_verified": "2026-12-19"
     },
     {
       "id": "trakiya-08-east",
@@ -38962,20 +38750,20 @@
       "direction": "east",
       "description": "Опълченец – Чирпан",
       "start": {
-        "lat": 42.1995773,
-        "lng": 25.121119,
+        "lat": 42.199711,
+        "lng": 25.121087,
         "km_marker": "159+028",
         "settlement": "Опълченец",
         "settlement_latin": "Opalchenets"
       },
       "end": {
-        "lat": 42.20069,
-        "lng": 25.2807856,
+        "lat": 42.200744,
+        "lng": 25.28104,
         "km_marker": "172+447",
         "settlement": "Чирпан",
         "settlement_latin": "Chirpan"
       },
-      "distance_m": 13379,
+      "distance_m": 13362,
       "speed_limits": {
         "car": 140,
         "truck": 90,
@@ -38984,8 +38772,8 @@
       },
       "centerline": [
         [
-          42.1995773,
-          25.121119
+          42.199711,
+          25.121087
         ],
         [
           42.199602,
@@ -39998,15 +39786,11 @@
         [
           42.200744,
           25.28104
-        ],
-        [
-          42.20069,
-          25.2807856
         ]
       ],
       "road_type": "motorway",
-      "source": "bgtoll+tolltracker+kml",
-      "last_verified": "2026-11-18"
+      "source": "bgtoll+kml",
+      "last_verified": "2026-12-19"
     },
     {
       "id": "trakiya-07-west",
@@ -40015,20 +39799,20 @@
       "direction": "west",
       "description": "Опълченец – Трилистник",
       "start": {
-        "lat": 42.1996727,
-        "lng": 25.1212692,
+        "lat": 42.199602,
+        "lng": 25.121041,
         "km_marker": "159+028",
         "settlement": "Опълченец",
         "settlement_latin": "Opalchenets"
       },
       "end": {
-        "lat": 42.2169493,
-        "lng": 24.85955,
+        "lat": 42.216798,
+        "lng": 24.859428,
         "km_marker": "137+007",
         "settlement": "Трилистник",
         "settlement_latin": "Trilistnik"
       },
-      "distance_m": 22022,
+      "distance_m": 21999,
       "speed_limits": {
         "car": 140,
         "truck": 90,
@@ -40037,8 +39821,8 @@
       },
       "centerline": [
         [
-          42.1996727,
-          25.1212692
+          42.199602,
+          25.121041
         ],
         [
           42.199711,
@@ -42011,15 +41795,11 @@
         [
           42.216798,
           24.859428
-        ],
-        [
-          42.2169493,
-          24.85955
         ]
       ],
       "road_type": "motorway",
-      "source": "bgtoll+tolltracker+kml",
-      "last_verified": "2026-11-18"
+      "source": "bgtoll+kml",
+      "last_verified": "2026-12-19"
     },
     {
       "id": "trakiya-09-east",
@@ -42028,20 +41808,20 @@
       "direction": "east",
       "description": "Чирпан – Памукчии",
       "start": {
-        "lat": 42.20069,
-        "lng": 25.2807856,
+        "lat": 42.200744,
+        "lng": 25.28104,
         "km_marker": "172+447",
         "settlement": "Чирпан",
         "settlement_latin": "Chirpan"
       },
       "end": {
-        "lat": 42.3295207,
-        "lng": 25.629859,
+        "lat": 42.32957,
+        "lng": 25.629957,
         "km_marker": "205+326",
         "settlement": "Памукчии",
         "settlement_latin": "Pamukchii"
       },
-      "distance_m": 32935,
+      "distance_m": 32903,
       "speed_limits": {
         "car": 140,
         "truck": 90,
@@ -42049,10 +41829,6 @@
         "motorcycle": 140
       },
       "centerline": [
-        [
-          42.20069,
-          25.2807856
-        ],
         [
           42.200744,
           25.28104
@@ -44556,15 +44332,11 @@
         [
           42.32957,
           25.629957
-        ],
-        [
-          42.3295207,
-          25.629859
         ]
       ],
       "road_type": "motorway",
-      "source": "bgtoll+tolltracker+kml",
-      "last_verified": "2026-11-18"
+      "source": "bgtoll+kml",
+      "last_verified": "2026-12-19"
     },
     {
       "id": "trakiya-08-west",
@@ -44573,20 +44345,20 @@
       "direction": "west",
       "description": "Чирпан – Опълченец",
       "start": {
-        "lat": 42.2008013,
-        "lng": 25.2807641,
+        "lat": 42.200744,
+        "lng": 25.28104,
         "km_marker": "172+447",
         "settlement": "Чирпан",
         "settlement_latin": "Chirpan"
       },
       "end": {
-        "lat": 42.1996727,
-        "lng": 25.1212692,
+        "lat": 42.199602,
+        "lng": 25.121041,
         "km_marker": "159+028",
         "settlement": "Опълченец",
         "settlement_latin": "Opalchenets"
       },
-      "distance_m": 13394,
+      "distance_m": 13350,
       "speed_limits": {
         "car": 140,
         "truck": 90,
@@ -44594,10 +44366,6 @@
         "motorcycle": 140
       },
       "centerline": [
-        [
-          42.2008013,
-          25.2807641
-        ],
         [
           42.200744,
           25.28104
@@ -45609,15 +45377,11 @@
         [
           42.199602,
           25.121041
-        ],
-        [
-          42.1996727,
-          25.1212692
         ]
       ],
       "road_type": "motorway",
-      "source": "bgtoll+tolltracker+kml",
-      "last_verified": "2026-11-18"
+      "source": "bgtoll+kml",
+      "last_verified": "2026-12-19"
     },
     {
       "id": "trakiya-09-west",
@@ -45626,20 +45390,20 @@
       "direction": "west",
       "description": "Памукчии – Чирпан",
       "start": {
-        "lat": 42.3296476,
-        "lng": 25.6297946,
+        "lat": 42.32957,
+        "lng": 25.629957,
         "km_marker": "205+326",
         "settlement": "Памукчии",
         "settlement_latin": "Pamukchii"
       },
       "end": {
-        "lat": 42.2008013,
-        "lng": 25.2807641,
+        "lat": 42.200744,
+        "lng": 25.28104,
         "km_marker": "172+447",
         "settlement": "Чирпан",
         "settlement_latin": "Chirpan"
       },
-      "distance_m": 32943,
+      "distance_m": 32903,
       "speed_limits": {
         "car": 140,
         "truck": 90,
@@ -45647,10 +45411,6 @@
         "motorcycle": 140
       },
       "centerline": [
-        [
-          42.3296476,
-          25.6297946
-        ],
         [
           42.32957,
           25.629957
@@ -48154,15 +47914,11 @@
         [
           42.200744,
           25.28104
-        ],
-        [
-          42.2008013,
-          25.2807641
         ]
       ],
       "road_type": "motorway",
-      "source": "bgtoll+tolltracker+kml",
-      "last_verified": "2026-11-18"
+      "source": "bgtoll+kml",
+      "last_verified": "2026-12-19"
     },
     {
       "id": "trakiya-10-east",
@@ -48171,20 +47927,20 @@
       "direction": "east",
       "description": "Загоре – Полско пъдарево",
       "start": {
-        "lat": 42.3436375,
-        "lng": 25.6898332,
+        "lat": 42.343617,
+        "lng": 25.689673,
         "km_marker": "210+523",
         "settlement": "Загоре",
         "settlement_latin": "Zagore"
       },
       "end": {
-        "lat": 42.4648951,
-        "lng": 26.0710287,
+        "lat": 42.464952,
+        "lng": 26.071146,
         "km_marker": "245+193",
         "settlement": "Полско пъдарево",
-        "settlement_latin": "Polsko Padarevo"
+        "settlement_latin": "Polsko padarevo"
       },
-      "distance_m": 34637,
+      "distance_m": 34612,
       "speed_limits": {
         "car": 140,
         "truck": 90,
@@ -48192,10 +47948,6 @@
         "motorcycle": 140
       },
       "centerline": [
-        [
-          42.3436375,
-          25.6898332
-        ],
         [
           42.343617,
           25.689673
@@ -50815,15 +50567,11 @@
         [
           42.464952,
           26.071146
-        ],
-        [
-          42.4648951,
-          26.0710287
         ]
       ],
       "road_type": "motorway",
-      "source": "bgtoll+tolltracker+kml",
-      "last_verified": "2026-11-18"
+      "source": "bgtoll+kml",
+      "last_verified": "2026-12-19"
     },
     {
       "id": "trakiya-11-east",
@@ -50832,20 +50580,20 @@
       "direction": "east",
       "description": "Полско пъдарево – Кабиле",
       "start": {
-        "lat": 42.4648951,
-        "lng": 26.0710287,
+        "lat": 42.464952,
+        "lng": 26.071146,
         "km_marker": "245+193",
         "settlement": "Полско пъдарево",
         "settlement_latin": "Polsko padarevo"
       },
       "end": {
-        "lat": 42.5405284,
-        "lng": 26.4841318,
+        "lat": 42.540241,
+        "lng": 26.482835,
         "km_marker": "281+063",
         "settlement": "Кабиле",
         "settlement_latin": "Kabile"
       },
-      "distance_m": 35824,
+      "distance_m": 35701,
       "speed_limits": {
         "car": 140,
         "truck": 90,
@@ -50853,10 +50601,6 @@
         "motorcycle": 140
       },
       "centerline": [
-        [
-          42.4648951,
-          26.0710287
-        ],
         [
           42.464952,
           26.071146
@@ -54108,15 +53852,11 @@
         [
           42.540241,
           26.482835
-        ],
-        [
-          42.5405284,
-          26.4841318
         ]
       ],
       "road_type": "motorway",
-      "source": "bgtoll+tolltracker+kml",
-      "last_verified": "2026-11-18"
+      "source": "bgtoll+kml",
+      "last_verified": "2026-12-19"
     },
     {
       "id": "trakiya-10-west",
@@ -54125,20 +53865,20 @@
       "direction": "west",
       "description": "Полско пъдарево – Загоре",
       "start": {
-        "lat": 42.4650692,
-        "lng": 26.0711145,
+        "lat": 42.464952,
+        "lng": 26.071146,
         "km_marker": "245+193",
         "settlement": "Полско пъдарево",
-        "settlement_latin": "Polsko Padarevo"
+        "settlement_latin": "Polsko padarevo"
       },
       "end": {
-        "lat": 42.3437485,
-        "lng": 25.6898117,
+        "lat": 42.343617,
+        "lng": 25.689673,
         "km_marker": "210+523",
         "settlement": "Загоре",
         "settlement_latin": "Zagore"
       },
-      "distance_m": 34644,
+      "distance_m": 34612,
       "speed_limits": {
         "car": 140,
         "truck": 90,
@@ -54146,10 +53886,6 @@
         "motorcycle": 140
       },
       "centerline": [
-        [
-          42.4650692,
-          26.0711145
-        ],
         [
           42.464952,
           26.071146
@@ -56769,15 +56505,11 @@
         [
           42.343617,
           25.689673
-        ],
-        [
-          42.3437485,
-          25.6898117
         ]
       ],
       "road_type": "motorway",
-      "source": "bgtoll+tolltracker+kml",
-      "last_verified": "2026-11-18"
+      "source": "bgtoll+kml",
+      "last_verified": "2026-12-19"
     },
     {
       "id": "trakiya-12-east",
@@ -56786,20 +56518,20 @@
       "direction": "east",
       "description": "Кабиле – Воденичане",
       "start": {
-        "lat": 42.5405284,
-        "lng": 26.4841318,
+        "lat": 42.540241,
+        "lng": 26.482835,
         "km_marker": "281+063",
         "settlement": "Кабиле",
         "settlement_latin": "Kabile"
       },
       "end": {
-        "lat": 42.556858,
-        "lng": 26.6924214,
+        "lat": 42.556859,
+        "lng": 26.692689,
         "km_marker": "298+803",
         "settlement": "Воденичане",
         "settlement_latin": "Vodenichane"
       },
-      "distance_m": 17671,
+      "distance_m": 17805,
       "speed_limits": {
         "car": 140,
         "truck": 90,
@@ -56808,125 +56540,1121 @@
       },
       "centerline": [
         [
-          42.5405284,
-          26.4841318
+          42.540241,
+          26.482835
         ],
         [
-          42.5405917,
-          26.4843035
+          42.540557,
+          26.484201
         ],
         [
-          42.5416825,
-          26.4868569
+          42.540747,
+          26.48472
         ],
         [
-          42.542473,
-          26.4882731
+          42.54088,
+          26.485074
         ],
         [
-          42.5485752,
-          26.4967489
+          42.541021,
+          26.485414
         ],
         [
-          42.550235,
-          26.4994097
+          42.541163,
+          26.485752
         ],
         [
-          42.5518157,
-          26.5026283
+          42.541236,
+          26.485912
         ],
         [
-          42.5527642,
-          26.5049887
+          42.541313,
+          26.486083
         ],
         [
-          42.5532067,
-          26.5061045
+          42.541466,
+          26.48641
         ],
         [
-          42.5544555,
-          26.5102673
+          42.541623,
+          26.486734
         ],
         [
-          42.5554197,
-          26.5149021
+          42.541871,
+          26.487214
         ],
         [
-          42.5558938,
-          26.5188932
+          42.542128,
+          26.487683
         ],
         [
-          42.5560677,
-          26.523056
+          42.54239,
+          26.488135
         ],
         [
-          42.5556884,
-          26.5425396
+          42.542667,
+          26.488577
         ],
         [
-          42.5553406,
-          26.5596843
+          42.542955,
+          26.489018
         ],
         [
-          42.5554513,
-          26.5706706
+          42.543249,
+          26.489436
         ],
         [
-          42.5558306,
-          26.5783954
+          42.54355,
+          26.489855
         ],
         [
-          42.559055,
-          26.6145086
+          42.543854,
+          26.490261
         ],
         [
-          42.5593395,
-          26.6180277
+          42.544061,
+          26.490538
         ],
         [
-          42.5595766,
-          26.6233492
+          42.544367,
+          26.490945
         ],
         [
-          42.5595766,
-          26.6272545
+          42.544673,
+          26.491357
         ],
         [
-          42.5593553,
-          26.6312885
+          42.544878,
+          26.491629
         ],
         [
-          42.559213,
-          26.6338634
+          42.545185,
+          26.492042
         ],
         [
-          42.5589918,
-          26.636138
+          42.545488,
+          26.492447
         ],
         [
-          42.556779,
-          26.6509438
+          42.54579,
+          26.492855
         ],
         [
-          42.5563048,
-          26.6550851
+          42.546099,
+          26.49327
         ],
         [
-          42.5560203,
-          26.6590118
+          42.546404,
+          26.493675
         ],
         [
-          42.555878,
-          26.6656852
+          42.546608,
+          26.493949
+        ],
+        [
+          42.546814,
+          26.494229
+        ],
+        [
+          42.547117,
+          26.494634
+        ],
+        [
+          42.547426,
+          26.495045
+        ],
+        [
+          42.547628,
+          26.495323
+        ],
+        [
+          42.547826,
+          26.4956
+        ],
+        [
+          42.548025,
+          26.495886
+        ],
+        [
+          42.548225,
+          26.49617
+        ],
+        [
+          42.548417,
+          26.496459
+        ],
+        [
+          42.548604,
+          26.496745
+        ],
+        [
+          42.548891,
+          26.497184
+        ],
+        [
+          42.549075,
+          26.497477
+        ],
+        [
+          42.549262,
+          26.497779
+        ],
+        [
+          42.549533,
+          26.498229
+        ],
+        [
+          42.549708,
+          26.498525
+        ],
+        [
+          42.549887,
+          26.498838
+        ],
+        [
+          42.550061,
+          26.499145
+        ],
+        [
+          42.550319,
+          26.499614
+        ],
+        [
+          42.550488,
+          26.499926
+        ],
+        [
+          42.550655,
+          26.500246
+        ],
+        [
+          42.550899,
+          26.500718
+        ],
+        [
+          42.551063,
+          26.501045
+        ],
+        [
+          42.551222,
+          26.501372
+        ],
+        [
+          42.551377,
+          26.501693
+        ],
+        [
+          42.551532,
+          26.502023
+        ],
+        [
+          42.551684,
+          26.502357
+        ],
+        [
+          42.551904,
+          26.502848
+        ],
+        [
+          42.551978,
+          26.503021
+        ],
+        [
+          42.552124,
+          26.503353
+        ],
+        [
+          42.552339,
+          26.503865
+        ],
+        [
+          42.552544,
+          26.504375
+        ],
+        [
+          42.552676,
+          26.504714
+        ],
+        [
+          42.552877,
+          26.505239
+        ],
+        [
+          42.553003,
+          26.505583
+        ],
+        [
+          42.55313,
+          26.505934
+        ],
+        [
+          42.553254,
+          26.506286
+        ],
+        [
+          42.553374,
+          26.506641
+        ],
+        [
+          42.553493,
+          26.506996
+        ],
+        [
+          42.553666,
+          26.507529
+        ],
+        [
+          42.553833,
+          26.508065
+        ],
+        [
+          42.553941,
+          26.508425
+        ],
+        [
+          42.554099,
+          26.508965
+        ],
+        [
+          42.554252,
+          26.509516
+        ],
+        [
+          42.554348,
+          26.509877
+        ],
+        [
+          42.554489,
+          26.510429
+        ],
+        [
+          42.554582,
+          26.510798
+        ],
+        [
+          42.554715,
+          26.511354
+        ],
+        [
+          42.554798,
+          26.511723
+        ],
+        [
+          42.55488,
+          26.512093
+        ],
+        [
+          42.554961,
+          26.512475
+        ],
+        [
+          42.555037,
+          26.512852
+        ],
+        [
+          42.555107,
+          26.51323
+        ],
+        [
+          42.555176,
+          26.513603
+        ],
+        [
+          42.555245,
+          26.51399
+        ],
+        [
+          42.555309,
+          26.514365
+        ],
+        [
+          42.555374,
+          26.514743
+        ],
+        [
+          42.555434,
+          26.515126
+        ],
+        [
+          42.555491,
+          26.5155
+        ],
+        [
+          42.555546,
+          26.515885
+        ],
+        [
+          42.555599,
+          26.516266
+        ],
+        [
+          42.555647,
+          26.516645
+        ],
+        [
+          42.555694,
+          26.517033
+        ],
+        [
+          42.555739,
+          26.517417
+        ],
+        [
+          42.555778,
+          26.517805
+        ],
+        [
+          42.555816,
+          26.518186
+        ],
+        [
+          42.555852,
+          26.518576
+        ],
+        [
+          42.555885,
+          26.518964
+        ],
+        [
+          42.555914,
+          26.519348
+        ],
+        [
+          42.555941,
+          26.519736
+        ],
+        [
+          42.555966,
+          26.520125
+        ],
+        [
+          42.555986,
+          26.520514
+        ],
+        [
+          42.556005,
+          26.520904
+        ],
+        [
+          42.556021,
+          26.521293
+        ],
+        [
+          42.556032,
+          26.52169
+        ],
+        [
+          42.556044,
+          26.522084
+        ],
+        [
+          42.55605,
+          26.522472
+        ],
+        [
+          42.556055,
+          26.522862
+        ],
+        [
+          42.556055,
+          26.523256
+        ],
+        [
+          42.556053,
+          26.523796
+        ],
+        [
+          42.556046,
+          26.524191
+        ],
+        [
+          42.556036,
+          26.524771
+        ],
+        [
+          42.556024,
+          26.52516
+        ],
+        [
+          42.556023,
+          26.525294
+        ],
+        [
+          42.556018,
+          26.525747
+        ],
+        [
+          42.556012,
+          26.526132
+        ],
+        [
+          42.556004,
+          26.52652
+        ],
+        [
+          42.555996,
+          26.526915
+        ],
+        [
+          42.555982,
+          26.527504
+        ],
+        [
+          42.555973,
+          26.527886
+        ],
+        [
+          42.555965,
+          26.528279
+        ],
+        [
+          42.555956,
+          26.528721
+        ],
+        [
+          42.555953,
+          26.528864
+        ],
+        [
+          42.555946,
+          26.529253
+        ],
+        [
+          42.555933,
+          26.529839
+        ],
+        [
+          42.555924,
+          26.530227
+        ],
+        [
+          42.55591,
+          26.530815
+        ],
+        [
+          42.555902,
+          26.531208
+        ],
+        [
+          42.555891,
+          26.531791
+        ],
+        [
+          42.555883,
+          26.532374
+        ],
+        [
+          42.555873,
+          26.532959
+        ],
+        [
+          42.555864,
+          26.533353
+        ],
+        [
+          42.555853,
+          26.533935
+        ],
+        [
+          42.555842,
+          26.53452
+        ],
+        [
+          42.555833,
+          26.535096
+        ],
+        [
+          42.55583,
+          26.535208
+        ],
+        [
+          42.55583,
+          26.535229
+        ],
+        [
+          42.555821,
+          26.535685
+        ],
+        [
+          42.555811,
+          26.536264
+        ],
+        [
+          42.5558,
+          26.536849
+        ],
+        [
+          42.555785,
+          26.537622
+        ],
+        [
+          42.555778,
+          26.538019
+        ],
+        [
+          42.555768,
+          26.538591
+        ],
+        [
+          42.555757,
+          26.539177
+        ],
+        [
+          42.555747,
+          26.539762
+        ],
+        [
+          42.555737,
+          26.540289
+        ],
+        [
+          42.555726,
+          26.540876
+        ],
+        [
+          42.555714,
+          26.541444
+        ],
+        [
+          42.555705,
+          26.541831
+        ],
+        [
+          42.555692,
+          26.54242
+        ],
+        [
+          42.55568,
+          26.543006
+        ],
+        [
+          42.555668,
+          26.543593
+        ],
+        [
+          42.555657,
+          26.544174
+        ],
+        [
+          42.555645,
+          26.544752
+        ],
+        [
+          42.555632,
+          26.545341
+        ],
+        [
+          42.555616,
+          26.546125
+        ],
+        [
+          42.555603,
+          26.546702
+        ],
+        [
+          42.55559,
+          26.547292
+        ],
+        [
+          42.555575,
+          26.548065
+        ],
+        [
+          42.555557,
+          26.548846
+        ],
+        [
+          42.555547,
+          26.549433
+        ],
+        [
+          42.555534,
+          26.550012
+        ],
+        [
+          42.555523,
+          26.550598
+        ],
+        [
+          42.555508,
+          26.551372
+        ],
+        [
+          42.555497,
+          26.551955
+        ],
+        [
+          42.555484,
+          26.552543
+        ],
+        [
+          42.555474,
+          26.553123
+        ],
+        [
+          42.555462,
+          26.553705
+        ],
+        [
+          42.555451,
+          26.554287
+        ],
+        [
+          42.555441,
+          26.554874
+        ],
+        [
+          42.555425,
+          26.555656
+        ],
+        [
+          42.555411,
+          26.55624
+        ],
+        [
+          42.5554,
+          26.556827
+        ],
+        [
+          42.555388,
+          26.557411
+        ],
+        [
+          42.555376,
+          26.557998
+        ],
+        [
+          42.555361,
+          26.558775
+        ],
+        [
+          42.555352,
+          26.559351
+        ],
+        [
+          42.555343,
+          26.559939
+        ],
+        [
+          42.555335,
+          26.560523
+        ],
+        [
+          42.555328,
+          26.561108
+        ],
+        [
+          42.555325,
+          26.561675
+        ],
+        [
+          42.555324,
+          26.562258
+        ],
+        [
+          42.555323,
+          26.562843
+        ],
+        [
+          42.555325,
+          26.563422
+        ],
+        [
+          42.555326,
+          26.564007
+        ],
+        [
+          42.555332,
+          26.564595
+        ],
+        [
+          42.555337,
+          26.565181
+        ],
+        [
+          42.555347,
+          26.565957
+        ],
+        [
+          42.555357,
+          26.566742
+        ],
+        [
+          42.555369,
+          26.567517
+        ],
+        [
+          42.555384,
+          26.568292
+        ],
+        [
+          42.555399,
+          26.568883
+        ],
+        [
+          42.555418,
+          26.569653
+        ],
+        [
+          42.555441,
+          26.57044
+        ],
+        [
+          42.555461,
+          26.571017
+        ],
+        [
+          42.555484,
+          26.5716
+        ],
+        [
+          42.555505,
+          26.572156
+        ],
+        [
+          42.555529,
+          26.572736
+        ],
+        [
+          42.555555,
+          26.573319
+        ],
+        [
+          42.555583,
+          26.573909
+        ],
+        [
+          42.555612,
+          26.574494
+        ],
+        [
+          42.555654,
+          26.575268
+        ],
+        [
+          42.555686,
+          26.575845
+        ],
+        [
+          42.555722,
+          26.57643
+        ],
+        [
+          42.555759,
+          26.577016
+        ],
+        [
+          42.555798,
+          26.577588
+        ],
+        [
+          42.555821,
+          26.577944
+        ],
+        [
+          42.555823,
+          26.577977
+        ],
+        [
+          42.555862,
+          26.578558
+        ],
+        [
+          42.555901,
+          26.579082
+        ],
+        [
+          42.55592,
+          26.579334
+        ],
+        [
+          42.556013,
+          26.580656
+        ],
+        [
+          42.556066,
+          26.58134
+        ],
+        [
+          42.556163,
+          26.582515
+        ],
+        [
+          42.556267,
+          26.583686
+        ],
+        [
+          42.556859,
+          26.59021
+        ],
+        [
+          42.557466,
+          26.596902
+        ],
+        [
+          42.557488,
+          26.597143
+        ],
+        [
+          42.557496,
+          26.597241
+        ],
+        [
+          42.557506,
+          26.59734
+        ],
+        [
+          42.559217,
+          26.61624
+        ],
+        [
+          42.559288,
+          26.61706
+        ],
+        [
+          42.559352,
+          26.617881
+        ],
+        [
+          42.559409,
+          26.618703
+        ],
+        [
+          42.559459,
+          26.619526
+        ],
+        [
+          42.559502,
+          26.620349
+        ],
+        [
+          42.559538,
+          26.621173
+        ],
+        [
+          42.559568,
+          26.621998
+        ],
+        [
+          42.55959,
+          26.622823
+        ],
+        [
+          42.559606,
+          26.623648
+        ],
+        [
+          42.559615,
+          26.624474
+        ],
+        [
+          42.559616,
+          26.625299
+        ],
+        [
+          42.559611,
+          26.626125
+        ],
+        [
+          42.559599,
+          26.62695
+        ],
+        [
+          42.55958,
+          26.627775
+        ],
+        [
+          42.559555,
+          26.6286
+        ],
+        [
+          42.559522,
+          26.629424
+        ],
+        [
+          42.559482,
+          26.630248
+        ],
+        [
+          42.559436,
+          26.631071
+        ],
+        [
+          42.559382,
+          26.631894
+        ],
+        [
+          42.559322,
+          26.632715
+        ],
+        [
+          42.559255,
+          26.633536
+        ],
+        [
+          42.559181,
+          26.634355
+        ],
+        [
+          42.5591,
+          26.635173
+        ],
+        [
+          42.559012,
+          26.63599
+        ],
+        [
+          42.558918,
+          26.636806
+        ],
+        [
+          42.558816,
+          26.63762
+        ],
+        [
+          42.558708,
+          26.638432
+        ],
+        [
+          42.558593,
+          26.639243
+        ],
+        [
+          42.558471,
+          26.640052
+        ],
+        [
+          42.557075,
+          26.649066
+        ],
+        [
+          42.556954,
+          26.649867
+        ],
+        [
+          42.55684,
+          26.650671
+        ],
+        [
+          42.556732,
+          26.651476
+        ],
+        [
+          42.556632,
+          26.652283
+        ],
+        [
+          42.556537,
+          26.653091
+        ],
+        [
+          42.55645,
+          26.6539
+        ],
+        [
+          42.556369,
+          26.654711
+        ],
+        [
+          42.556295,
+          26.655523
+        ],
+        [
+          42.556228,
+          26.656336
+        ],
+        [
+          42.556167,
+          26.65715
+        ],
+        [
+          42.556113,
+          26.657965
+        ],
+        [
+          42.556066,
+          26.658781
+        ],
+        [
+          42.556026,
+          26.659597
+        ],
+        [
+          42.555992,
+          26.660414
+        ],
+        [
+          42.555965,
+          26.661231
+        ],
+        [
+          42.555945,
+          26.662049
+        ],
+        [
+          42.555931,
+          26.662867
+        ],
+        [
+          42.555925,
+          26.663685
+        ],
+        [
+          42.555925,
+          26.664503
+        ],
+        [
+          42.555932,
+          26.665321
+        ],
+        [
+          42.555945,
+          26.666139
+        ],
+        [
+          42.555966,
+          26.666956
+        ],
+        [
+          42.555993,
+          26.667774
+        ],
+        [
+          42.556176,
+          26.672678
+        ],
+        [
+          42.556777,
+          26.688823
+        ],
+        [
+          42.556808,
+          26.689751
+        ],
+        [
+          42.556831,
+          26.690678
+        ],
+        [
+          42.556848,
+          26.691606
         ],
         [
           42.556858,
-          26.6924214
+          26.692534
+        ],
+        [
+          42.556859,
+          26.69258
+        ],
+        [
+          42.556859,
+          26.692689
         ]
       ],
       "road_type": "motorway",
-      "source": "bgtoll+tolltracker",
-      "last_verified": "2026-11-18"
+      "source": "bgtoll+kml",
+      "last_verified": "2026-12-19"
     },
     {
       "id": "trakiya-11-west",
@@ -56935,20 +57663,20 @@
       "direction": "west",
       "description": "Кабиле – Полско пъдарево",
       "start": {
-        "lat": 42.5407498,
-        "lng": 26.4842176,
+        "lat": 42.540557,
+        "lng": 26.484201,
         "km_marker": "281+063",
         "settlement": "Кабиле",
         "settlement_latin": "Kabile"
       },
       "end": {
-        "lat": 42.4650692,
-        "lng": 26.0711145,
+        "lat": 42.464952,
+        "lng": 26.071146,
         "km_marker": "245+193",
         "settlement": "Полско пъдарево",
         "settlement_latin": "Polsko padarevo"
       },
-      "distance_m": 35841,
+      "distance_m": 35819,
       "speed_limits": {
         "car": 140,
         "truck": 90,
@@ -56957,8 +57685,8 @@
       },
       "centerline": [
         [
-          42.5407498,
-          26.4842176
+          42.540557,
+          26.484201
         ],
         [
           42.540241,
@@ -60211,15 +60939,11 @@
         [
           42.464952,
           26.071146
-        ],
-        [
-          42.4650692,
-          26.0711145
         ]
       ],
       "road_type": "motorway",
-      "source": "bgtoll+tolltracker+kml",
-      "last_verified": "2026-11-18"
+      "source": "bgtoll+kml",
+      "last_verified": "2026-12-19"
     },
     {
       "id": "trakiya-12-west",
@@ -60228,20 +60952,20 @@
       "direction": "west",
       "description": "Воденичане – Кабиле",
       "start": {
-        "lat": 42.5569686,
-        "lng": 26.6924429,
+        "lat": 42.556859,
+        "lng": 26.692689,
         "km_marker": "298+803",
         "settlement": "Воденичане",
         "settlement_latin": "Vodenichane"
       },
       "end": {
-        "lat": 42.5407498,
-        "lng": 26.4842176,
+        "lat": 42.540557,
+        "lng": 26.484201,
         "km_marker": "281+063",
         "settlement": "Кабиле",
         "settlement_latin": "Kabile"
       },
-      "distance_m": 17660,
+      "distance_m": 17688,
       "speed_limits": {
         "car": 140,
         "truck": 90,
@@ -60250,97 +60974,1117 @@
       },
       "centerline": [
         [
-          42.5569686,
-          26.6924429
+          42.556859,
+          26.692689
         ],
         [
-          42.5560203,
-          26.6656637
+          42.556859,
+          26.69258
         ],
         [
-          42.5561467,
-          26.6590118
+          42.556858,
+          26.692534
         ],
         [
-          42.5569054,
-          26.6509438
+          42.556848,
+          26.691606
         ],
         [
-          42.5591182,
-          26.6361809
+          42.556831,
+          26.690678
         ],
         [
-          42.5597188,
-          26.6251087
+          42.556808,
+          26.689751
         ],
         [
-          42.5594659,
-          26.6180277
+          42.556777,
+          26.688823
         ],
         [
-          42.5561151,
-          26.5809059
+          42.556176,
+          26.672678
         ],
         [
-          42.5555777,
-          26.5706921
+          42.555993,
+          26.667774
         ],
         [
-          42.5554513,
-          26.5596628
+          42.555966,
+          26.666956
         ],
         [
-          42.555799,
-          26.5421104
+          42.555945,
+          26.666139
         ],
         [
-          42.5561467,
-          26.5260172
+          42.555932,
+          26.665321
         ],
         [
-          42.5560835,
-          26.5198803
+          42.555925,
+          26.664503
         ],
         [
-          42.5555461,
-          26.5149879
+          42.555925,
+          26.663685
         ],
         [
-          42.5549139,
-          26.5116405
+          42.555931,
+          26.662867
         ],
         [
-          42.5533016,
-          26.5060186
+          42.555945,
+          26.662049
         ],
         [
-          42.552448,
-          26.5038729
+          42.555965,
+          26.661231
         ],
         [
-          42.5503298,
-          26.4993238
+          42.555992,
+          26.660414
         ],
         [
-          42.5486858,
-          26.4966631
+          42.556026,
+          26.659597
         ],
         [
-          42.5428682,
-          26.4886808
+          42.556066,
+          26.658781
         ],
         [
-          42.541477,
-          26.4861917
+          42.556113,
+          26.657965
         ],
         [
-          42.5407498,
-          26.4842176
+          42.556167,
+          26.65715
+        ],
+        [
+          42.556228,
+          26.656336
+        ],
+        [
+          42.556295,
+          26.655523
+        ],
+        [
+          42.556369,
+          26.654711
+        ],
+        [
+          42.55645,
+          26.6539
+        ],
+        [
+          42.556537,
+          26.653091
+        ],
+        [
+          42.556632,
+          26.652283
+        ],
+        [
+          42.556732,
+          26.651476
+        ],
+        [
+          42.55684,
+          26.650671
+        ],
+        [
+          42.556954,
+          26.649867
+        ],
+        [
+          42.557075,
+          26.649066
+        ],
+        [
+          42.558471,
+          26.640052
+        ],
+        [
+          42.558593,
+          26.639243
+        ],
+        [
+          42.558708,
+          26.638432
+        ],
+        [
+          42.558816,
+          26.63762
+        ],
+        [
+          42.558918,
+          26.636806
+        ],
+        [
+          42.559012,
+          26.63599
+        ],
+        [
+          42.5591,
+          26.635173
+        ],
+        [
+          42.559181,
+          26.634355
+        ],
+        [
+          42.559255,
+          26.633536
+        ],
+        [
+          42.559322,
+          26.632715
+        ],
+        [
+          42.559382,
+          26.631894
+        ],
+        [
+          42.559436,
+          26.631071
+        ],
+        [
+          42.559482,
+          26.630248
+        ],
+        [
+          42.559522,
+          26.629424
+        ],
+        [
+          42.559555,
+          26.6286
+        ],
+        [
+          42.55958,
+          26.627775
+        ],
+        [
+          42.559599,
+          26.62695
+        ],
+        [
+          42.559611,
+          26.626125
+        ],
+        [
+          42.559616,
+          26.625299
+        ],
+        [
+          42.559615,
+          26.624474
+        ],
+        [
+          42.559606,
+          26.623648
+        ],
+        [
+          42.55959,
+          26.622823
+        ],
+        [
+          42.559568,
+          26.621998
+        ],
+        [
+          42.559538,
+          26.621173
+        ],
+        [
+          42.559502,
+          26.620349
+        ],
+        [
+          42.559459,
+          26.619526
+        ],
+        [
+          42.559409,
+          26.618703
+        ],
+        [
+          42.559352,
+          26.617881
+        ],
+        [
+          42.559288,
+          26.61706
+        ],
+        [
+          42.559217,
+          26.61624
+        ],
+        [
+          42.557506,
+          26.59734
+        ],
+        [
+          42.557496,
+          26.597241
+        ],
+        [
+          42.557488,
+          26.597143
+        ],
+        [
+          42.557466,
+          26.596902
+        ],
+        [
+          42.556859,
+          26.59021
+        ],
+        [
+          42.556267,
+          26.583686
+        ],
+        [
+          42.556163,
+          26.582515
+        ],
+        [
+          42.556066,
+          26.58134
+        ],
+        [
+          42.556013,
+          26.580656
+        ],
+        [
+          42.55592,
+          26.579334
+        ],
+        [
+          42.555901,
+          26.579082
+        ],
+        [
+          42.555862,
+          26.578558
+        ],
+        [
+          42.555823,
+          26.577977
+        ],
+        [
+          42.555821,
+          26.577944
+        ],
+        [
+          42.555798,
+          26.577588
+        ],
+        [
+          42.555759,
+          26.577016
+        ],
+        [
+          42.555722,
+          26.57643
+        ],
+        [
+          42.555686,
+          26.575845
+        ],
+        [
+          42.555654,
+          26.575268
+        ],
+        [
+          42.555612,
+          26.574494
+        ],
+        [
+          42.555583,
+          26.573909
+        ],
+        [
+          42.555555,
+          26.573319
+        ],
+        [
+          42.555529,
+          26.572736
+        ],
+        [
+          42.555505,
+          26.572156
+        ],
+        [
+          42.555484,
+          26.5716
+        ],
+        [
+          42.555461,
+          26.571017
+        ],
+        [
+          42.555441,
+          26.57044
+        ],
+        [
+          42.555418,
+          26.569653
+        ],
+        [
+          42.555399,
+          26.568883
+        ],
+        [
+          42.555384,
+          26.568292
+        ],
+        [
+          42.555369,
+          26.567517
+        ],
+        [
+          42.555357,
+          26.566742
+        ],
+        [
+          42.555347,
+          26.565957
+        ],
+        [
+          42.555337,
+          26.565181
+        ],
+        [
+          42.555332,
+          26.564595
+        ],
+        [
+          42.555326,
+          26.564007
+        ],
+        [
+          42.555325,
+          26.563422
+        ],
+        [
+          42.555323,
+          26.562843
+        ],
+        [
+          42.555324,
+          26.562258
+        ],
+        [
+          42.555325,
+          26.561675
+        ],
+        [
+          42.555328,
+          26.561108
+        ],
+        [
+          42.555335,
+          26.560523
+        ],
+        [
+          42.555343,
+          26.559939
+        ],
+        [
+          42.555352,
+          26.559351
+        ],
+        [
+          42.555361,
+          26.558775
+        ],
+        [
+          42.555376,
+          26.557998
+        ],
+        [
+          42.555388,
+          26.557411
+        ],
+        [
+          42.5554,
+          26.556827
+        ],
+        [
+          42.555411,
+          26.55624
+        ],
+        [
+          42.555425,
+          26.555656
+        ],
+        [
+          42.555441,
+          26.554874
+        ],
+        [
+          42.555451,
+          26.554287
+        ],
+        [
+          42.555462,
+          26.553705
+        ],
+        [
+          42.555474,
+          26.553123
+        ],
+        [
+          42.555484,
+          26.552543
+        ],
+        [
+          42.555497,
+          26.551955
+        ],
+        [
+          42.555508,
+          26.551372
+        ],
+        [
+          42.555523,
+          26.550598
+        ],
+        [
+          42.555534,
+          26.550012
+        ],
+        [
+          42.555547,
+          26.549433
+        ],
+        [
+          42.555557,
+          26.548846
+        ],
+        [
+          42.555575,
+          26.548065
+        ],
+        [
+          42.55559,
+          26.547292
+        ],
+        [
+          42.555603,
+          26.546702
+        ],
+        [
+          42.555616,
+          26.546125
+        ],
+        [
+          42.555632,
+          26.545341
+        ],
+        [
+          42.555645,
+          26.544752
+        ],
+        [
+          42.555657,
+          26.544174
+        ],
+        [
+          42.555668,
+          26.543593
+        ],
+        [
+          42.55568,
+          26.543006
+        ],
+        [
+          42.555692,
+          26.54242
+        ],
+        [
+          42.555705,
+          26.541831
+        ],
+        [
+          42.555714,
+          26.541444
+        ],
+        [
+          42.555726,
+          26.540876
+        ],
+        [
+          42.555737,
+          26.540289
+        ],
+        [
+          42.555747,
+          26.539762
+        ],
+        [
+          42.555757,
+          26.539177
+        ],
+        [
+          42.555768,
+          26.538591
+        ],
+        [
+          42.555778,
+          26.538019
+        ],
+        [
+          42.555785,
+          26.537622
+        ],
+        [
+          42.5558,
+          26.536849
+        ],
+        [
+          42.555811,
+          26.536264
+        ],
+        [
+          42.555821,
+          26.535685
+        ],
+        [
+          42.55583,
+          26.535229
+        ],
+        [
+          42.55583,
+          26.535208
+        ],
+        [
+          42.555833,
+          26.535096
+        ],
+        [
+          42.555842,
+          26.53452
+        ],
+        [
+          42.555853,
+          26.533935
+        ],
+        [
+          42.555864,
+          26.533353
+        ],
+        [
+          42.555873,
+          26.532959
+        ],
+        [
+          42.555883,
+          26.532374
+        ],
+        [
+          42.555891,
+          26.531791
+        ],
+        [
+          42.555902,
+          26.531208
+        ],
+        [
+          42.55591,
+          26.530815
+        ],
+        [
+          42.555924,
+          26.530227
+        ],
+        [
+          42.555933,
+          26.529839
+        ],
+        [
+          42.555946,
+          26.529253
+        ],
+        [
+          42.555953,
+          26.528864
+        ],
+        [
+          42.555956,
+          26.528721
+        ],
+        [
+          42.555965,
+          26.528279
+        ],
+        [
+          42.555973,
+          26.527886
+        ],
+        [
+          42.555982,
+          26.527504
+        ],
+        [
+          42.555996,
+          26.526915
+        ],
+        [
+          42.556004,
+          26.52652
+        ],
+        [
+          42.556012,
+          26.526132
+        ],
+        [
+          42.556018,
+          26.525747
+        ],
+        [
+          42.556023,
+          26.525294
+        ],
+        [
+          42.556024,
+          26.52516
+        ],
+        [
+          42.556036,
+          26.524771
+        ],
+        [
+          42.556046,
+          26.524191
+        ],
+        [
+          42.556053,
+          26.523796
+        ],
+        [
+          42.556055,
+          26.523256
+        ],
+        [
+          42.556055,
+          26.522862
+        ],
+        [
+          42.55605,
+          26.522472
+        ],
+        [
+          42.556044,
+          26.522084
+        ],
+        [
+          42.556032,
+          26.52169
+        ],
+        [
+          42.556021,
+          26.521293
+        ],
+        [
+          42.556005,
+          26.520904
+        ],
+        [
+          42.555986,
+          26.520514
+        ],
+        [
+          42.555966,
+          26.520125
+        ],
+        [
+          42.555941,
+          26.519736
+        ],
+        [
+          42.555914,
+          26.519348
+        ],
+        [
+          42.555885,
+          26.518964
+        ],
+        [
+          42.555852,
+          26.518576
+        ],
+        [
+          42.555816,
+          26.518186
+        ],
+        [
+          42.555778,
+          26.517805
+        ],
+        [
+          42.555739,
+          26.517417
+        ],
+        [
+          42.555694,
+          26.517033
+        ],
+        [
+          42.555647,
+          26.516645
+        ],
+        [
+          42.555599,
+          26.516266
+        ],
+        [
+          42.555546,
+          26.515885
+        ],
+        [
+          42.555491,
+          26.5155
+        ],
+        [
+          42.555434,
+          26.515126
+        ],
+        [
+          42.555374,
+          26.514743
+        ],
+        [
+          42.555309,
+          26.514365
+        ],
+        [
+          42.555245,
+          26.51399
+        ],
+        [
+          42.555176,
+          26.513603
+        ],
+        [
+          42.555107,
+          26.51323
+        ],
+        [
+          42.555037,
+          26.512852
+        ],
+        [
+          42.554961,
+          26.512475
+        ],
+        [
+          42.55488,
+          26.512093
+        ],
+        [
+          42.554798,
+          26.511723
+        ],
+        [
+          42.554715,
+          26.511354
+        ],
+        [
+          42.554582,
+          26.510798
+        ],
+        [
+          42.554489,
+          26.510429
+        ],
+        [
+          42.554348,
+          26.509877
+        ],
+        [
+          42.554252,
+          26.509516
+        ],
+        [
+          42.554099,
+          26.508965
+        ],
+        [
+          42.553941,
+          26.508425
+        ],
+        [
+          42.553833,
+          26.508065
+        ],
+        [
+          42.553666,
+          26.507529
+        ],
+        [
+          42.553493,
+          26.506996
+        ],
+        [
+          42.553374,
+          26.506641
+        ],
+        [
+          42.553254,
+          26.506286
+        ],
+        [
+          42.55313,
+          26.505934
+        ],
+        [
+          42.553003,
+          26.505583
+        ],
+        [
+          42.552877,
+          26.505239
+        ],
+        [
+          42.552676,
+          26.504714
+        ],
+        [
+          42.552544,
+          26.504375
+        ],
+        [
+          42.552339,
+          26.503865
+        ],
+        [
+          42.552124,
+          26.503353
+        ],
+        [
+          42.551978,
+          26.503021
+        ],
+        [
+          42.551904,
+          26.502848
+        ],
+        [
+          42.551684,
+          26.502357
+        ],
+        [
+          42.551532,
+          26.502023
+        ],
+        [
+          42.551377,
+          26.501693
+        ],
+        [
+          42.551222,
+          26.501372
+        ],
+        [
+          42.551063,
+          26.501045
+        ],
+        [
+          42.550899,
+          26.500718
+        ],
+        [
+          42.550655,
+          26.500246
+        ],
+        [
+          42.550488,
+          26.499926
+        ],
+        [
+          42.550319,
+          26.499614
+        ],
+        [
+          42.550061,
+          26.499145
+        ],
+        [
+          42.549887,
+          26.498838
+        ],
+        [
+          42.549708,
+          26.498525
+        ],
+        [
+          42.549533,
+          26.498229
+        ],
+        [
+          42.549262,
+          26.497779
+        ],
+        [
+          42.549075,
+          26.497477
+        ],
+        [
+          42.548891,
+          26.497184
+        ],
+        [
+          42.548604,
+          26.496745
+        ],
+        [
+          42.548417,
+          26.496459
+        ],
+        [
+          42.548225,
+          26.49617
+        ],
+        [
+          42.548025,
+          26.495886
+        ],
+        [
+          42.547826,
+          26.4956
+        ],
+        [
+          42.547628,
+          26.495323
+        ],
+        [
+          42.547426,
+          26.495045
+        ],
+        [
+          42.547117,
+          26.494634
+        ],
+        [
+          42.546814,
+          26.494229
+        ],
+        [
+          42.546608,
+          26.493949
+        ],
+        [
+          42.546404,
+          26.493675
+        ],
+        [
+          42.546099,
+          26.49327
+        ],
+        [
+          42.54579,
+          26.492855
+        ],
+        [
+          42.545488,
+          26.492447
+        ],
+        [
+          42.545185,
+          26.492042
+        ],
+        [
+          42.544878,
+          26.491629
+        ],
+        [
+          42.544673,
+          26.491357
+        ],
+        [
+          42.544367,
+          26.490945
+        ],
+        [
+          42.544061,
+          26.490538
+        ],
+        [
+          42.543854,
+          26.490261
+        ],
+        [
+          42.54355,
+          26.489855
+        ],
+        [
+          42.543249,
+          26.489436
+        ],
+        [
+          42.542955,
+          26.489018
+        ],
+        [
+          42.542667,
+          26.488577
+        ],
+        [
+          42.54239,
+          26.488135
+        ],
+        [
+          42.542128,
+          26.487683
+        ],
+        [
+          42.541871,
+          26.487214
+        ],
+        [
+          42.541623,
+          26.486734
+        ],
+        [
+          42.541466,
+          26.48641
+        ],
+        [
+          42.541313,
+          26.486083
+        ],
+        [
+          42.541236,
+          26.485912
+        ],
+        [
+          42.541163,
+          26.485752
+        ],
+        [
+          42.541021,
+          26.485414
+        ],
+        [
+          42.54088,
+          26.485074
+        ],
+        [
+          42.540747,
+          26.48472
+        ],
+        [
+          42.540557,
+          26.484201
         ]
       ],
       "road_type": "motorway",
-      "source": "bgtoll+tolltracker",
-      "last_verified": "2026-11-18"
+      "source": "bgtoll+kml",
+      "last_verified": "2026-12-19"
     },
     {
       "id": "trakiya-13-east",
@@ -60349,20 +62093,20 @@
       "direction": "east",
       "description": "Кръстина – Ветрен",
       "start": {
-        "lat": 42.5890778,
-        "lng": 27.2261596,
+        "lat": 42.589186,
+        "lng": 27.226441,
         "km_marker": "344+388",
         "settlement": "Кръстина",
         "settlement_latin": "Krastina"
       },
       "end": {
-        "lat": 42.5932325,
-        "lng": 27.3857617,
+        "lat": 42.593242,
+        "lng": 27.385713,
         "km_marker": "357+949",
         "settlement": "Ветрен",
         "settlement_latin": "Vetren"
       },
-      "distance_m": 13554,
+      "distance_m": 13524,
       "speed_limits": {
         "car": 140,
         "truck": 90,
@@ -60370,10 +62114,6 @@
         "motorcycle": 140
       },
       "centerline": [
-        [
-          42.5890778,
-          27.2261596
-        ],
         [
           42.589186,
           27.226441
@@ -61415,13 +63155,13 @@
           27.38571
         ],
         [
-          42.5932325,
-          27.3857617
+          42.593242,
+          27.385713
         ]
       ],
       "road_type": "motorway",
-      "source": "bgtoll+tolltracker+kml",
-      "last_verified": "2026-11-18"
+      "source": "bgtoll+kml",
+      "last_verified": "2026-12-19"
     },
     {
       "id": "trakiya-13-west",
@@ -61430,20 +63170,20 @@
       "direction": "west",
       "description": "Ветрен – Кръстина",
       "start": {
-        "lat": 42.5933589,
-        "lng": 27.3857617,
+        "lat": 42.593242,
+        "lng": 27.385713,
         "km_marker": "357+949",
         "settlement": "Ветрен",
         "settlement_latin": "Vetren"
       },
       "end": {
-        "lat": 42.58922,
-        "lng": 27.2261596,
+        "lat": 42.589186,
+        "lng": 27.226441,
         "km_marker": "344+388",
         "settlement": "Кръстина",
         "settlement_latin": "Krastina"
       },
-      "distance_m": 13561,
+      "distance_m": 13524,
       "speed_limits": {
         "car": 140,
         "truck": 90,
@@ -61451,10 +63191,6 @@
         "motorcycle": 140
       },
       "centerline": [
-        [
-          42.5933589,
-          27.3857617
-        ],
         [
           42.593242,
           27.385713
@@ -62498,15 +64234,11 @@
         [
           42.589186,
           27.226441
-        ],
-        [
-          42.58922,
-          27.2261596
         ]
       ],
       "road_type": "motorway",
-      "source": "bgtoll+tolltracker+kml",
-      "last_verified": "2026-11-18"
+      "source": "bgtoll+kml",
+      "last_verified": "2026-12-19"
     },
     {
       "id": "hemus-01-east",
@@ -62515,20 +64247,20 @@
       "direction": "east",
       "description": "Горни Богров – Чурек",
       "start": {
-        "lat": 42.7250422,
-        "lng": 23.527801,
+        "lat": 42.725044,
+        "lng": 23.527825,
         "km_marker": "6+804",
         "settlement": "Горни Богров",
         "settlement_latin": "Gorni Bogrov"
       },
       "end": {
-        "lat": 42.7786926,
-        "lng": 23.7361121,
+        "lat": 42.778729,
+        "lng": 23.736203,
         "km_marker": "27+024",
         "settlement": "Чурек",
         "settlement_latin": "Churek"
       },
-      "distance_m": 20205,
+      "distance_m": 20195,
       "speed_limits": {
         "car": 140,
         "truck": 90,
@@ -62537,8 +64269,8 @@
       },
       "centerline": [
         [
-          42.7250422,
-          23.527801
+          42.725044,
+          23.527825
         ],
         [
           42.725152,
@@ -66027,15 +67759,11 @@
         [
           42.778729,
           23.736203
-        ],
-        [
-          42.7786926,
-          23.7361121
         ]
       ],
       "road_type": "motorway",
-      "source": "bgtoll+tolltracker+kml",
-      "last_verified": "2026-11-18"
+      "source": "bgtoll+kml",
+      "last_verified": "2026-12-19"
     },
     {
       "id": "hemus-01-west",
@@ -66044,20 +67772,20 @@
       "direction": "west",
       "description": "Чурек – Горни Богров",
       "start": {
-        "lat": 42.7787871,
-        "lng": 23.7360477,
+        "lat": 42.778729,
+        "lng": 23.736203,
         "km_marker": "27+024",
         "settlement": "Чурек",
         "settlement_latin": "Churek"
       },
       "end": {
-        "lat": 42.7251683,
-        "lng": 23.5277367,
+        "lat": 42.725044,
+        "lng": 23.527825,
         "km_marker": "6+804",
         "settlement": "Горни Богров",
         "settlement_latin": "Gorni Bogrov"
       },
-      "distance_m": 20225,
+      "distance_m": 20195,
       "speed_limits": {
         "car": 140,
         "truck": 90,
@@ -66065,10 +67793,6 @@
         "motorcycle": 140
       },
       "centerline": [
-        [
-          42.7787871,
-          23.7360477
-        ],
         [
           42.778729,
           23.736203
@@ -69560,15 +71284,11 @@
         [
           42.725044,
           23.527825
-        ],
-        [
-          42.7251683,
-          23.5277367
         ]
       ],
       "road_type": "motorway",
-      "source": "bgtoll+tolltracker+kml",
-      "last_verified": "2026-11-18"
+      "source": "bgtoll+kml",
+      "last_verified": "2026-12-19"
     },
     {
       "id": "hemus-02-east",
@@ -69577,20 +71297,20 @@
       "direction": "east",
       "description": "Девня – Игнатиево",
       "start": {
-        "lat": 43.2272877,
-        "lng": 27.5836444,
+        "lat": 43.227289,
+        "lng": 27.583552,
         "km_marker": "399+703",
         "settlement": "Девня",
         "settlement_latin": "Devnya"
       },
       "end": {
-        "lat": 43.2407166,
-        "lng": 27.7812481,
+        "lat": 43.240721,
+        "lng": 27.781219,
         "km_marker": "418+126",
         "settlement": "Игнатиево",
         "settlement_latin": "Ignatievo"
       },
-      "distance_m": 17857,
+      "distance_m": 17847,
       "speed_limits": {
         "car": 140,
         "truck": 90,
@@ -69598,10 +71318,6 @@
         "motorcycle": 140
       },
       "centerline": [
-        [
-          43.2272877,
-          27.5836444
-        ],
         [
           43.227289,
           27.583552
@@ -71619,13 +73335,13 @@
           27.781113
         ],
         [
-          43.2407166,
-          27.7812481
+          43.240721,
+          27.781219
         ]
       ],
       "road_type": "motorway",
-      "source": "bgtoll+tolltracker+kml",
-      "last_verified": "2026-11-18"
+      "source": "bgtoll+kml",
+      "last_verified": "2026-12-19"
     },
     {
       "id": "hemus-02-west",
@@ -71634,20 +73350,20 @@
       "direction": "west",
       "description": "Игнатиево – Девня",
       "start": {
-        "lat": 43.2408417,
-        "lng": 27.7812266,
+        "lat": 43.240721,
+        "lng": 27.781219,
         "km_marker": "418+126",
         "settlement": "Игнатиево",
         "settlement_latin": "Ignatievo"
       },
       "end": {
-        "lat": 43.2273971,
-        "lng": 27.5836229,
+        "lat": 43.227289,
+        "lng": 27.583552,
         "km_marker": "399+703",
         "settlement": "Девня",
         "settlement_latin": "Devnya"
       },
-      "distance_m": 17874,
+      "distance_m": 17847,
       "speed_limits": {
         "car": 140,
         "truck": 90,
@@ -71655,10 +73371,6 @@
         "motorcycle": 140
       },
       "centerline": [
-        [
-          43.2408417,
-          27.7812266
-        ],
         [
           43.240721,
           27.781219
@@ -73678,15 +75390,11 @@
         [
           43.227289,
           27.583552
-        ],
-        [
-          43.2273971,
-          27.5836229
         ]
       ],
       "road_type": "motorway",
-      "source": "bgtoll+tolltracker+kml",
-      "last_verified": "2026-11-18"
+      "source": "bgtoll+kml",
+      "last_verified": "2026-12-19"
     },
     {
       "id": "i1-01-south",
@@ -73695,20 +75403,20 @@
       "direction": "south",
       "description": "Жеглица – Срацимирово",
       "start": {
-        "lat": 43.8784072,
-        "lng": 22.789185,
+        "lat": 43.87851,
+        "lng": 22.789281,
         "km_marker": "23+485",
         "settlement": "Жеглица",
         "settlement_latin": "Zheglitsa"
       },
       "end": {
-        "lat": 43.820316,
-        "lng": 22.7575135,
+        "lat": 43.820183,
+        "lng": 22.757335,
         "km_marker": "34+751",
         "settlement": "Срацимирово",
         "settlement_latin": "Sratsimirovo"
       },
-      "distance_m": 7530,
+      "distance_m": 7495,
       "speed_limits": {
         "car": 90,
         "truck": 80,
@@ -73716,10 +75424,6 @@
         "motorcycle": 90
       },
       "centerline": [
-        [
-          43.8784072,
-          22.789185
-        ],
         [
           43.87851,
           22.789281
@@ -74971,15 +76675,11 @@
         [
           43.820183,
           22.757335
-        ],
-        [
-          43.820316,
-          22.7575135
         ]
       ],
       "road_type": "road",
-      "source": "bgtoll+tolltracker+kml",
-      "last_verified": "2026-11-18"
+      "source": "bgtoll+kml",
+      "last_verified": "2026-12-19"
     },
     {
       "id": "i1-01-north",
@@ -74988,20 +76688,20 @@
       "direction": "north",
       "description": "Срацимирово – Жеглица",
       "start": {
-        "lat": 43.8203469,
-        "lng": 22.7575564,
+        "lat": 43.820183,
+        "lng": 22.757335,
         "km_marker": "34+751",
         "settlement": "Срацимирово",
         "settlement_latin": "Sratsimirovo"
       },
       "end": {
-        "lat": 43.8784381,
-        "lng": 22.789228,
+        "lat": 43.87851,
+        "lng": 22.789281,
         "km_marker": "23+485",
         "settlement": "Жеглица",
         "settlement_latin": "Zheglitsa"
       },
-      "distance_m": 7530,
+      "distance_m": 7495,
       "speed_limits": {
         "car": 90,
         "truck": 80,
@@ -75009,10 +76709,6 @@
         "motorcycle": 90
       },
       "centerline": [
-        [
-          43.8203469,
-          22.7575564
-        ],
         [
           43.820183,
           22.757335
@@ -76264,15 +77960,11 @@
         [
           43.87851,
           22.789281
-        ],
-        [
-          43.8784381,
-          22.789228
         ]
       ],
       "road_type": "road",
-      "source": "bgtoll+tolltracker+kml",
-      "last_verified": "2026-11-18"
+      "source": "bgtoll+kml",
+      "last_verified": "2026-12-19"
     },
     {
       "id": "i2-01-east",
@@ -76281,20 +77973,20 @@
       "direction": "east",
       "description": "Струйно – Шумен",
       "start": {
-        "lat": 43.3620681,
-        "lng": 26.8511653,
+        "lat": 43.362033,
+        "lng": 26.851201,
         "km_marker": "104+733",
         "settlement": "Струйно",
         "settlement_latin": "Struyno"
       },
       "end": {
-        "lat": 43.317341,
-        "lng": 26.9201517,
+        "lat": 43.317417,
+        "lng": 26.920023,
         "km_marker": "112+381",
         "settlement": "Шумен",
         "settlement_latin": "Shumen"
       },
-      "distance_m": 7621,
+      "distance_m": 7602,
       "speed_limits": {
         "car": 90,
         "truck": 80,
@@ -76303,8 +77995,8 @@
       },
       "centerline": [
         [
-          43.3620681,
-          26.8511653
+          43.362033,
+          26.851201
         ],
         [
           43.36187,
@@ -77069,15 +78761,11 @@
         [
           43.317417,
           26.920023
-        ],
-        [
-          43.317341,
-          26.9201517
         ]
       ],
       "road_type": "road",
-      "source": "bgtoll+tolltracker+kml",
-      "last_verified": "2026-11-18"
+      "source": "bgtoll+kml",
+      "last_verified": "2026-12-19"
     },
     {
       "id": "i2-01-west",
@@ -77086,20 +78774,20 @@
       "direction": "west",
       "description": "Шумен – Струйно",
       "start": {
-        "lat": 43.317341,
-        "lng": 26.9201517,
+        "lat": 43.317417,
+        "lng": 26.920023,
         "km_marker": "112+381",
         "settlement": "Шумен",
         "settlement_latin": "Shumen"
       },
       "end": {
-        "lat": 43.3620681,
-        "lng": 26.8511438,
+        "lat": 43.362033,
+        "lng": 26.851201,
         "km_marker": "104+733",
         "settlement": "Струйно",
         "settlement_latin": "Struyno"
       },
-      "distance_m": 7622,
+      "distance_m": 7602,
       "speed_limits": {
         "car": 90,
         "truck": 80,
@@ -77107,10 +78795,6 @@
         "motorcycle": 90
       },
       "centerline": [
-        [
-          43.317341,
-          26.9201517
-        ],
         [
           43.317417,
           26.920023
@@ -77878,15 +79562,11 @@
         [
           43.362033,
           26.851201
-        ],
-        [
-          43.3620681,
-          26.8511438
         ]
       ],
       "road_type": "road",
-      "source": "bgtoll+tolltracker+kml",
-      "last_verified": "2026-11-18"
+      "source": "bgtoll+kml",
+      "last_verified": "2026-12-19"
     },
     {
       "id": "i3-01-south",
@@ -77895,20 +79575,20 @@
       "direction": "south",
       "description": "Пейчиново – Горна Студена",
       "start": {
-        "lat": 43.4420763,
-        "lng": 25.6102252,
+        "lat": 43.44206,
+        "lng": 25.610183,
         "km_marker": "3+997",
         "settlement": "Пейчиново",
         "settlement_latin": "Peychinovo"
       },
       "end": {
-        "lat": 43.4163175,
-        "lng": 25.3580332,
+        "lat": 43.41632,
+        "lng": 25.358751,
         "km_marker": "25+271",
         "settlement": "Горна Студена",
-        "settlement_latin": "Gorna studena"
+        "settlement_latin": "Gorna Studena"
       },
-      "distance_m": 21215,
+      "distance_m": 21153,
       "speed_limits": {
         "car": 90,
         "truck": 80,
@@ -77917,8 +79597,8 @@
       },
       "centerline": [
         [
-          43.4420763,
-          25.6102252
+          43.44206,
+          25.610183
         ],
         [
           43.441613,
@@ -79035,15 +80715,11 @@
         [
           43.41632,
           25.358751
-        ],
-        [
-          43.4163175,
-          25.3580332
         ]
       ],
       "road_type": "road",
-      "source": "bgtoll+tolltracker+kml",
-      "last_verified": "2026-11-18"
+      "source": "bgtoll+kml",
+      "last_verified": "2026-12-19"
     },
     {
       "id": "i3-01-north",
@@ -79052,20 +80728,20 @@
       "direction": "north",
       "description": "Горна Студена – Пейчиново",
       "start": {
-        "lat": 43.4163175,
-        "lng": 25.3580546,
+        "lat": 43.41632,
+        "lng": 25.358751,
         "km_marker": "25+271",
         "settlement": "Горна Студена",
-        "settlement_latin": "Gorna studena"
+        "settlement_latin": "Gorna Studena"
       },
       "end": {
-        "lat": 43.4420452,
-        "lng": 25.6101608,
+        "lat": 43.44206,
+        "lng": 25.610183,
         "km_marker": "3+997",
         "settlement": "Пейчиново",
         "settlement_latin": "Peychinovo"
       },
-      "distance_m": 21207,
+      "distance_m": 21153,
       "speed_limits": {
         "car": 90,
         "truck": 80,
@@ -79073,10 +80749,6 @@
         "motorcycle": 90
       },
       "centerline": [
-        [
-          43.4163175,
-          25.3580546
-        ],
         [
           43.41632,
           25.358751
@@ -80194,13 +81866,13 @@
           25.609319
         ],
         [
-          43.4420452,
-          25.6101608
+          43.44206,
+          25.610183
         ]
       ],
       "road_type": "road",
-      "source": "bgtoll+tolltracker+kml",
-      "last_verified": "2026-11-18"
+      "source": "bgtoll+kml",
+      "last_verified": "2026-12-19"
     },
     {
       "id": "i3-02-south",
@@ -80209,20 +81881,20 @@
       "direction": "south",
       "description": "Долни Дъбник – Телиш",
       "start": {
-        "lat": 43.4162084,
-        "lng": 24.4706297,
+        "lat": 43.416195,
+        "lng": 24.470534,
         "km_marker": "100+471",
         "settlement": "Долни Дъбник",
         "settlement_latin": "Dolni Dabnik"
       },
       "end": {
-        "lat": 43.3261611,
-        "lng": 24.2721033,
+        "lat": 43.326144,
+        "lng": 24.272079,
         "km_marker": "122+349",
         "settlement": "Телиш",
         "settlement_latin": "Telish"
       },
-      "distance_m": 21728,
+      "distance_m": 21722,
       "speed_limits": {
         "car": 90,
         "truck": 80,
@@ -80230,10 +81902,6 @@
         "motorcycle": 90
       },
       "centerline": [
-        [
-          43.4162084,
-          24.4706297
-        ],
         [
           43.416195,
           24.470534
@@ -81763,13 +83431,13 @@
           24.272607
         ],
         [
-          43.3261611,
-          24.2721033
+          43.326144,
+          24.272079
         ]
       ],
       "road_type": "road",
-      "source": "bgtoll+tolltracker+kml",
-      "last_verified": "2026-11-18"
+      "source": "bgtoll+kml",
+      "last_verified": "2026-12-19"
     },
     {
       "id": "i3-02-north",
@@ -81778,20 +83446,20 @@
       "direction": "north",
       "description": "Телиш – Долни Дъбник",
       "start": {
-        "lat": 43.3261143,
-        "lng": 24.2720604,
+        "lat": 43.326144,
+        "lng": 24.272079,
         "km_marker": "122+349",
         "settlement": "Телиш",
         "settlement_latin": "Telish"
       },
       "end": {
-        "lat": 43.4161305,
-        "lng": 24.4706941,
+        "lat": 43.416195,
+        "lng": 24.470534,
         "km_marker": "100+471",
         "settlement": "Долни Дъбник",
         "settlement_latin": "Dolni Dabnik"
       },
-      "distance_m": 21741,
+      "distance_m": 21722,
       "speed_limits": {
         "car": 90,
         "truck": 80,
@@ -81800,8 +83468,8 @@
       },
       "centerline": [
         [
-          43.3261143,
-          24.2720604
+          43.326144,
+          24.272079
         ],
         [
           43.326627,
@@ -83330,15 +84998,11 @@
         [
           43.416195,
           24.470534
-        ],
-        [
-          43.4161305,
-          24.4706941
         ]
       ],
       "road_type": "road",
-      "source": "bgtoll+tolltracker+kml",
-      "last_verified": "2026-11-18"
+      "source": "bgtoll+kml",
+      "last_verified": "2026-12-19"
     },
     {
       "id": "i4-01-east",
@@ -83347,20 +85011,20 @@
       "direction": "east",
       "description": "Сопот – Голец",
       "start": {
-        "lat": 43.0342194,
-        "lng": 24.3820095,
+        "lat": 43.0342,
+        "lng": 24.381948,
         "km_marker": "22+734",
         "settlement": "Сопот",
         "settlement_latin": "Sopot"
       },
       "end": {
-        "lat": 43.0429393,
-        "lng": 24.5977664,
+        "lat": 43.042503,
+        "lng": 24.596218,
         "km_marker": "40+670",
         "settlement": "Голец",
         "settlement_latin": "Golets"
       },
-      "distance_m": 17927,
+      "distance_m": 17787,
       "speed_limits": {
         "car": 90,
         "truck": 80,
@@ -83368,10 +85032,6 @@
         "motorcycle": 90
       },
       "centerline": [
-        [
-          43.0342194,
-          24.3820095
-        ],
         [
           43.0342,
           24.381948
@@ -84667,15 +86327,11 @@
         [
           43.042503,
           24.596218
-        ],
-        [
-          43.0429393,
-          24.5977664
         ]
       ],
       "road_type": "road",
-      "source": "bgtoll+tolltracker+kml",
-      "last_verified": "2026-11-18"
+      "source": "bgtoll+kml",
+      "last_verified": "2026-12-19"
     },
     {
       "id": "i4-01-west",
@@ -84684,20 +86340,20 @@
       "direction": "west",
       "description": "Голец – Сопот",
       "start": {
-        "lat": 43.0429549,
-        "lng": 24.5978308,
+        "lat": 43.042503,
+        "lng": 24.596218,
         "km_marker": "40+670",
         "settlement": "Голец",
         "settlement_latin": "Golets"
       },
       "end": {
-        "lat": 43.0342194,
-        "lng": 24.3820524,
+        "lat": 43.0342,
+        "lng": 24.381948,
         "km_marker": "22+734",
         "settlement": "Сопот",
         "settlement_latin": "Sopot"
       },
-      "distance_m": 17936,
+      "distance_m": 17787,
       "speed_limits": {
         "car": 90,
         "truck": 80,
@@ -84705,10 +86361,6 @@
         "motorcycle": 90
       },
       "centerline": [
-        [
-          43.0429549,
-          24.5978308
-        ],
         [
           43.042503,
           24.596218
@@ -86004,15 +87656,11 @@
         [
           43.0342,
           24.381948
-        ],
-        [
-          43.0342194,
-          24.3820524
         ]
       ],
       "road_type": "road",
-      "source": "bgtoll+tolltracker+kml",
-      "last_verified": "2026-11-18"
+      "source": "bgtoll+kml",
+      "last_verified": "2026-12-19"
     },
     {
       "id": "i4-02-east",
@@ -86021,20 +87669,20 @@
       "direction": "east",
       "description": "Ряховците – Богатово",
       "start": {
-        "lat": 43.0331371,
-        "lng": 25.010848,
+        "lat": 43.033196,
+        "lng": 25.010443,
         "km_marker": "76+135",
         "settlement": "Ряховците",
         "settlement_latin": "Ryahovtsite"
       },
       "end": {
-        "lat": 43.0427197,
-        "lng": 25.2152538,
+        "lat": 43.042697,
+        "lng": 25.215309,
         "km_marker": "93+155",
         "settlement": "Богатово",
         "settlement_latin": "Bogatovo"
       },
-      "distance_m": 16964,
+      "distance_m": 16925,
       "speed_limits": {
         "car": 90,
         "truck": 80,
@@ -86042,10 +87690,6 @@
         "motorcycle": 90
       },
       "centerline": [
-        [
-          43.0331371,
-          25.010848
-        ],
         [
           43.033196,
           25.010443
@@ -87021,15 +88665,11 @@
         [
           43.042697,
           25.215309
-        ],
-        [
-          43.0427197,
-          25.2152538
         ]
       ],
       "road_type": "road",
-      "source": "bgtoll+tolltracker+kml",
-      "last_verified": "2026-11-18"
+      "source": "bgtoll+kml",
+      "last_verified": "2026-12-19"
     },
     {
       "id": "i4-03-east",
@@ -87038,20 +88678,20 @@
       "direction": "east",
       "description": "Богатово – Момин сбор",
       "start": {
-        "lat": 43.0427197,
-        "lng": 25.2152538,
+        "lat": 43.042697,
+        "lng": 25.215309,
         "km_marker": "93+155",
         "settlement": "Богатово",
         "settlement_latin": "Bogatovo"
       },
       "end": {
-        "lat": 43.0888865,
-        "lng": 25.4859638,
+        "lat": 43.088895,
+        "lng": 25.485893,
         "km_marker": "116+900",
         "settlement": "Момин сбор",
         "settlement_latin": "Momin sbor"
       },
-      "distance_m": 23652,
+      "distance_m": 23641,
       "speed_limits": {
         "car": 90,
         "truck": 80,
@@ -87059,10 +88699,6 @@
         "motorcycle": 90
       },
       "centerline": [
-        [
-          43.0427197,
-          25.2152538
-        ],
         [
           43.042697,
           25.215309
@@ -88718,15 +90354,11 @@
         [
           43.088895,
           25.485893
-        ],
-        [
-          43.0888865,
-          25.4859638
         ]
       ],
       "road_type": "road",
-      "source": "bgtoll+tolltracker+kml",
-      "last_verified": "2026-11-18"
+      "source": "bgtoll+kml",
+      "last_verified": "2026-12-19"
     },
     {
       "id": "i4-02-west",
@@ -88735,20 +90367,20 @@
       "direction": "west",
       "description": "Богатово – Ряховците",
       "start": {
-        "lat": 43.0427354,
-        "lng": 25.2153182,
+        "lat": 43.042697,
+        "lng": 25.215309,
         "km_marker": "93+155",
         "settlement": "Богатово",
         "settlement_latin": "Bogatovo"
       },
       "end": {
-        "lat": 43.0331528,
-        "lng": 25.0108051,
+        "lat": 43.033196,
+        "lng": 25.010443,
         "km_marker": "76+135",
         "settlement": "Ряховците",
         "settlement_latin": "Ryahovtsite"
       },
-      "distance_m": 16956,
+      "distance_m": 16925,
       "speed_limits": {
         "car": 90,
         "truck": 80,
@@ -88757,8 +90389,8 @@
       },
       "centerline": [
         [
-          43.0427354,
-          25.2153182
+          43.042697,
+          25.215309
         ],
         [
           43.042547,
@@ -89731,15 +91363,11 @@
         [
           43.033196,
           25.010443
-        ],
-        [
-          43.0331528,
-          25.0108051
         ]
       ],
       "road_type": "road",
-      "source": "bgtoll+tolltracker+kml",
-      "last_verified": "2026-11-18"
+      "source": "bgtoll+kml",
+      "last_verified": "2026-12-19"
     },
     {
       "id": "i4-03-west",
@@ -89748,20 +91376,20 @@
       "direction": "west",
       "description": "Момин сбор – Богатово",
       "start": {
-        "lat": 43.0889022,
-        "lng": 25.485878,
+        "lat": 43.088895,
+        "lng": 25.485893,
         "km_marker": "116+900",
         "settlement": "Момин сбор",
         "settlement_latin": "Momin sbor"
       },
       "end": {
-        "lat": 43.0427354,
-        "lng": 25.2153182,
+        "lat": 43.042697,
+        "lng": 25.215309,
         "km_marker": "93+155",
         "settlement": "Богатово",
         "settlement_latin": "Bogatovo"
       },
-      "distance_m": 23639,
+      "distance_m": 23641,
       "speed_limits": {
         "car": 90,
         "truck": 80,
@@ -89770,8 +91398,8 @@
       },
       "centerline": [
         [
-          43.0889022,
-          25.485878
+          43.088895,
+          25.485893
         ],
         [
           43.089005,
@@ -91422,13 +93050,13 @@
           25.216197
         ],
         [
-          43.0427354,
-          25.2153182
+          43.042697,
+          25.215309
         ]
       ],
       "road_type": "road",
-      "source": "bgtoll+tolltracker+kml",
-      "last_verified": "2026-11-18"
+      "source": "bgtoll+kml",
+      "last_verified": "2026-12-19"
     },
     {
       "id": "i4-04-east",
@@ -91437,20 +93065,20 @@
       "direction": "east",
       "description": "Моравица – Омуртаг",
       "start": {
-        "lat": 43.1587054,
-        "lng": 26.1293721,
+        "lat": 43.1587,
+        "lng": 26.129333,
         "km_marker": "175+799",
         "settlement": "Моравица",
         "settlement_latin": "Moravitsa"
       },
       "end": {
-        "lat": 43.1182145,
-        "lng": 26.4149523,
+        "lat": 43.118227,
+        "lng": 26.415043,
         "km_marker": "204+539",
         "settlement": "Омуртаг",
         "settlement_latin": "Omurtag"
       },
-      "distance_m": 28592,
+      "distance_m": 28599,
       "speed_limits": {
         "car": 90,
         "truck": 80,
@@ -91459,8 +93087,8 @@
       },
       "centerline": [
         [
-          43.1587054,
-          26.1293721
+          43.1587,
+          26.129333
         ],
         [
           43.157234,
@@ -94535,13 +96163,17 @@
           26.413443
         ],
         [
-          43.1182145,
-          26.4149523
+          43.118167,
+          26.414711
+        ],
+        [
+          43.118227,
+          26.415043
         ]
       ],
       "road_type": "road",
-      "source": "bgtoll+tolltracker+kml",
-      "last_verified": "2026-11-18"
+      "source": "bgtoll+kml",
+      "last_verified": "2026-12-19"
     },
     {
       "id": "i4-05-east",
@@ -94550,20 +96182,20 @@
       "direction": "east",
       "description": "Омуртаг – Пролаз",
       "start": {
-        "lat": 43.1182145,
-        "lng": 26.4149523,
+        "lat": 43.118227,
+        "lng": 26.415043,
         "km_marker": "204+539",
         "settlement": "Омуртаг",
         "settlement_latin": "Omurtag"
       },
       "end": {
-        "lat": 43.1967293,
-        "lng": 26.502564,
+        "lat": 43.196674,
+        "lng": 26.502367,
         "km_marker": "217+988",
         "settlement": "Пролаз",
         "settlement_latin": "Prolaz"
       },
-      "distance_m": 13405,
+      "distance_m": 13381,
       "speed_limits": {
         "car": 90,
         "truck": 80,
@@ -94572,12 +96204,8 @@
       },
       "centerline": [
         [
-          43.1182145,
-          26.4149523
-        ],
-        [
-          43.118226,
-          26.415038
+          43.118227,
+          26.415043
         ],
         [
           43.118515,
@@ -96318,15 +97946,11 @@
         [
           43.196674,
           26.502367
-        ],
-        [
-          43.1967293,
-          26.502564
         ]
       ],
       "road_type": "road",
-      "source": "bgtoll+tolltracker+kml",
-      "last_verified": "2026-11-18"
+      "source": "bgtoll+kml",
+      "last_verified": "2026-12-19"
     },
     {
       "id": "i4-04-west",
@@ -96335,20 +97959,20 @@
       "direction": "west",
       "description": "Омуртаг – Моравица",
       "start": {
-        "lat": 43.1182145,
-        "lng": 26.4149737,
+        "lat": 43.118226,
+        "lng": 26.415038,
         "km_marker": "204+539",
         "settlement": "Омуртаг",
         "settlement_latin": "Omurtag"
       },
       "end": {
-        "lat": 43.1587054,
-        "lng": 26.1293721,
+        "lat": 43.1587,
+        "lng": 26.129333,
         "km_marker": "175+799",
         "settlement": "Моравица",
         "settlement_latin": "Moravitsa"
       },
-      "distance_m": 28593,
+      "distance_m": 28623,
       "speed_limits": {
         "car": 90,
         "truck": 80,
@@ -96357,8 +97981,12 @@
       },
       "centerline": [
         [
-          43.1182145,
-          26.4149737
+          43.118226,
+          26.415038
+        ],
+        [
+          43.118266,
+          26.415173
         ],
         [
           43.118167,
@@ -99437,13 +101065,13 @@
           26.130026
         ],
         [
-          43.1587054,
-          26.1293721
+          43.1587,
+          26.129333
         ]
       ],
       "road_type": "road",
-      "source": "bgtoll+tolltracker+kml",
-      "last_verified": "2026-11-18"
+      "source": "bgtoll+kml",
+      "last_verified": "2026-12-19"
     },
     {
       "id": "i4-05-west",
@@ -99452,20 +101080,20 @@
       "direction": "west",
       "description": "Пролаз – Омуртаг",
       "start": {
-        "lat": 43.1967136,
-        "lng": 26.5024781,
+        "lat": 43.196674,
+        "lng": 26.502367,
         "km_marker": "217+988",
         "settlement": "Пролаз",
         "settlement_latin": "Prolaz"
       },
       "end": {
-        "lat": 43.1182145,
-        "lng": 26.4149737,
+        "lat": 43.118226,
+        "lng": 26.415038,
         "km_marker": "204+539",
         "settlement": "Омуртаг",
         "settlement_latin": "Omurtag"
       },
-      "distance_m": 13396,
+      "distance_m": 13381,
       "speed_limits": {
         "car": 90,
         "truck": 80,
@@ -99473,10 +101101,6 @@
         "motorcycle": 90
       },
       "centerline": [
-        [
-          43.1967136,
-          26.5024781
-        ],
         [
           43.196674,
           26.502367
@@ -101220,15 +102844,11 @@
         [
           43.118226,
           26.415038
-        ],
-        [
-          43.1182145,
-          26.4149737
         ]
       ],
       "road_type": "road",
-      "source": "bgtoll+tolltracker+kml",
-      "last_verified": "2026-11-18"
+      "source": "bgtoll+kml",
+      "last_verified": "2026-12-19"
     },
     {
       "id": "i5-01-south",
@@ -101237,20 +102857,20 @@
       "direction": "south",
       "description": "Одяланик – Тръстеник",
       "start": {
-        "lat": 43.756434,
-        "lng": 25.9065771,
+        "lat": 43.756627,
+        "lng": 25.906525,
         "km_marker": "11+382",
         "settlement": "Одяланик",
         "settlement_latin": "Odyalanik"
       },
       "end": {
-        "lat": 43.6397711,
-        "lng": 25.8724809,
+        "lat": 43.639818,
+        "lng": 25.872474,
         "km_marker": "25+914",
         "settlement": "Тръстеник",
         "settlement_latin": "Trastenik"
       },
-      "distance_m": 14586,
+      "distance_m": 14559,
       "speed_limits": {
         "car": 90,
         "truck": 80,
@@ -101258,10 +102878,6 @@
         "motorcycle": 90
       },
       "centerline": [
-        [
-          43.756434,
-          25.9065771
-        ],
         [
           43.756627,
           25.906525
@@ -102377,15 +103993,11 @@
         [
           43.639818,
           25.872474
-        ],
-        [
-          43.6397711,
-          25.8724809
         ]
       ],
       "road_type": "road",
-      "source": "bgtoll+tolltracker+kml",
-      "last_verified": "2026-11-18"
+      "source": "bgtoll+kml",
+      "last_verified": "2026-12-19"
     },
     {
       "id": "i5-02-south",
@@ -102394,20 +104006,20 @@
       "direction": "south",
       "description": "Тръстеник – Обретеник",
       "start": {
-        "lat": 43.6397711,
-        "lng": 25.8724809,
+        "lat": 43.639818,
+        "lng": 25.872474,
         "km_marker": "25+914",
         "settlement": "Тръстеник",
         "settlement_latin": "Trastenik"
       },
       "end": {
-        "lat": 43.5719343,
-        "lng": 25.821991,
+        "lat": 43.571969,
+        "lng": 25.822123,
         "km_marker": "34+704",
         "settlement": "Обретеник",
         "settlement_latin": "Obretenik"
       },
-      "distance_m": 8690,
+      "distance_m": 8673,
       "speed_limits": {
         "car": 90,
         "truck": 80,
@@ -102415,10 +104027,6 @@
         "motorcycle": 90
       },
       "centerline": [
-        [
-          43.6397711,
-          25.8724809
-        ],
         [
           43.639818,
           25.872474
@@ -102986,15 +104594,11 @@
         [
           43.571969,
           25.822123
-        ],
-        [
-          43.5719343,
-          25.821991
         ]
       ],
       "road_type": "road",
-      "source": "bgtoll+tolltracker+kml",
-      "last_verified": "2026-11-18"
+      "source": "bgtoll+kml",
+      "last_verified": "2026-12-19"
     },
     {
       "id": "i5-01-north",
@@ -103003,20 +104607,20 @@
       "direction": "north",
       "description": "Тръстеник – Одяланик",
       "start": {
-        "lat": 43.6398022,
-        "lng": 25.8724594,
+        "lat": 43.639818,
+        "lng": 25.872474,
         "km_marker": "25+914",
         "settlement": "Тръстеник",
         "settlement_latin": "Trastenik"
       },
       "end": {
-        "lat": 43.756372,
-        "lng": 25.9065986,
+        "lat": 43.756627,
+        "lng": 25.906525,
         "km_marker": "11+382",
         "settlement": "Одяланик",
         "settlement_latin": "Odyalanik"
       },
-      "distance_m": 14590,
+      "distance_m": 14559,
       "speed_limits": {
         "car": 90,
         "truck": 80,
@@ -103025,8 +104629,8 @@
       },
       "centerline": [
         [
-          43.6398022,
-          25.8724594
+          43.639818,
+          25.872474
         ],
         [
           43.639947,
@@ -104139,15 +105743,11 @@
         [
           43.756627,
           25.906525
-        ],
-        [
-          43.756372,
-          25.9065986
         ]
       ],
       "road_type": "road",
-      "source": "bgtoll+tolltracker+kml",
-      "last_verified": "2026-11-18"
+      "source": "bgtoll+kml",
+      "last_verified": "2026-12-19"
     },
     {
       "id": "i5-02-north",
@@ -104156,20 +105756,20 @@
       "direction": "north",
       "description": "Обретеник – Тръстеник",
       "start": {
-        "lat": 43.5719343,
-        "lng": 25.821991,
+        "lat": 43.571969,
+        "lng": 25.822123,
         "km_marker": "34+704",
         "settlement": "Обретеник",
         "settlement_latin": "Obretenik"
       },
       "end": {
-        "lat": 43.6398022,
-        "lng": 25.8724594,
+        "lat": 43.639818,
+        "lng": 25.872474,
         "km_marker": "25+914",
         "settlement": "Тръстеник",
         "settlement_latin": "Trastenik"
       },
-      "distance_m": 8685,
+      "distance_m": 8673,
       "speed_limits": {
         "car": 90,
         "truck": 80,
@@ -104177,10 +105777,6 @@
         "motorcycle": 90
       },
       "centerline": [
-        [
-          43.5719343,
-          25.821991
-        ],
         [
           43.571969,
           25.822123
@@ -104746,13 +106342,13 @@
           25.872472
         ],
         [
-          43.6398022,
-          25.8724594
+          43.639818,
+          25.872474
         ]
       ],
       "road_type": "road",
-      "source": "bgtoll+tolltracker+kml",
-      "last_verified": "2026-11-18"
+      "source": "bgtoll+kml",
+      "last_verified": "2026-12-19"
     },
     {
       "id": "i5-03-south",
@@ -104761,20 +106357,20 @@
       "direction": "south",
       "description": "Полски Тръмбеш – Поликраище",
       "start": {
-        "lat": 43.37188,
-        "lng": 25.6443858,
+        "lat": 43.371962,
+        "lng": 25.644388,
         "km_marker": "68+946",
         "settlement": "Полски Тръмбеш",
         "settlement_latin": "Polski Trambesh"
       },
       "end": {
-        "lat": 43.1891577,
-        "lng": 25.6218338,
+        "lat": 43.189641,
+        "lng": 25.621893,
         "km_marker": "89+971",
         "settlement": "Поликраище",
         "settlement_latin": "Polikraishte"
       },
-      "distance_m": 21045,
+      "distance_m": 20982,
       "speed_limits": {
         "car": 90,
         "truck": 80,
@@ -104782,10 +106378,6 @@
         "motorcycle": 90
       },
       "centerline": [
-        [
-          43.37188,
-          25.6443858
-        ],
         [
           43.371962,
           25.644388
@@ -105841,15 +107433,11 @@
         [
           43.189641,
           25.621893
-        ],
-        [
-          43.1891577,
-          25.6218338
         ]
       ],
       "road_type": "road",
-      "source": "bgtoll+tolltracker+kml",
-      "last_verified": "2026-11-18"
+      "source": "bgtoll+kml",
+      "last_verified": "2026-12-19"
     },
     {
       "id": "i5-04-south",
@@ -105858,20 +107446,20 @@
       "direction": "south",
       "description": "Поликраище – Самоводене",
       "start": {
-        "lat": 43.1891577,
-        "lng": 25.6218338,
+        "lat": 43.189641,
+        "lng": 25.621893,
         "km_marker": "89+971",
         "settlement": "Поликраище",
         "settlement_latin": "Polikraishte"
       },
       "end": {
-        "lat": 43.1342199,
-        "lng": 25.6132293,
+        "lat": 43.134132,
+        "lng": 25.613258,
         "km_marker": "96+514",
         "settlement": "Самоводене",
         "settlement_latin": "Samovodene"
       },
-      "distance_m": 6607,
+      "distance_m": 6543,
       "speed_limits": {
         "car": 90,
         "truck": 80,
@@ -105879,10 +107467,6 @@
         "motorcycle": 90
       },
       "centerline": [
-        [
-          43.1891577,
-          25.6218338
-        ],
         [
           43.189641,
           25.621893
@@ -106470,15 +108054,11 @@
         [
           43.134132,
           25.613258
-        ],
-        [
-          43.1342199,
-          25.6132293
         ]
       ],
       "road_type": "road",
-      "source": "bgtoll+tolltracker+kml",
-      "last_verified": "2026-11-18"
+      "source": "bgtoll+kml",
+      "last_verified": "2026-12-19"
     },
     {
       "id": "i5-03-north",
@@ -106487,20 +108067,20 @@
       "direction": "north",
       "description": "Поликраище – Полски Тръмбеш",
       "start": {
-        "lat": 43.1890951,
-        "lng": 25.6218338,
+        "lat": 43.189641,
+        "lng": 25.621893,
         "km_marker": "89+971",
         "settlement": "Поликраище",
         "settlement_latin": "Polikraishte"
       },
       "end": {
-        "lat": 43.37188,
-        "lng": 25.6443858,
+        "lat": 43.371962,
+        "lng": 25.644388,
         "km_marker": "68+946",
         "settlement": "Полски Тръмбеш",
         "settlement_latin": "Polski Trambesh"
       },
-      "distance_m": 21052,
+      "distance_m": 20982,
       "speed_limits": {
         "car": 90,
         "truck": 80,
@@ -106508,10 +108088,6 @@
         "motorcycle": 90
       },
       "centerline": [
-        [
-          43.1890951,
-          25.6218338
-        ],
         [
           43.189641,
           25.621893
@@ -107567,15 +109143,11 @@
         [
           43.371962,
           25.644388
-        ],
-        [
-          43.37188,
-          25.6443858
         ]
       ],
       "road_type": "road",
-      "source": "bgtoll+tolltracker+kml",
-      "last_verified": "2026-11-18"
+      "source": "bgtoll+kml",
+      "last_verified": "2026-12-19"
     },
     {
       "id": "i5-04-north",
@@ -107584,20 +109156,20 @@
       "direction": "north",
       "description": "Самоводене – Поликраище",
       "start": {
-        "lat": 43.1341886,
-        "lng": 25.6132507,
+        "lat": 43.134132,
+        "lng": 25.613258,
         "km_marker": "96+514",
         "settlement": "Самоводене",
         "settlement_latin": "Samovodene"
       },
       "end": {
-        "lat": 43.1890951,
-        "lng": 25.6218338,
+        "lat": 43.189641,
+        "lng": 25.621893,
         "km_marker": "89+971",
         "settlement": "Поликраище",
         "settlement_latin": "Polikraishte"
       },
-      "distance_m": 6610,
+      "distance_m": 6543,
       "speed_limits": {
         "car": 90,
         "truck": 80,
@@ -107605,10 +109177,6 @@
         "motorcycle": 90
       },
       "centerline": [
-        [
-          43.1341886,
-          25.6132507
-        ],
         [
           43.134132,
           25.613258
@@ -108196,15 +109764,11 @@
         [
           43.189641,
           25.621893
-        ],
-        [
-          43.1890951,
-          25.6218338
         ]
       ],
       "road_type": "road",
-      "source": "bgtoll+tolltracker+kml",
-      "last_verified": "2026-11-18"
+      "source": "bgtoll+kml",
+      "last_verified": "2026-12-19"
     },
     {
       "id": "i5-05-south",
@@ -108213,20 +109777,20 @@
       "direction": "south",
       "description": "Шипка – Крън",
       "start": {
-        "lat": 42.7156151,
-        "lng": 25.3233576,
+        "lat": 42.715599,
+        "lng": 25.323434,
         "km_marker": "182+979",
         "settlement": "Шипка",
         "settlement_latin": "Shipka"
       },
       "end": {
-        "lat": 42.6541619,
-        "lng": 25.3798342,
+        "lat": 42.653986,
+        "lng": 25.37987,
         "km_marker": "191+876",
         "settlement": "Крън",
         "settlement_latin": "Kran"
       },
-      "distance_m": 8965,
+      "distance_m": 8939,
       "speed_limits": {
         "car": 90,
         "truck": 80,
@@ -108234,10 +109798,6 @@
         "motorcycle": 90
       },
       "centerline": [
-        [
-          42.7156151,
-          25.3233576
-        ],
         [
           42.715599,
           25.323434
@@ -108953,15 +110513,11 @@
         [
           42.653986,
           25.37987
-        ],
-        [
-          42.6541619,
-          25.3798342
         ]
       ],
       "road_type": "road",
-      "source": "bgtoll+tolltracker+kml",
-      "last_verified": "2026-11-18"
+      "source": "bgtoll+kml",
+      "last_verified": "2026-12-19"
     },
     {
       "id": "i5-05-north",
@@ -108970,20 +110526,20 @@
       "direction": "north",
       "description": "Крън – Шипка",
       "start": {
-        "lat": 42.6541619,
-        "lng": 25.3798342,
+        "lat": 42.653986,
+        "lng": 25.37987,
         "km_marker": "191+876",
         "settlement": "Крън",
         "settlement_latin": "Kran"
       },
       "end": {
-        "lat": 42.7156151,
-        "lng": 25.3233576,
+        "lat": 42.715599,
+        "lng": 25.323434,
         "km_marker": "182+979",
         "settlement": "Шипка",
         "settlement_latin": "Shipka"
       },
-      "distance_m": 8965,
+      "distance_m": 8939,
       "speed_limits": {
         "car": 90,
         "truck": 80,
@@ -108991,10 +110547,6 @@
         "motorcycle": 90
       },
       "centerline": [
-        [
-          42.6541619,
-          25.3798342
-        ],
         [
           42.653986,
           25.37987
@@ -109710,15 +111262,11 @@
         [
           42.715599,
           25.323434
-        ],
-        [
-          42.7156151,
-          25.3233576
         ]
       ],
       "road_type": "road",
-      "source": "bgtoll+tolltracker+kml",
-      "last_verified": "2026-11-18"
+      "source": "bgtoll+kml",
+      "last_verified": "2026-12-19"
     },
     {
       "id": "i5-06-south",
@@ -109727,20 +111275,20 @@
       "direction": "south",
       "description": "Казанлък – Ягода",
       "start": {
-        "lat": 42.6135121,
-        "lng": 25.4353452,
+        "lat": 42.613507,
+        "lng": 25.435354,
         "km_marker": "199+527",
         "settlement": "Казанлък",
         "settlement_latin": "Kazanlak"
       },
       "end": {
-        "lat": 42.5476267,
-        "lng": 25.5593705,
+        "lat": 42.547572,
+        "lng": 25.559396,
         "km_marker": "212+716",
         "settlement": "Ягода",
         "settlement_latin": "Yagoda"
       },
-      "distance_m": 13214,
+      "distance_m": 13207,
       "speed_limits": {
         "car": 90,
         "truck": 80,
@@ -109749,8 +111297,8 @@
       },
       "centerline": [
         [
-          42.6135121,
-          25.4353452
+          42.613507,
+          25.435354
         ],
         [
           42.612963,
@@ -110391,15 +111939,11 @@
         [
           42.547572,
           25.559396
-        ],
-        [
-          42.5476267,
-          25.5593705
         ]
       ],
       "road_type": "road",
-      "source": "bgtoll+tolltracker+kml",
-      "last_verified": "2026-11-18"
+      "source": "bgtoll+kml",
+      "last_verified": "2026-12-19"
     },
     {
       "id": "i5-06-north",
@@ -110408,20 +111952,20 @@
       "direction": "north",
       "description": "Ягода – Казанлък",
       "start": {
-        "lat": 42.5476267,
-        "lng": 25.5593491,
+        "lat": 42.547572,
+        "lng": 25.559396,
         "km_marker": "212+716",
         "settlement": "Ягода",
         "settlement_latin": "Yagoda"
       },
       "end": {
-        "lat": 42.6135752,
-        "lng": 25.435431,
+        "lat": 42.613507,
+        "lng": 25.435354,
         "km_marker": "199+527",
         "settlement": "Казанлък",
         "settlement_latin": "Kazanlak"
       },
-      "distance_m": 13224,
+      "distance_m": 13207,
       "speed_limits": {
         "car": 90,
         "truck": 80,
@@ -110429,10 +111973,6 @@
         "motorcycle": 90
       },
       "centerline": [
-        [
-          42.5476267,
-          25.5593491
-        ],
         [
           42.547572,
           25.559396
@@ -111076,15 +112616,11 @@
         [
           42.613507,
           25.435354
-        ],
-        [
-          42.6135752,
-          25.435431
         ]
       ],
       "road_type": "road",
-      "source": "bgtoll+tolltracker+kml",
-      "last_verified": "2026-11-18"
+      "source": "bgtoll+kml",
+      "last_verified": "2026-12-19"
     },
     {
       "id": "i8-01-east",
@@ -111093,20 +112629,20 @@
       "direction": "east",
       "description": "Ихтиман – Мирово",
       "start": {
-        "lat": 42.4606211,
-        "lng": 23.803103,
+        "lat": 42.460562,
+        "lng": 23.803166,
         "km_marker": "123+404",
         "settlement": "Ихтиман",
         "settlement_latin": "Ihtiman"
       },
       "end": {
-        "lat": 42.3793752,
-        "lng": 23.8763595,
+        "lat": 42.379368,
+        "lng": 23.876376,
         "km_marker": "134+876",
         "settlement": "Мирово",
         "settlement_latin": "Mirovo"
       },
-      "distance_m": 11444,
+      "distance_m": 11436,
       "speed_limits": {
         "car": 90,
         "truck": 80,
@@ -111114,10 +112650,6 @@
         "motorcycle": 90
       },
       "centerline": [
-        [
-          42.4606211,
-          23.803103
-        ],
         [
           42.460562,
           23.803166
@@ -111867,13 +113399,13 @@
           23.876292
         ],
         [
-          42.3793752,
-          23.8763595
+          42.379368,
+          23.876376
         ]
       ],
       "road_type": "road",
-      "source": "bgtoll+tolltracker+kml",
-      "last_verified": "2026-11-18"
+      "source": "bgtoll+kml",
+      "last_verified": "2026-12-19"
     },
     {
       "id": "i8-01-west",
@@ -111882,20 +113414,20 @@
       "direction": "west",
       "description": "Мирово – Ихтиман",
       "start": {
-        "lat": 42.3793752,
-        "lng": 23.8763595,
+        "lat": 42.379368,
+        "lng": 23.876376,
         "km_marker": "134+876",
         "settlement": "Мирово",
         "settlement_latin": "Mirovo"
       },
       "end": {
-        "lat": 42.4606211,
-        "lng": 23.803103,
+        "lat": 42.460562,
+        "lng": 23.803166,
         "km_marker": "123+404",
         "settlement": "Ихтиман",
         "settlement_latin": "Ihtiman"
       },
-      "distance_m": 11444,
+      "distance_m": 11436,
       "speed_limits": {
         "car": 90,
         "truck": 80,
@@ -111904,8 +113436,8 @@
       },
       "centerline": [
         [
-          42.3793752,
-          23.8763595
+          42.379368,
+          23.876376
         ],
         [
           42.380294,
@@ -112654,15 +114186,11 @@
         [
           42.460562,
           23.803166
-        ],
-        [
-          42.4606211,
-          23.803103
         ]
       ],
       "road_type": "road",
-      "source": "bgtoll+tolltracker+kml",
-      "last_verified": "2026-11-18"
+      "source": "bgtoll+kml",
+      "last_verified": "2026-12-19"
     },
     {
       "id": "ii55-01-south",
@@ -112671,20 +114199,20 @@
       "direction": "south",
       "description": "Килифарево – Въглевци",
       "start": {
-        "lat": 42.9996098,
-        "lng": 25.6147957,
+        "lat": 42.999615,
+        "lng": 25.614786,
         "km_marker": "5+140",
         "settlement": "Килифарево",
         "settlement_latin": "Kilifarevo"
       },
       "end": {
-        "lat": 42.9070756,
-        "lng": 25.6494713,
+        "lat": 42.906827,
+        "lng": 25.649435,
         "km_marker": "18+395",
         "settlement": "Въглевци",
         "settlement_latin": "Vaglevtsi"
       },
-      "distance_m": 13274,
+      "distance_m": 13246,
       "speed_limits": {
         "car": 90,
         "truck": 80,
@@ -112693,8 +114221,8 @@
       },
       "centerline": [
         [
-          42.9996098,
-          25.6147957
+          42.999615,
+          25.614786
         ],
         [
           42.999595,
@@ -114215,15 +115743,11 @@
         [
           42.906827,
           25.649435
-        ],
-        [
-          42.9070756,
-          25.6494713
         ]
       ],
       "road_type": "road",
-      "source": "bgtoll+tolltracker+kml",
-      "last_verified": "2026-11-18"
+      "source": "bgtoll+kml",
+      "last_verified": "2026-12-19"
     },
     {
       "id": "ii55-01-north",
@@ -114232,20 +115756,20 @@
       "direction": "north",
       "description": "Въглевци – Килифарево",
       "start": {
-        "lat": 42.9071228,
-        "lng": 25.6494713,
+        "lat": 42.906827,
+        "lng": 25.649435,
         "km_marker": "18+395",
         "settlement": "Въглевци",
         "settlement_latin": "Vaglevtsi"
       },
       "end": {
-        "lat": 42.9996412,
-        "lng": 25.6149673,
+        "lat": 42.999615,
+        "lng": 25.614786,
         "km_marker": "5+140",
         "settlement": "Килифарево",
         "settlement_latin": "Kilifarevo"
       },
-      "distance_m": 13294,
+      "distance_m": 13246,
       "speed_limits": {
         "car": 90,
         "truck": 80,
@@ -114253,10 +115777,6 @@
         "motorcycle": 90
       },
       "centerline": [
-        [
-          42.9071228,
-          25.6494713
-        ],
         [
           42.906827,
           25.649435
@@ -115780,15 +117300,11 @@
         [
           42.999615,
           25.614786
-        ],
-        [
-          42.9996412,
-          25.6149673
         ]
       ],
       "road_type": "road",
-      "source": "bgtoll+tolltracker+kml",
-      "last_verified": "2026-11-18"
+      "source": "bgtoll+kml",
+      "last_verified": "2026-12-19"
     }
   ]
 }

@@ -59,3 +59,6 @@ qa/fixtures/tts_phrases.yaml
 # Claude Code local harness state (skills/ stays tracked for contributors)
 .claude/settings.local.json
 .claude/scheduled_tasks.lock
+
+# Live zone-data pipeline: a separate private repository, cloned in place.
+/scrapers-v2/

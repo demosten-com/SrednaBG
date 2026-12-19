@@ -6,8 +6,10 @@
 package com.demosten.srednabg.app.data.remote
 
 import com.demosten.srednabg.BuildConfig
+import com.demosten.srednabg.app.data.ZoneAttribution
 import com.demosten.srednabg.core.Zone
 import com.google.gson.Gson
+import com.google.gson.JsonElement
 import com.google.gson.annotations.SerializedName
 import com.google.gson.reflect.TypeToken
 import kotlinx.coroutines.Dispatchers
@@ -29,9 +31,18 @@ data class VersionResponse(
      * field is deliberately an Int so a future `true` decodes as well as `1`.
      */
     val unsupported: Int? = null,
+    /**
+     * Optional `{"bg": "…", "en": "…"}`. Held as raw JSON because Gson would
+     * otherwise fail the whole response over a malformed value. Read via
+     * [zoneAttribution].
+     */
+    val attribution: JsonElement? = null,
 ) {
     /** Whether this feed has been retired and stopped receiving fresh data. */
     val isFeedUnsupported: Boolean get() = (unsupported ?: 0) != 0
+
+    /** The served zone-data credit line; empty when absent or unusable. */
+    val zoneAttribution: ZoneAttribution get() = ZoneAttribution.fromJson(attribution)
 }
 
 data class ZonesResponse(

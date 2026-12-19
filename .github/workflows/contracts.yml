@@ -1,0 +1,52 @@
+name: Client contracts
+
+on:
+  push:
+    branches: [ main ]
+    paths: &paths
+      - 'contracts/**'
+      - 'VERSIONS.md'
+      - 'backend/data/*.json'
+      - 'requirements-dev.txt'
+      - '.github/workflows/contracts.yml'
+      # The contract is a transcription of these models. A change here must
+      # re-run the drift check, or the publish gate keeps approving payloads
+      # the clients reject.
+      - 'android/core/src/main/kotlin/com/demosten/srednabg/core/Models.kt'
+      - 'android/app/src/main/kotlin/com/demosten/srednabg/app/data/remote/ZoneApi.kt'
+      - 'ios/Packages/SrednaBGCore/Sources/SrednaBGCore/Models.swift'
+      - 'ios/Packages/SrednaBGData/Sources/SrednaBGData/ApiTypes.swift'
+  pull_request:
+    paths: *paths
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  contracts:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v6
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install -r requirements-dev.txt
+
+      - name: Lint
+        run: ruff check contracts/
+
+      - name: Run tests
+        run: python -m pytest contracts/
+
+      - name: Check the live feed
+        # Manual runs only: srednabg.com being slow must not fail a change that
+        # has nothing to do with it.
+        if: github.event_name == 'workflow_dispatch'
+        run: python -m pytest contracts/ -m network
